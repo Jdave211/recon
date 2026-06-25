@@ -1,0 +1,19 @@
+{
+  "goal": "cut",
+  "age": 28,
+  "sex": "male",
+  "heightInches": 70,
+  "weightPounds": 185,
+  "activityLevel": "moderate",
+  "experience": "intermediate",
+  "equipment": ["fullGym", "cardio"],
+  "trainingDays": ["Mon", "Tue", "Thu", "Sat"],
+  "wantsCardio": true,
+  "constraints": ["Keep strength while losing fat"],
+  "recentSignals": {
+    "weeklyWeightChangePounds": -0.8,
+    "macroAdherencePercent": 82,
+    "workoutCompletionPercent": 75,
+    "lowEnergyDays": 1
+  }
+}

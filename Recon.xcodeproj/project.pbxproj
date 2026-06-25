@@ -1,0 +1,525 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01A000000000000000000001 /* ReconApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000001 /* ReconApp.swift */; };
+		01A000000000000000000002 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000002 /* RootView.swift */; };
+		01A000000000000000000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000003 /* Models.swift */; };
+		01A000000000000000000004 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000004 /* SwiftDataModels.swift */; };
+		01A000000000000000000005 /* DateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000005 /* DateHelpers.swift */; };
+		01A000000000000000000006 /* NutritionCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000006 /* NutritionCalculator.swift */; };
+		01A000000000000000000007 /* WorkoutPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000007 /* WorkoutPlanner.swift */; };
+		01A000000000000000000008 /* FoodEstimationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000008 /* FoodEstimationService.swift */; };
+		01A000000000000000000009 /* PlanAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000009 /* PlanAdvisor.swift */; };
+		01A00000000000000000000A /* ReconStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000A /* ReconStyle.swift */; };
+		01A00000000000000000000B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000B /* OnboardingView.swift */; };
+		01A00000000000000000000C /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000C /* DashboardView.swift */; };
+		01A00000000000000000000D /* WorkoutChecklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000D /* WorkoutChecklist.swift */; };
+		01A00000000000000000000E /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000E /* WorkoutView.swift */; };
+		01A00000000000000000000F /* FoodLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000F /* FoodLogView.swift */; };
+		01A000000000000000000010 /* ProgressScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000010 /* ProgressScreen.swift */; };
+		01A000000000000000000011 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000011 /* SettingsView.swift */; };
+		01A000000000000000000012 /* exercises.normalized.json in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000012 /* exercises.normalized.json */; };
+		01A000000000000000000013 /* ExerciseCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000013 /* ExerciseCatalogService.swift */; };
+		01A000000000000000000014 /* ExerciseLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000014 /* ExerciseLibraryView.swift */; };
+		01A000000000000000000015 /* ExerciseImages in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000015 /* ExerciseImages */; };
+		01A000000000000000000016 /* ScheduleCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000016 /* ScheduleCalendarView.swift */; };
+		01A000000000000000000017 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000017 /* MoreView.swift */; };
+		01A000000000000000000101 /* NutritionCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000101 /* NutritionCalculatorTests.swift */; };
+		01A000000000000000000102 /* WorkoutPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000102 /* WorkoutPlannerTests.swift */; };
+		01A000000000000000000103 /* FoodEstimationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000103 /* FoodEstimationServiceTests.swift */; };
+		01A000000000000000000104 /* PlanAdvisorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000104 /* PlanAdvisorTests.swift */; };
+		01A000000000000000000105 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000105 /* PersistenceTests.swift */; };
+		01A000000000000000000106 /* ExerciseCatalogServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		01C000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 01D000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 01E000000000000000000001;
+			remoteInfo = Recon;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		01B000000000000000000001 /* ReconApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconApp.swift; sourceTree = "<group>"; };
+		01B000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		01B000000000000000000003 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		01B000000000000000000004 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataModels.swift; sourceTree = "<group>"; };
+		01B000000000000000000005 /* DateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateHelpers.swift; sourceTree = "<group>"; };
+		01B000000000000000000006 /* NutritionCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionCalculator.swift; sourceTree = "<group>"; };
+		01B000000000000000000007 /* WorkoutPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlanner.swift; sourceTree = "<group>"; };
+		01B000000000000000000008 /* FoodEstimationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEstimationService.swift; sourceTree = "<group>"; };
+		01B000000000000000000009 /* PlanAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanAdvisor.swift; sourceTree = "<group>"; };
+		01B00000000000000000000A /* ReconStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconStyle.swift; sourceTree = "<group>"; };
+		01B00000000000000000000B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000C /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000D /* WorkoutChecklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutChecklist.swift; sourceTree = "<group>"; };
+		01B00000000000000000000E /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000F /* FoodLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLogView.swift; sourceTree = "<group>"; };
+		01B000000000000000000010 /* ProgressScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressScreen.swift; sourceTree = "<group>"; };
+		01B000000000000000000011 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		01B000000000000000000012 /* exercises.normalized.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = exercises.normalized.json; sourceTree = "<group>"; };
+		01B000000000000000000013 /* ExerciseCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCatalogService.swift; sourceTree = "<group>"; };
+		01B000000000000000000014 /* ExerciseLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseLibraryView.swift; sourceTree = "<group>"; };
+		01B000000000000000000015 /* ExerciseImages */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ExerciseImages; sourceTree = "<group>"; };
+		01B000000000000000000016 /* ScheduleCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCalendarView.swift; sourceTree = "<group>"; };
+		01B000000000000000000017 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		01B000000000000000000101 /* NutritionCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionCalculatorTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000102 /* WorkoutPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlannerTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000103 /* FoodEstimationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEstimationServiceTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000104 /* PlanAdvisorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanAdvisorTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000105 /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCatalogServiceTests.swift; sourceTree = "<group>"; };
+		01F000000000000000000001 /* Recon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Recon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01F000000000000000000002 /* ReconTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReconTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01G000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		01G000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01H000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				01H000000000000000000002 /* Recon */,
+				01H000000000000000000006 /* ReconTests */,
+				01H000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		01H000000000000000000002 /* Recon */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000001 /* ReconApp.swift */,
+				01B000000000000000000002 /* RootView.swift */,
+				01H000000000000000000003 /* Domain */,
+				01H000000000000000000004 /* Services */,
+				01H000000000000000000005 /* Views */,
+				01H000000000000000000008 /* Resources */,
+			);
+			path = Recon;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000003 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000003 /* Models.swift */,
+				01B000000000000000000004 /* SwiftDataModels.swift */,
+				01B000000000000000000005 /* DateHelpers.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000006 /* NutritionCalculator.swift */,
+				01B000000000000000000007 /* WorkoutPlanner.swift */,
+				01B000000000000000000008 /* FoodEstimationService.swift */,
+				01B000000000000000000009 /* PlanAdvisor.swift */,
+				01B000000000000000000013 /* ExerciseCatalogService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000A /* ReconStyle.swift */,
+				01B00000000000000000000B /* OnboardingView.swift */,
+				01B00000000000000000000C /* DashboardView.swift */,
+				01B00000000000000000000D /* WorkoutChecklist.swift */,
+				01B00000000000000000000E /* WorkoutView.swift */,
+				01B00000000000000000000F /* FoodLogView.swift */,
+				01B000000000000000000014 /* ExerciseLibraryView.swift */,
+				01B000000000000000000016 /* ScheduleCalendarView.swift */,
+				01B000000000000000000017 /* MoreView.swift */,
+				01B000000000000000000010 /* ProgressScreen.swift */,
+				01B000000000000000000011 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000006 /* ReconTests */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000101 /* NutritionCalculatorTests.swift */,
+				01B000000000000000000102 /* WorkoutPlannerTests.swift */,
+				01B000000000000000000103 /* FoodEstimationServiceTests.swift */,
+				01B000000000000000000104 /* PlanAdvisorTests.swift */,
+				01B000000000000000000105 /* PersistenceTests.swift */,
+				01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */,
+			);
+			path = ReconTests;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01F000000000000000000001 /* Recon.app */,
+				01F000000000000000000002 /* ReconTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		01H000000000000000000008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000012 /* exercises.normalized.json */,
+				01B000000000000000000015 /* ExerciseImages */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		01E000000000000000000001 /* Recon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01I000000000000000000001 /* Build configuration list for PBXNativeTarget "Recon" */;
+			buildPhases = (
+				01J000000000000000000001 /* Sources */,
+				01G000000000000000000001 /* Frameworks */,
+				01K000000000000000000001 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Recon;
+			productName = Recon;
+			productReference = 01F000000000000000000001 /* Recon.app */;
+			productType = "com.apple.product-type.application";
+		};
+		01E000000000000000000002 /* ReconTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01I000000000000000000002 /* Build configuration list for PBXNativeTarget "ReconTests" */;
+			buildPhases = (
+				01J000000000000000000002 /* Sources */,
+				01G000000000000000000002 /* Frameworks */,
+				01K000000000000000000002 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				01L000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = ReconTests;
+			productName = ReconTests;
+			productReference = 01F000000000000000000002 /* ReconTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		01D000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					01E000000000000000000001 = { CreatedOnToolsVersion = 26.3; };
+					01E000000000000000000002 = { CreatedOnToolsVersion = 26.3; TestTargetID = 01E000000000000000000001; };
+				};
+			};
+			buildConfigurationList = 01I000000000000000000003 /* Build configuration list for PBXProject "Recon" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = 01H000000000000000000001;
+			productRefGroup = 01H000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				01E000000000000000000001 /* Recon */,
+				01E000000000000000000002 /* ReconTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01K000000000000000000001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (01A000000000000000000012 /* exercises.normalized.json in Resources */, 01A000000000000000000015 /* ExerciseImages in Resources */); runOnlyForDeploymentPostprocessing = 0; };
+		01K000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01J000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01A000000000000000000001 /* ReconApp.swift in Sources */,
+				01A000000000000000000002 /* RootView.swift in Sources */,
+				01A000000000000000000003 /* Models.swift in Sources */,
+				01A000000000000000000004 /* SwiftDataModels.swift in Sources */,
+				01A000000000000000000005 /* DateHelpers.swift in Sources */,
+				01A000000000000000000006 /* NutritionCalculator.swift in Sources */,
+				01A000000000000000000007 /* WorkoutPlanner.swift in Sources */,
+				01A000000000000000000008 /* FoodEstimationService.swift in Sources */,
+				01A000000000000000000009 /* PlanAdvisor.swift in Sources */,
+				01A000000000000000000013 /* ExerciseCatalogService.swift in Sources */,
+				01A00000000000000000000A /* ReconStyle.swift in Sources */,
+				01A00000000000000000000B /* OnboardingView.swift in Sources */,
+				01A00000000000000000000C /* DashboardView.swift in Sources */,
+				01A00000000000000000000D /* WorkoutChecklist.swift in Sources */,
+				01A00000000000000000000E /* WorkoutView.swift in Sources */,
+				01A00000000000000000000F /* FoodLogView.swift in Sources */,
+				01A000000000000000000014 /* ExerciseLibraryView.swift in Sources */,
+				01A000000000000000000016 /* ScheduleCalendarView.swift in Sources */,
+				01A000000000000000000017 /* MoreView.swift in Sources */,
+				01A000000000000000000010 /* ProgressScreen.swift in Sources */,
+				01A000000000000000000011 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01J000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01A000000000000000000101 /* NutritionCalculatorTests.swift in Sources */,
+				01A000000000000000000102 /* WorkoutPlannerTests.swift in Sources */,
+				01A000000000000000000103 /* FoodEstimationServiceTests.swift in Sources */,
+				01A000000000000000000104 /* PlanAdvisorTests.swift in Sources */,
+				01A000000000000000000105 /* PersistenceTests.swift in Sources */,
+				01A000000000000000000106 /* ExerciseCatalogServiceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		01L000000000000000000001 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 01E000000000000000000001 /* Recon */; targetProxy = 01C000000000000000000001 /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01M000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		01M000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		01M000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Recon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Recon can estimate macros from a food photo you choose.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		01M000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Recon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Recon can estimate macros from a food photo you choose.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		01M000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Recon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Recon";
+			};
+			name = Debug;
+		};
+		01M000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Recon.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Recon";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01I000000000000000000001 /* Build configuration list for PBXNativeTarget "Recon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (01M000000000000000000003 /* Debug */, 01M000000000000000000004 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01I000000000000000000002 /* Build configuration list for PBXNativeTarget "ReconTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (01M000000000000000000005 /* Debug */, 01M000000000000000000006 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01I000000000000000000003 /* Build configuration list for PBXProject "Recon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (01M000000000000000000001 /* Debug */, 01M000000000000000000002 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 01D000000000000000000001 /* Project object */;
+}

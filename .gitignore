@@ -1,0 +1,15 @@
+.DS_Store
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.xcscmblueprint
+
+# Python local runtimes and caches
+trainer_agent/.venv/
+trainer_agent/__pycache__/
+__pycache__/
+*.pyc
+
+# Resumable source clones used by ingestion scripts
+data/catalog/cache/

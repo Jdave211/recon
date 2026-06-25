@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bench-press",
+    "name": "Bench press",
+    "category": "Strength",
+    "equipment": "fullGym",
+    "primaryMuscles": ["Chest", "Triceps", "Front delts"],
+    "instructions": "Press from the chest with stable shoulders and controlled reps.",
+    "mediaName": null,
+    "attribution": "Seed placeholder. Replace with normalized open/licensed catalog import."
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight squat",
+    "category": "Strength",
+    "equipment": "bodyweight",
+    "primaryMuscles": ["Quads", "Glutes"],
+    "instructions": "Sit between the hips, keep the torso controlled, and stand tall.",
+    "mediaName": null,
+    "attribution": "Seed placeholder. Replace with normalized open/licensed catalog import."
+  }
+]

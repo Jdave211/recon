@@ -1,0 +1,194 @@
+import Foundation
+
+enum ExerciseCatalogService {
+    static func loadCatalog() -> [CatalogExercise] {
+        bundledCatalog
+    }
+
+    static func displayExercise(for item: WorkoutItem, profile: ProfileSnapshot? = nil) -> CatalogExercise? {
+        let catalog = loadCatalog()
+        guard !catalog.isEmpty else { return nil }
+
+        let candidates = preferredExerciseNames(for: item, profile: profile)
+        for candidate in candidates {
+            if let exact = catalog.first(where: { normalized($0.name) == normalized(candidate) && !$0.localImageNames.isEmpty }) {
+                return exact
+            }
+        }
+
+        let titleTokens = meaningfulTokens(from: item.title)
+        return catalog
+            .filter { !$0.localImageNames.isEmpty }
+            .map { exercise in
+                (exercise, matchScore(exercise: exercise, tokens: titleTokens, category: item.category))
+            }
+            .filter { $0.1 > 0 }
+            .sorted { lhs, rhs in
+                if lhs.1 != rhs.1 { return lhs.1 > rhs.1 }
+                return lhs.0.name < rhs.0.name
+            }
+            .first?
+            .0
+    }
+
+    private static let bundledCatalog: [CatalogExercise] = {
+        guard let url = Bundle.main.url(forResource: "exercises.normalized", withExtension: "json") else {
+            return []
+        }
+
+        do {
+            let data = try Data(contentsOf: url)
+            return try JSONDecoder().decode([CatalogExercise].self, from: data)
+        } catch {
+            return []
+        }
+    }()
+
+    static func recommendedExercises(for profile: ProfileSnapshot, limit: Int = 24) -> [CatalogExercise] {
+        let catalog = loadCatalog()
+        let equipmentRank = equipmentPreference(for: profile)
+
+        return catalog
+            .filter { exercise in
+                if profile.goal == .cut {
+                    return exercise.category == "Strength" || exercise.category == "Cardio"
+                }
+                return exercise.category == "Strength"
+            }
+            .sorted { lhs, rhs in
+                let lhsRank = equipmentRank[lhs.equipment] ?? 99
+                let rhsRank = equipmentRank[rhs.equipment] ?? 99
+                if lhsRank != rhsRank { return lhsRank < rhsRank }
+                return lhs.name < rhs.name
+            }
+            .prefix(limit)
+            .map { $0 }
+    }
+
+    static func search(_ query: String, in catalog: [CatalogExercise]) -> [CatalogExercise] {
+        let cleaned = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !cleaned.isEmpty else { return catalog }
+
+        return catalog.filter { exercise in
+            exercise.name.lowercased().contains(cleaned)
+                || exercise.category.lowercased().contains(cleaned)
+                || exercise.equipment.lowercased().contains(cleaned)
+                || exercise.primaryMuscles.contains { $0.lowercased().contains(cleaned) }
+        }
+    }
+
+    private static func equipmentPreference(for profile: ProfileSnapshot) -> [String: Int] {
+        var ranks: [String: Int] = ["bodyweight": 3, "dumbbells": 3, "fullGym": 3]
+
+        if profile.equipment.contains(.fullGym) {
+            ranks["fullGym"] = 0
+            ranks["dumbbells"] = 1
+            ranks["bodyweight"] = 2
+        } else if profile.equipment.contains(.dumbbells) {
+            ranks["dumbbells"] = 0
+            ranks["bodyweight"] = 1
+            ranks["fullGym"] = 4
+        } else {
+            ranks["bodyweight"] = 0
+            ranks["dumbbells"] = 3
+            ranks["fullGym"] = 4
+        }
+
+        return ranks
+    }
+
+    private static func preferredExerciseNames(for item: WorkoutItem, profile: ProfileSnapshot?) -> [String] {
+        switch item.id {
+        case "bench":
+            ["Barbell Bench Press - Medium Grip", "Bench Press - Powerlifting"]
+        case "row":
+            ["Incline Bench Pull", "T-Bar Row with Handle", "Seated Cable Rows"]
+        case "ohp":
+            ["Standing Military Press", "Seated Barbell Military Press", "Machine Shoulder (Military) Press"]
+        case "pulldown":
+            ["Wide-Grip Lat Pulldown", "Close-Grip Front Lat Pulldown", "Full Range-Of-Motion Lat Pulldown"]
+        case "squat":
+            ["Barbell Full Squat", "Barbell Squat"]
+        case "rdl":
+            profile?.equipment.contains(.dumbbells) == true
+                ? ["Dumbbell Stiff Leg Deadlift", "Romanian Deadlift"]
+                : ["Romanian Deadlift", "Barbell Deadlift"]
+        case "leg-press":
+            ["Leg Press", "Narrow Stance Leg Press", "Smith Machine Leg Press"]
+        case "calf":
+            ["Standing Calf Raises", "Standing Barbell Calf Raise", "Smith Machine Calf Raise"]
+        case "incline-db":
+            ["Incline Dumbbell Press", "Hammer Grip Incline DB Bench Press"]
+        case "cable-row":
+            ["Seated Cable Rows", "T-Bar Row with Handle"]
+        case "lateral-raise":
+            ["Side Lateral Raise", "Seated Side Lateral Raise", "Cable Seated Lateral Raise"]
+        case "curl-triceps":
+            ["Triceps Pushdown", "Barbell Curl", "Dumbbell Bicep Curl"]
+        case "deadlift":
+            ["Trap Bar Deadlift", "Barbell Deadlift", "Deadlift with Bands"]
+        case "bulgarian":
+            ["Split Squat with Dumbbells", "Smith Single-Leg Split Squat", "Split Squats"]
+        case "hamstring-curl":
+            ["Seated Band Hamstring Curl", "Ball Leg Curl"]
+        case "cable-crunch":
+            ["Cable Crunch", "Cable Seated Crunch", "Crunches"]
+        case "goblet-squat":
+            ["Goblet Squat"]
+        case "db-press":
+            ["Dumbbell Bench Press", "Dumbbell Floor Press", "Two-Arm Kettlebell Military Press"]
+        case "db-row":
+            ["One-Arm Dumbbell Row", "Bent Over Two-Dumbbell Row", "Dumbbell Incline Row"]
+        case "pushup":
+            ["Push-Up Wide", "Incline Push-Up", "Close-Grip Push-Up off of a Dumbbell"]
+        case "split-squat":
+            ["Split Squats", "Split Squat with Dumbbells"]
+        case "inverted-row":
+            ["Inverted Row with Straps", "Bodyweight Mid Row"]
+        case "plank":
+            ["Plank"]
+        case "steps":
+            ["Walking, Treadmill", "Trail Running/Walking", "Farmer's Walk"]
+        case "mobility":
+            ["World's Greatest Stretch", "Spinal Stretch", "Dynamic Back Stretch"]
+        case "zone2", "post-lift-cardio":
+            ["Walking, Treadmill", "Jogging, Treadmill", "Elliptical Trainer"]
+        default:
+            [item.title]
+        }
+    }
+
+    private static func matchScore(exercise: CatalogExercise, tokens: [String], category: String) -> Int {
+        let exerciseName = normalized(exercise.name)
+        var score = tokens.reduce(0) { partial, token in
+            partial + (exerciseName.contains(token) ? 4 : 0)
+        }
+
+        if normalized(exercise.category) == normalized(category) {
+            score += 2
+        }
+
+        if !exercise.localImageNames.isEmpty {
+            score += 1
+        }
+
+        return score
+    }
+
+    private static func meaningfulTokens(from text: String) -> [String] {
+        let ignored: Set<String> = ["and", "or", "the", "with", "plus", "bar", "table", "towel"]
+        return normalized(text)
+            .split(separator: " ")
+            .map(String.init)
+            .filter { $0.count > 2 && !ignored.contains($0) }
+    }
+
+    private static func normalized(_ text: String) -> String {
+        text
+            .lowercased()
+            .replacingOccurrences(of: "&", with: " and ")
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+    }
+}

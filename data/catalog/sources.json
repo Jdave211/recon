@@ -1,0 +1,26 @@
+[
+  {
+    "name": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "license": "Unlicense",
+    "role": "Primary open exercise catalog candidate"
+  },
+  {
+    "name": "wger",
+    "url": "https://wger.readthedocs.io/",
+    "license": "AGPL application, exercise data includes Creative Commons attribution requirements",
+    "role": "Exercise metadata and attribution-aware enrichment candidate"
+  },
+  {
+    "name": "USDA FoodData Central",
+    "url": "https://fdc.nal.usda.gov/api-guide",
+    "license": "Public domain / CC0",
+    "role": "Food macro lookup candidate"
+  },
+  {
+    "name": "Open Food Facts",
+    "url": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+    "license": "Open data with attribution and database-license requirements",
+    "role": "Barcode lookup candidate"
+  }
+]

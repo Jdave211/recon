@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cdc_weight_loss_steps",
+    "name": "CDC Steps for Losing Weight",
+    "url": "https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html",
+    "sourceType": "official_guidance",
+    "license": "public_health_guidance",
+    "attribution": "Centers for Disease Control and Prevention",
+    "terms": "Use as cited public health guidance; do not imply endorsement.",
+    "confidence": 0.92,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "acsm_activity_guidelines",
+    "name": "ACSM Physical Activity Guidelines",
+    "url": "https://acsm.org/education-resources/trending-topics-resources/physical-activity-guidelines/",
+    "sourceType": "professional_guidance",
+    "license": "citation_required",
+    "attribution": "American College of Sports Medicine",
+    "terms": "Use short cited claims only; do not redistribute full article.",
+    "confidence": 0.9,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "issn_body_composition",
+    "name": "ISSN Position Stand: Diets and Body Composition",
+    "url": "https://link.springer.com/article/10.1186/s12970-017-0174-y",
+    "sourceType": "position_stand",
+    "license": "open_access_cc_by_4_0",
+    "attribution": "Journal of the International Society of Sports Nutrition",
+    "terms": "Preserve attribution and source URL.",
+    "confidence": 0.9,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "acsm_resistance_progression",
+    "name": "ACSM Progression Models in Resistance Training",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19204579/",
+    "sourceType": "position_stand_abstract",
+    "license": "citation_required",
+    "attribution": "American College of Sports Medicine",
+    "terms": "Use abstract-level claims and cite source.",
+    "confidence": 0.88,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "reddit_data_api_terms",
+    "name": "Reddit Data API Terms",
+    "url": "https://redditinc.com/policies/data-api-terms",
+    "sourceType": "platform_terms",
+    "license": "terms_of_service",
+    "attribution": "Reddit, Inc.",
+    "terms": "No AI/model training on user content without permission; commercial or excess use requires agreement.",
+    "confidence": 0.95,
+    "reviewStatus": "reviewed"
+  }
+]
