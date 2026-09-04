@@ -44,6 +44,138 @@
     "reviewStatus": "reviewed"
   },
   {
+    "id": "acsm_resistance_2026",
+    "name": "ACSM 2026 Resistance Training Position Stand",
+    "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+    "sourceType": "professional_guidance",
+    "license": "citation_required",
+    "attribution": "American College of Sports Medicine",
+    "terms": "Use summarized recommendations with attribution; do not redistribute the publication.",
+    "confidence": 0.94,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "hhs_physical_activity_guidelines",
+    "name": "Physical Activity Guidelines for Americans, Second Edition",
+    "url": "https://health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf",
+    "sourceType": "official_guidance",
+    "license": "us_government_publication",
+    "attribution": "U.S. Department of Health and Human Services",
+    "terms": "Use as cited public guidance; do not imply endorsement.",
+    "confidence": 0.94,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "issn_protein_exercise",
+    "name": "ISSN Position Stand: Protein and Exercise",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+    "sourceType": "position_stand",
+    "license": "open_access_cc_by_4_0",
+    "attribution": "Journal of the International Society of Sports Nutrition",
+    "terms": "Preserve attribution and source URL.",
+    "confidence": 0.91,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "issn_nutrient_timing",
+    "name": "ISSN Position Stand: Nutrient Timing",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28919842/",
+    "sourceType": "position_stand",
+    "license": "open_access_cc_by_4_0",
+    "attribution": "Journal of the International Society of Sports Nutrition",
+    "terms": "Preserve attribution and source URL.",
+    "confidence": 0.86,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "rt_weight_loss_meta_2025",
+    "name": "Resistance Exercise During Dietary Weight Loss Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40909191/",
+    "sourceType": "systematic_review_meta_analysis",
+    "license": "open_access",
+    "attribution": "BMJ Open Sport & Exercise Medicine",
+    "terms": "Use summarized findings with attribution.",
+    "confidence": 0.93,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "energy_deficiency_rt_meta",
+    "name": "Energy Deficiency and Resistance Training Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34623696/",
+    "sourceType": "systematic_review_meta_regression",
+    "license": "citation_required",
+    "attribution": "Scandinavian Journal of Medicine & Science in Sports",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.88,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "rt_prescription_network_meta",
+    "name": "Resistance Training Prescription Network Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37414459/",
+    "sourceType": "systematic_review_network_meta_analysis",
+    "license": "open_access",
+    "attribution": "British Journal of Sports Medicine",
+    "terms": "Use summarized findings with attribution.",
+    "confidence": 0.93,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "rir_proximity_meta_2024",
+    "name": "Proximity to Failure Meta-regressions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38970765/",
+    "sourceType": "systematic_review_meta_regression",
+    "license": "citation_required",
+    "attribution": "Sports Medicine",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.86,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "split_fullbody_meta_2024",
+    "name": "Split Versus Full-body Resistance Training Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38595233/",
+    "sourceType": "systematic_review_meta_analysis",
+    "license": "citation_required",
+    "attribution": "Journal of Strength and Conditioning Research",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.88,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "exercise_order_meta",
+    "name": "Resistance Exercise Order Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32077380/",
+    "sourceType": "systematic_review_meta_analysis",
+    "license": "citation_required",
+    "attribution": "European Journal of Sport Science",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.88,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "digital_self_monitoring_review",
+    "name": "Digital Self-monitoring for Weight Loss Review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34192411/",
+    "sourceType": "systematic_review",
+    "license": "citation_required",
+    "attribution": "Obesity Reviews",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.86,
+    "reviewStatus": "reviewed"
+  },
+  {
+    "id": "self_weighing_meta",
+    "name": "Self-weighing and Weight Loss Meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26293454/",
+    "sourceType": "systematic_review_meta_analysis",
+    "license": "citation_required",
+    "attribution": "International Journal of Behavioral Nutrition and Physical Activity",
+    "terms": "Use abstract-level summarized claims with citation.",
+    "confidence": 0.84,
+    "reviewStatus": "reviewed"
+  },
+  {
     "id": "reddit_data_api_terms",
     "name": "Reddit Data API Terms",
     "url": "https://redditinc.com/policies/data-api-terms",

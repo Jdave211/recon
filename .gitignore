@@ -13,3 +13,7 @@ __pycache__/
 
 # Resumable source clones used by ingestion scripts
 data/catalog/cache/
+supabase/.temp/
+
+# Local Codex work logs
+.learnings/

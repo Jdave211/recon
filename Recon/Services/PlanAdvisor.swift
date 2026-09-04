@@ -62,3 +62,246 @@ private extension Array where Element == Double {
         return reduce(0, +) / Double(count)
     }
 }
+
+enum TrainingAdaptationEngine {
+    static func proposal(
+        profile: ProfileSnapshot,
+        sessions: [WorkoutSessionLog],
+        completions: [WorkoutCompletion],
+        existingAdjustments: [TrainingPlanAdjustment] = [],
+        today: Date = .now,
+        calendar: Calendar = .current
+    ) -> TrainingAdaptationProposal? {
+        let todayStart = calendar.startOfDay(for: today)
+        let elapsedDays = calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: profile.planStartDate),
+            to: todayStart
+        ).day ?? 0
+        guard elapsedDays >= 14 else { return nil }
+
+        let weekStart = startOfWeekMonday(for: todayStart, calendar: calendar)
+        let signatureDate = Int(weekStart.timeIntervalSince1970)
+
+        if let scheduleProposal = scheduleProposal(
+            profile: profile,
+            sessions: sessions,
+            completions: completions,
+            signatureDate: signatureDate,
+            today: todayStart,
+            calendar: calendar
+        ), !existingAdjustments.contains(where: { $0.signature == scheduleProposal.signature }) {
+            return scheduleProposal
+        }
+
+        if let durationProposal = durationProposal(
+            profile: profile,
+            sessions: sessions,
+            signatureDate: signatureDate,
+            today: todayStart,
+            calendar: calendar
+        ), !existingAdjustments.contains(where: { $0.signature == durationProposal.signature }) {
+            return durationProposal
+        }
+
+        return nil
+    }
+
+    static func effectiveProfile(
+        base profile: ProfileSnapshot,
+        adjustments: [TrainingPlanAdjustment],
+        on date: Date,
+        calendar: Calendar = .current
+    ) -> ProfileSnapshot {
+        adjustments
+            .filter {
+                $0.decision == .accepted
+                    && calendar.startOfDay(for: $0.effectiveDate) <= calendar.startOfDay(for: date)
+            }
+            .sorted { $0.effectiveDate < $1.effectiveDate }
+            .reduce(profile) { applying($1, to: $0) }
+    }
+
+    static func applying(_ proposal: TrainingAdaptationProposal, to profile: ProfileSnapshot) -> ProfileSnapshot {
+        var updated = profile
+        switch proposal.kind {
+        case .shortenSessions:
+            if let minutes = proposal.proposedSessionMinutes {
+                updated.gymSessionMinutes = min(max(minutes, 30), 90)
+            }
+        case .rescheduleTrainingDay:
+            guard let from = proposal.fromWeekday, let to = proposal.toWeekday else { return updated }
+            updated.preferredTrainingWeekdays.remove(from)
+            updated.preferredTrainingWeekdays.insert(to)
+        }
+        return updated
+    }
+
+    static func applying(_ adjustment: TrainingPlanAdjustment, to profile: ProfileSnapshot) -> ProfileSnapshot {
+        applying(
+            TrainingAdaptationProposal(
+                signature: adjustment.signature,
+                kind: adjustment.kind,
+                title: adjustment.title,
+                evidence: adjustment.evidence,
+                proposedChange: adjustment.proposedChange,
+                currentSessionMinutes: adjustment.currentSessionMinutes,
+                proposedSessionMinutes: adjustment.proposedSessionMinutes,
+                fromWeekday: adjustment.fromWeekday,
+                toWeekday: adjustment.toWeekday
+            ),
+            to: profile
+        )
+    }
+
+    private static func scheduleProposal(
+        profile: ProfileSnapshot,
+        sessions: [WorkoutSessionLog],
+        completions: [WorkoutCompletion],
+        signatureDate: Int,
+        today: Date,
+        calendar: Calendar
+    ) -> TrainingAdaptationProposal? {
+        let trainingPlan = WorkoutPlanner.trainingPlan(for: profile, on: today)
+        guard trainingPlan.gymWeekdays.count >= 2 else { return nil }
+        let windowStart = max(
+            calendar.startOfDay(for: profile.planStartDate),
+            calendar.date(byAdding: .day, value: -28, to: today) ?? today
+        )
+        let strengthIDsByWeekday = Dictionary(uniqueKeysWithValues: trainingPlan.gymWeekdays.map { weekday in
+            let currentWeekday = calendar.component(.weekday, from: today)
+            let daysBack = (currentWeekday - weekday + 7) % 7
+            let representativeDate = calendar.date(byAdding: .day, value: -daysBack, to: today) ?? today
+            let itemIDs = Set(
+                WorkoutPlanner.prescription(for: representativeDate, profile: profile)
+                    .items
+                    .filter(\.supportsSetLogging)
+                    .map(\.id)
+            )
+            return (weekday, itemIDs)
+        })
+
+        var dueByWeekday: [Int: Int] = [:]
+        var completedByWeekday: [Int: Int] = [:]
+        var day = windowStart
+        while day < today {
+            let weekday = calendar.component(.weekday, from: day)
+            if trainingPlan.gymWeekdays.contains(weekday) {
+                dueByWeekday[weekday, default: 0] += 1
+                if completedWorkout(
+                    on: day,
+                    strengthItemIDs: strengthIDsByWeekday[weekday, default: []],
+                    sessions: sessions,
+                    completions: completions,
+                    calendar: calendar
+                ) {
+                    completedByWeekday[weekday, default: 0] += 1
+                }
+            }
+            day = calendar.date(byAdding: .day, value: 1, to: day) ?? today
+        }
+
+        let weakest = trainingPlan.gymWeekdays
+            .compactMap { weekday -> (weekday: Int, due: Int, completion: Double)? in
+                let due = dueByWeekday[weekday, default: 0]
+                guard due >= 3 else { return nil }
+                return (weekday, due, Double(completedByWeekday[weekday, default: 0]) / Double(due))
+            }
+            .filter { $0.completion <= 0.5 }
+            .sorted { lhs, rhs in
+                lhs.completion == rhs.completion ? lhs.due > rhs.due : lhs.completion < rhs.completion
+            }
+            .first
+        guard let weakest else { return nil }
+
+        let remaining = trainingPlan.gymWeekdays.subtracting([weakest.weekday])
+        let candidates = Set(1...7).subtracting(trainingPlan.gymWeekdays)
+        guard let replacement = candidates.max(by: {
+            distributionScore($0, around: remaining) < distributionScore($1, around: remaining)
+        }) else { return nil }
+
+        let fromName = weekdayName(weakest.weekday, calendar: calendar)
+        let toName = weekdayName(replacement, calendar: calendar)
+        let completed = completedByWeekday[weakest.weekday, default: 0]
+        return TrainingAdaptationProposal(
+            signature: "training-v1-reschedule-\(signatureDate)-\(weakest.weekday)-\(replacement)",
+            kind: .rescheduleTrainingDay,
+            title: "Move your \(fromName) workout",
+            evidence: "You completed \(completed) of \(weakest.due) scheduled \(fromName) sessions in the last four weeks.",
+            proposedChange: "Move that recurring workout to \(toName) and keep the same weekly training volume.",
+            fromWeekday: weakest.weekday,
+            toWeekday: replacement
+        )
+    }
+
+    private static func durationProposal(
+        profile: ProfileSnapshot,
+        sessions: [WorkoutSessionLog],
+        signatureDate: Int,
+        today: Date,
+        calendar: Calendar
+    ) -> TrainingAdaptationProposal? {
+        let cutoff = calendar.date(byAdding: .day, value: -28, to: today) ?? today
+        let durations = sessions.compactMap { session -> Double? in
+            guard session.date >= cutoff,
+                  let completedAt = session.completedAt,
+                  completedAt > session.startedAt else { return nil }
+            let minutes = completedAt.timeIntervalSince(session.startedAt) / 60
+            return (10...180).contains(minutes) ? minutes : nil
+        }.sorted()
+        guard durations.count >= 3 else { return nil }
+        let median = durations.count.isMultiple(of: 2)
+            ? (durations[durations.count / 2 - 1] + durations[durations.count / 2]) / 2
+            : durations[durations.count / 2]
+        guard median >= Double(profile.gymSessionMinutes + 10), profile.gymSessionMinutes > 30 else { return nil }
+
+        let proposed = max(profile.gymSessionMinutes - 15, 30)
+        return TrainingAdaptationProposal(
+            signature: "training-v1-duration-\(signatureDate)-\(profile.gymSessionMinutes)-\(proposed)",
+            kind: .shortenSessions,
+            title: "Fit the workout to your time",
+            evidence: "Your last \(durations.count) completed sessions took a median of \(Int(median.rounded())) minutes against a \(profile.gymSessionMinutes)-minute plan.",
+            proposedChange: "Build future sessions for \(proposed) minutes by trimming lower-priority accessory work first.",
+            currentSessionMinutes: profile.gymSessionMinutes,
+            proposedSessionMinutes: proposed
+        )
+    }
+
+    private static func completedWorkout(
+        on date: Date,
+        strengthItemIDs: Set<String>,
+        sessions: [WorkoutSessionLog],
+        completions: [WorkoutCompletion],
+        calendar: Calendar
+    ) -> Bool {
+        if sessions.contains(where: { $0.completedAt != nil && calendar.isDate($0.date, inSameDayAs: date) }) {
+            return true
+        }
+        guard !strengthItemIDs.isEmpty else { return false }
+        let doneIDs = Set(completions.filter {
+            $0.status == .done && calendar.isDate($0.date, inSameDayAs: date)
+        }.map(\.itemID))
+        return strengthItemIDs.isSubset(of: doneIDs)
+    }
+
+    private static func distributionScore(_ weekday: Int, around existing: Set<Int>) -> Int {
+        guard !existing.isEmpty else { return 7 }
+        return existing.map { other in
+            let distance = abs(weekday - other)
+            return min(distance, 7 - distance)
+        }.min() ?? 0
+    }
+
+    private static func weekdayName(_ weekday: Int, calendar: Calendar) -> String {
+        let symbols = calendar.weekdaySymbols
+        guard symbols.indices.contains(weekday - 1) else { return "training day" }
+        return symbols[weekday - 1]
+    }
+
+    private static func startOfWeekMonday(for date: Date, calendar: Calendar) -> Date {
+        let day = calendar.startOfDay(for: date)
+        let weekday = calendar.component(.weekday, from: day)
+        let daysSinceMonday = (weekday + 5) % 7
+        return calendar.date(byAdding: .day, value: -daysSinceMonday, to: day) ?? day
+    }
+}

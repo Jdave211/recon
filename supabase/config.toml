@@ -1,0 +1,19 @@
+project_id = "recon"
+
+[functions.food-search]
+verify_jwt = true
+
+[functions.food-estimate]
+verify_jwt = true
+
+[functions.body-map]
+verify_jwt = true
+
+[functions.plan-build]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.account-export]
+verify_jwt = true

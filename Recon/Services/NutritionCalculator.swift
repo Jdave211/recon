@@ -1,6 +1,8 @@
 import Foundation
 
 enum NutritionCalculator {
+    private static let policy = PlanningPolicy.current
+
     static func target(for profile: ProfileSnapshot) -> NutritionTarget {
         target(for: profile, on: .now)
     }
@@ -47,7 +49,7 @@ enum NutritionCalculator {
             timeline: timeline,
             proteinRange: proteinRange,
             fatRange: fatRange,
-            adjustmentWindowDays: 14,
+            adjustmentWindowDays: policy.adjustmentWindowDays,
             summary: summary(for: profile, timeline: timeline, calorieDelta: targetCalories - maintenance),
             nutritionGuidance: nutritionGuidance(for: profile, macros: averageMacros, proteinRange: proteinRange, fatRange: fatRange, timeline: timeline),
             trainingGuidance: trainingGuidance(for: profile, timeline: timeline)
@@ -61,7 +63,8 @@ enum NutritionCalculator {
         let recommendedWeeklyChange = recommendedWeeklyRate(for: profile)
         let safeMaxWeeklyChange = safeMaxWeeklyRate(for: profile)
         let recommendedWeeks = weeksNeeded(for: totalChange, weeklyChange: recommendedWeeklyChange)
-        let requestedWeeks = profile.desiredTimelineWeeks.flatMap { $0 > 0 ? min($0, 104) : nil }
+        let requestedWeeks = profile.paceDifficulty.map { timelineWeeks(for: $0, profile: profile) }
+            ?? profile.desiredTimelineWeeks.flatMap { $0 > 0 ? min($0, policy.maximumRequestedTimelineWeeks) : nil }
 
         let effectiveWeeks: Int
         let safetyStatus: PlanSafetyStatus
@@ -115,15 +118,110 @@ enum NutritionCalculator {
         )
     }
 
+    static func timelineWeeks(for difficulty: GoalPaceDifficulty, profile: ProfileSnapshot) -> Int {
+        let currentWeight = max(profile.currentWeightPounds, 1)
+        let totalChange = abs(resolvedTargetWeight(for: profile) - currentWeight)
+        guard totalChange > 0.05 else { return 1 }
+
+        let selectedRate = presetWeeklyRate(for: difficulty, profile: profile)
+        return min(
+            policy.maximumRequestedTimelineWeeks,
+            weeksNeeded(for: totalChange, weeklyChange: selectedRate)
+        )
+    }
+
     static func basalMetabolicRate(for profile: ProfileSnapshot) -> Double {
         let weightKg = profile.currentWeightPounds * 0.45359237
         let heightCm = profile.heightInches * 2.54
-        let sexAdjustment = profile.sex == .male ? 5.0 : -161.0
+        let sexAdjustment = switch profile.sex {
+        case .male: 5.0
+        case .female: -161.0
+        case .nonBinary, .preferNotToSay: -78.0
+        }
         return 10.0 * weightKg + 6.25 * heightCm - 5.0 * Double(profile.age) + sexAdjustment
     }
 
     static func maintenanceCalories(for profile: ProfileSnapshot) -> Int {
         Int((basalMetabolicRate(for: profile) * profile.activityLevel.multiplier).rounded())
+    }
+
+    static func targetWeightBounds(for profile: ProfileSnapshot) -> TargetWeightBounds {
+        let currentWeight = max(profile.currentWeightPounds, 1)
+        let meaningfulChange = max(currentWeight * 0.01, 1)
+        let height = max(profile.heightInches, 1)
+        let healthyMinimum = roundedUpToHalf(weightPounds(forBMI: 18.5, heightInches: height))
+        let healthyMaximum = roundedDownToHalf(weightPounds(forBMI: 24.9, heightInches: height))
+
+        switch profile.goal {
+        case .cut:
+            let minimum = healthyMinimum
+            let maximum = roundedDownToHalf(currentWeight - meaningfulChange)
+            guard minimum <= maximum else {
+                return TargetWeightBounds(
+                    minimumPounds: roundedDownToHalf(currentWeight),
+                    maximumPounds: roundedDownToHalf(currentWeight),
+                    suggestedPounds: roundedDownToHalf(currentWeight),
+                    healthyMinimumPounds: healthyMinimum,
+                    healthyMaximumPounds: healthyMaximum,
+                    requiresBodyCompositionReview: false,
+                    isFeasible: false
+                )
+            }
+
+            let suggested = currentWeight > healthyMaximum
+                ? healthyMaximum
+                : roundedToHalf(max(healthyMinimum, currentWeight * 0.95))
+            return TargetWeightBounds(
+                minimumPounds: minimum,
+                maximumPounds: maximum,
+                suggestedPounds: min(max(suggested, minimum), maximum),
+                healthyMinimumPounds: healthyMinimum,
+                healthyMaximumPounds: healthyMaximum,
+                requiresBodyCompositionReview: false,
+                isFeasible: true
+            )
+        case .bulk:
+            let minimum = roundedUpToHalf(currentWeight + meaningfulChange)
+            let currentBMI = currentWeight * 703 / (height * height)
+            let controlledGainCeiling = max(currentWeight * 1.15, healthyMinimum)
+            let maximum = roundedDownToHalf(controlledGainCeiling)
+            guard currentBMI < 40, minimum <= maximum else {
+                return TargetWeightBounds(
+                    minimumPounds: roundedUpToHalf(currentWeight),
+                    maximumPounds: roundedUpToHalf(currentWeight),
+                    suggestedPounds: roundedUpToHalf(currentWeight),
+                    healthyMinimumPounds: healthyMinimum,
+                    healthyMaximumPounds: healthyMaximum,
+                    requiresBodyCompositionReview: true,
+                    isFeasible: false
+                )
+            }
+
+            let suggested = currentWeight < healthyMinimum
+                ? healthyMinimum
+                : roundedToHalf(currentWeight * 1.05)
+            return TargetWeightBounds(
+                minimumPounds: minimum,
+                maximumPounds: maximum,
+                suggestedPounds: min(max(suggested, minimum), maximum),
+                healthyMinimumPounds: healthyMinimum,
+                healthyMaximumPounds: healthyMaximum,
+                requiresBodyCompositionReview: currentBMI >= 30,
+                isFeasible: true
+            )
+        }
+    }
+
+    static func safeAdjustedCalories(
+        currentCalories: Int,
+        requestedDelta: Int,
+        profile: ProfileSnapshot
+    ) -> Int {
+        boundedTargetCalories(
+            currentCalories + min(max(requestedDelta, -policy.maximumWeeklyCalorieAdjustment), policy.maximumWeeklyCalorieAdjustment),
+            profile: profile,
+            maintenance: maintenanceCalories(for: profile)
+        )
     }
 
     static func totals(for entries: [FoodEntry], on date: Date = .now) -> DailyMacroTotals {
@@ -139,13 +237,23 @@ enum NutritionCalculator {
             }
     }
 
+    static func goalProgress(startingWeight: Double, currentWeight: Double, targetWeight: Double) -> Double {
+        let totalDistance = abs(targetWeight - startingWeight)
+        guard totalDistance > 0.05 else { return 1 }
+
+        let direction = targetWeight >= startingWeight ? 1.0 : -1.0
+        let progress = (currentWeight - startingWeight) * direction / totalDistance
+        return min(max(progress, 0), 1)
+    }
+
     private static func resolvedTargetWeight(for profile: ProfileSnapshot) -> Double {
         let current = max(profile.currentWeightPounds, 1)
+        let planStart = max(profile.startingWeightPounds ?? current, 1)
         if let target = profile.targetWeightPounds, target > 0 {
             switch profile.goal {
-            case .cut where target < current:
+            case .cut where target < planStart:
                 return target
-            case .bulk where target > current:
+            case .bulk where target > planStart:
                 return target
             default:
                 break
@@ -181,7 +289,7 @@ enum NutritionCalculator {
             case .advanced: percent = 0.002
             }
             let weeklyGain = min(bodyWeight * percent, 0.9)
-            return max(weeklyGain, 0.25)
+            return max(weeklyGain, 0.15)
         }
     }
 
@@ -189,22 +297,82 @@ enum NutritionCalculator {
         let bodyWeight = max(profile.currentWeightPounds, 1)
         switch profile.goal {
         case .cut:
-            let weeklyLoss = min(max(bodyWeight * 0.0125, 1.0), 2.25)
+            let weeklyLoss = min(max(bodyWeight * 0.01, 0.5), 2.0)
             return -weeklyLoss
         case .bulk:
             let percent: Double
             switch profile.experience {
-            case .beginner: percent = 0.006
-            case .intermediate: percent = 0.0045
-            case .advanced: percent = 0.003
+            case .beginner: percent = 0.005
+            case .intermediate: percent = 0.005
+            case .advanced: percent = 0.0035
             }
-            return min(max(bodyWeight * percent, 0.4), 1.25)
+            return min(max(bodyWeight * percent, 0.15), 1.0)
+        }
+    }
+
+    private static func presetWeeklyRate(
+        for difficulty: GoalPaceDifficulty,
+        profile: ProfileSnapshot
+    ) -> Double {
+        let bodyWeight = max(profile.currentWeightPounds, 1)
+        switch profile.goal {
+        case .cut:
+            let percent: Double
+            let poundsCap: Double
+            switch difficulty {
+            case .easy:
+                percent = 0.0045
+                poundsCap = 1.0
+            case .medium:
+                percent = 0.006
+                poundsCap = 1.5
+            case .hard:
+                percent = 0.008
+                poundsCap = 1.75
+            case .elite:
+                percent = 0.01
+                poundsCap = 2.0
+            }
+            return min(max(bodyWeight * percent, 0.5), poundsCap)
+        case .bulk:
+            let percent: Double
+            switch (profile.experience, difficulty) {
+            case (.beginner, .easy): percent = 0.0025
+            case (.beginner, .medium): percent = 0.0035
+            case (.beginner, .hard): percent = 0.00425
+            case (.beginner, .elite): percent = 0.005
+            case (.intermediate, .easy): percent = 0.002
+            case (.intermediate, .medium): percent = 0.003
+            case (.intermediate, .hard): percent = 0.00375
+            case (.intermediate, .elite): percent = 0.0045
+            case (.advanced, .easy): percent = 0.0015
+            case (.advanced, .medium): percent = 0.002
+            case (.advanced, .hard): percent = 0.00275
+            case (.advanced, .elite): percent = 0.0035
+            }
+            return min(max(bodyWeight * percent, 0.15), 1.0)
         }
     }
 
     private static func weeksNeeded(for totalChange: Double, weeklyChange: Double) -> Int {
         guard abs(totalChange) > 0.05, abs(weeklyChange) > 0.05 else { return 1 }
         return max(1, Int(ceil(abs(totalChange) / abs(weeklyChange))))
+    }
+
+    private static func roundedUpToHalf(_ value: Double) -> Double {
+        ceil(value * 2) / 2
+    }
+
+    private static func roundedDownToHalf(_ value: Double) -> Double {
+        floor(value * 2) / 2
+    }
+
+    private static func roundedToHalf(_ value: Double) -> Double {
+        (value * 2).rounded() / 2
+    }
+
+    private static func weightPounds(forBMI bmi: Double, heightInches: Double) -> Double {
+        bmi * heightInches * heightInches / 703
     }
 
     private static func currentWeekIndex(startDate: Date, currentDate: Date, totalWeeks: Int) -> Int {
@@ -227,22 +395,22 @@ enum NutritionCalculator {
     private static func boundedTargetCalories(_ calories: Int, profile: ProfileSnapshot, maintenance: Int) -> Int {
         switch profile.goal {
         case .cut:
-            let floor = profile.sex == .female ? 1300 : 1600
-            let deficitCap = Int(Double(maintenance) * 0.7)
+            let floor = policy.calorieFloor(for: profile.sex)
+            let deficitCap = Int(Double(maintenance) * (1 - policy.maximumDeficitFraction))
             return max(calories, max(floor, deficitCap))
         case .bulk:
-            return min(calories, maintenance + 650)
+            return min(calories, maintenance + policy.maximumBulkSurplusCalories)
         }
     }
 
     private static func dayTypeMacros(for profile: ProfileSnapshot, weeklyAverage: MacroTarget, trainingDays: Int) -> (MacroTarget, MacroTarget) {
         let clampedTrainingDays = min(max(trainingDays, 1), 6)
         let restDays = max(7 - clampedTrainingDays, 1)
-        let swing = profile.goal == .cut ? 100 : 150
+        let swing = profile.goal == .cut ? policy.cutTrainingDayCalorieSwing : policy.bulkTrainingDayCalorieSwing
         let trainingCalories = weeklyAverage.calories + swing
         let restCalories = max(
             (weeklyAverage.calories * 7 - trainingCalories * clampedTrainingDays) / restDays,
-            profile.sex == .female ? 1300 : 1600
+            policy.calorieFloor(for: profile.sex)
         )
 
         return (

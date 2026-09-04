@@ -3,26 +3,45 @@ import SwiftUI
 
 struct MoreView: View {
     @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject private var auth: AuthSessionStore
+    @EnvironmentObject private var syncEngine: SyncEngine
     @Bindable var profile: UserProfile
     @Query private var profiles: [UserProfile]
+    @Query private var healthConnections: [AppleHealthConnection]
 
     @State private var confirmRestartSetup = false
+    @State private var confirmDeleteAccount = false
+    @State private var confirmDiscardAndSignOut = false
+    @State private var accountError: String?
+    @State private var exportURL: URL?
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     NavigationLink {
-                        ProgressScreen(profile: profile)
+                        SettingsView(profile: profile)
                     } label: {
-                        Label("Progress", systemImage: "chart.line.uptrend.xyaxis")
+                        Label("Plan and profile", systemImage: "slider.horizontal.3")
                     }
 
                     NavigationLink {
-                        SettingsView(profile: profile)
+                        AppleHealthConnectionScreen()
                     } label: {
-                        Label("Settings", systemImage: "gearshape")
+                        HStack(spacing: 12) {
+                            AppleHealthBrandIcon(size: 28)
+                            Text("Apple Health")
+                            Spacer()
+                            Text(healthConnections.first?.isEnabled == true ? "Connected" : "Not connected")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                }
+                .listRowBackground(ReconMainChrome.card)
+
+                if case .authenticated = auth.state {
+                    accountSection
                 }
 
                 Section {
@@ -34,8 +53,15 @@ struct MoreView: View {
                 } footer: {
                     Text("Returns to onboarding. Existing food logs, weight logs, and workout history stay on this device.")
                 }
+                .listRowBackground(ReconMainChrome.card)
             }
-            .navigationTitle("More")
+            .scrollContentBackground(.hidden)
+            .background(ReconMainChrome.canvas.ignoresSafeArea())
+            .foregroundStyle(ReconMainChrome.primary)
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(ReconMainChrome.canvas, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .confirmationDialog("Restart setup?", isPresented: $confirmRestartSetup, titleVisibility: .visible) {
                 Button("Go to onboarding", role: .destructive) {
                     restartSetup()
@@ -44,6 +70,140 @@ struct MoreView: View {
             } message: {
                 Text("Recon will remove the current profile and show onboarding again.")
             }
+            .confirmationDialog("Discard unsynced changes?", isPresented: $confirmDiscardAndSignOut, titleVisibility: .visible) {
+                Button("Discard and sign out", role: .destructive) {
+                    Task { await finishSignOut(discardPending: true) }
+                }
+                Button("Keep me signed in", role: .cancel) {}
+            } message: {
+                Text("Recon could not upload every recent change. Signing out now will discard those pending changes from this device.")
+            }
+            .confirmationDialog("Permanently delete account?", isPresented: $confirmDeleteAccount, titleVisibility: .visible) {
+                Button("Delete account", role: .destructive) {
+                    Task { await deleteAccount() }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This permanently deletes your synced Recon account and clears its local data. Apple Health data remains managed by Apple Health.")
+            }
+            .alert("Account action failed", isPresented: Binding(
+                get: { accountError != nil },
+                set: { if !$0 { accountError = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(accountError ?? "Try again.")
+            }
+        }
+    }
+
+    private var accountSection: some View {
+        Section("Account") {
+            HStack {
+                Label("Sync", systemImage: syncIcon)
+                Spacer()
+                Text(syncLabel)
+                    .font(.caption)
+                    .foregroundStyle(syncEngine.state == .failed ? .red : .secondary)
+            }
+
+            Button {
+                Task { await syncNow() }
+            } label: {
+                Label("Sync now", systemImage: "arrow.triangle.2.circlepath")
+            }
+            .disabled(syncEngine.state == .syncing)
+
+            if let exportURL {
+                ShareLink(item: exportURL) {
+                    Label("Share account export", systemImage: "square.and.arrow.up")
+                }
+            } else {
+                Button {
+                    Task { await prepareExport() }
+                } label: {
+                    Label("Prepare account export", systemImage: "archivebox")
+                }
+            }
+
+            Button {
+                Task { await requestSignOut() }
+            } label: {
+                Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
+            }
+
+            Button(role: .destructive) {
+                confirmDeleteAccount = true
+            } label: {
+                Label("Delete account", systemImage: "trash")
+            }
+        }
+        .listRowBackground(ReconMainChrome.card)
+    }
+
+    private var syncIcon: String {
+        switch syncEngine.state {
+        case .idle: "checkmark.icloud"
+        case .syncing: "arrow.triangle.2.circlepath.icloud"
+        case .failed: "exclamationmark.icloud"
+        }
+    }
+
+    private var syncLabel: String {
+        switch syncEngine.state {
+        case .idle:
+            syncEngine.lastSyncAt.map { "Updated \($0.formatted(.relative(presentation: .named)))" } ?? "Ready"
+        case .syncing: "Syncing"
+        case .failed: "Needs attention"
+        }
+    }
+
+    private func syncNow() async {
+        guard case let .authenticated(userID, email) = auth.state, let client = auth.client else { return }
+        await syncEngine.sync(userID: userID, email: email, client: client, modelContext: modelContext)
+        accountError = syncEngine.lastError
+    }
+
+    private func requestSignOut() async {
+        await syncNow()
+        if syncEngine.pendingChangeCount(modelContext) > 0 {
+            confirmDiscardAndSignOut = true
+        } else {
+            await finishSignOut(discardPending: false)
+        }
+    }
+
+    private func finishSignOut(discardPending: Bool) async {
+        do {
+            if discardPending { try syncEngine.discardPendingChanges(modelContext) }
+            try await auth.signOut()
+            try syncEngine.clearSyncedLocalData(modelContext)
+        } catch {
+            accountError = error.localizedDescription
+        }
+    }
+
+    private func prepareExport() async {
+        guard case .authenticated = auth.state, let client = auth.client else { return }
+        do {
+            await syncNow()
+            let data = try await syncEngine.exportAccountData(client: client)
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("Recon-Export-\(Date.now.formatted(.iso8601.year().month().day())).json")
+            try data.write(to: url, options: .atomic)
+            exportURL = url
+        } catch {
+            accountError = error.localizedDescription
+        }
+    }
+
+    private func deleteAccount() async {
+        guard let client = auth.client else { return }
+        do {
+            try await syncEngine.deleteAccount(client: client)
+            try? await auth.signOut()
+            try syncEngine.clearSyncedLocalData(modelContext)
+        } catch {
+            accountError = error.localizedDescription
         }
     }
 

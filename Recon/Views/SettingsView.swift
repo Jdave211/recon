@@ -9,6 +9,8 @@ struct SettingsView: View {
     @Query private var completions: [WorkoutCompletion]
     @Query private var weights: [WeightLog]
     @Query private var checkIns: [DailyCheckIn]
+    @Query private var revisions: [PlanRevision]
+    @State private var originalSnapshot: ProfileSnapshot?
 
     var body: some View {
         NavigationStack {
@@ -40,7 +42,7 @@ struct SettingsView: View {
                 }
 
                 Section("Profile") {
-                    Stepper("Age \(profile.age)", value: $profile.age, in: 13...90)
+                    Stepper("Age \(profile.age)", value: $profile.age, in: 18...90)
                     TextField("Weight", value: $profile.currentWeightPounds, format: .number.precision(.fractionLength(1)))
                         .keyboardType(.decimalPad)
                     Picker("Activity", selection: activityBinding) {
@@ -53,12 +55,27 @@ struct SettingsView: View {
                             Text(level.title).tag(level)
                         }
                     }
-                    Toggle("Include cardio and steps", isOn: $profile.wantsCardio)
                 }
 
-                Section("Planned") {
-                    Label("Apple Sign In will be added when backend auth is ready.", systemImage: "person.crop.circle.badge.plus")
-                    Label("Supabase food estimation and barcode lookup plug into the existing service protocol.", systemImage: "server.rack")
+                Section("Training plan") {
+                    Stepper(
+                        "Gym sessions \(profile.gymSessionMinutes) min",
+                        value: $profile.gymSessionMinutes,
+                        in: 30...90,
+                        step: 15
+                    )
+                    Toggle("Add conditioning when useful", isOn: $profile.wantsCardio)
+                    ForEach(ConditioningActivity.optionalExtraCases) { activity in
+                        Toggle(isOn: conditioningBinding(for: activity)) {
+                            Label(activity.title, systemImage: activity.systemImage)
+                        }
+                    }
+                    Toggle("Suggest other activities", isOn: $profile.openToConditioningSuggestions)
+
+                    let plan = WorkoutPlanner.trainingPlan(for: profile.snapshot)
+                    Text("\(plan.splitName) · \(plan.gymWeekdays.count)x gym · \(plan.dailyStepTarget.formatted()) steps daily")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section {
@@ -69,7 +86,15 @@ struct SettingsView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .reconScreenBackground()
             .navigationTitle("Settings")
+            .onAppear {
+                originalSnapshot = profile.snapshot
+            }
+            .onDisappear {
+                preservePlanRevisionIfNeeded()
+            }
         }
     }
 
@@ -102,7 +127,10 @@ struct SettingsView: View {
     private var desiredTimelineBinding: Binding<Int> {
         Binding(
             get: { profile.desiredTimelineWeeks ?? 0 },
-            set: { profile.desiredTimelineWeeks = $0 > 0 ? $0 : nil }
+            set: { weeks in
+                profile.desiredTimelineWeeks = weeks > 0 ? weeks : nil
+                profile.paceDifficultyRaw = nil
+            }
         )
     }
 
@@ -120,11 +148,69 @@ struct SettingsView: View {
         )
     }
 
+    private func conditioningBinding(for activity: ConditioningActivity) -> Binding<Bool> {
+        Binding(
+            get: {
+                Set(profile.preferredConditioningRaw.split(separator: ",").compactMap {
+                    ConditioningActivity(rawValue: String($0))
+                }).contains(activity)
+            },
+            set: { isSelected in
+                var selected = Set(profile.preferredConditioningRaw.split(separator: ",").compactMap {
+                    ConditioningActivity(rawValue: String($0))
+                })
+                if isSelected {
+                    selected.insert(activity)
+                } else {
+                    selected.remove(activity)
+                }
+                profile.preferredConditioningRaw = selected.map(\.rawValue).sorted().joined(separator: ",")
+            }
+        )
+    }
+
     private func resetAllData() {
-        foods.forEach(modelContext.delete)
-        completions.forEach(modelContext.delete)
-        weights.forEach(modelContext.delete)
-        checkIns.forEach(modelContext.delete)
-        profiles.forEach(modelContext.delete)
+        try? modelContext.delete(model: FoodEntry.self)
+        try? modelContext.delete(model: WorkoutCompletion.self)
+        try? modelContext.delete(model: WeightLog.self)
+        try? modelContext.delete(model: BodyProgressPhoto.self)
+        try? modelContext.delete(model: BodyProgressCheckIn.self)
+        try? modelContext.delete(model: DailyCheckIn.self)
+        try? modelContext.delete(model: NutritionDayLog.self)
+        try? modelContext.delete(model: PlanRevision.self)
+        try? modelContext.delete(model: WeeklyProgressReview.self)
+        try? modelContext.delete(model: WorkoutSessionLog.self)
+        try? modelContext.delete(model: ExercisePerformanceLog.self)
+        try? modelContext.delete(model: WorkoutSetLog.self)
+        try? modelContext.delete(model: ExerciseSubstitutionPreference.self)
+        try? modelContext.delete(model: TrainingPlanAdjustment.self)
+        try? modelContext.delete(model: DailyActivitySummary.self)
+        try? modelContext.delete(model: HealthBodyMeasurement.self)
+        try? modelContext.delete(model: HealthWorkoutRecord.self)
+        try? modelContext.delete(model: HealthRecoverySummary.self)
+        try? modelContext.delete(model: HealthNutritionSummary.self)
+        try? modelContext.delete(model: AppleHealthConnection.self)
+        try? modelContext.delete(model: ProgressScoreRecord.self)
+        try? modelContext.delete(model: ProgressAchievement.self)
+        try? modelContext.delete(model: AnatomyRegionPriority.self)
+        try? modelContext.delete(model: AnatomyGoal.self)
+        try? modelContext.delete(model: BodyScanMeasurement.self)
+        try? modelContext.delete(model: BodyScanRecord.self)
+        try? modelContext.delete(model: UserProfile.self)
+        OnboardingDraftStore.clear()
+    }
+
+    private func preservePlanRevisionIfNeeded() {
+        guard let originalSnapshot, originalSnapshot != profile.snapshot else { return }
+        let tomorrow = Calendar.current.date(
+            byAdding: .day,
+            value: 1,
+            to: Calendar.current.startOfDay(for: .now)
+        ) ?? .now
+        let revision = ProgressEngine.makeInitialRevision(profile: profile.snapshot, on: tomorrow)
+        revision.effectiveDate = tomorrow
+        revision.sourceRaw = PlanRevisionSource.manual.rawValue
+        revision.rationale = "Plan and profile updated"
+        modelContext.insert(revision)
     }
 }

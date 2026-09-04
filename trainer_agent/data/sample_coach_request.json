@@ -1,0 +1,22 @@
+{
+  "question": "Why is walking included during my cut, and what can I swap for the leg press?",
+  "planContext": {
+    "policyVersion": 1,
+    "goal": "cut",
+    "experience": "beginner",
+    "equipment": ["fullGym"],
+    "currentPhase": "Base",
+    "calorieTarget": 2200,
+    "proteinTargetGrams": 180,
+    "weeklyCalorieBudget": 15400,
+    "targetWeeklyWeightChangePounds": -1.2,
+    "strengthDays": 3,
+    "sessionMinutes": 60,
+    "dailyStepTarget": 8000,
+    "weeklyConditioningMinutes": 75,
+    "prescribedExerciseIds": ["Barbell_Full_Squat", "Leg_Press"],
+    "evidence": {"finishedNutritionDays": 5, "strengthAdherence": 0.9},
+    "allowedAdjustments": ["exercise_substitution"],
+    "safetyFlags": []
+  }
+}

@@ -30,12 +30,42 @@
 		01A000000000000000000015 /* ExerciseImages in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000015 /* ExerciseImages */; };
 		01A000000000000000000016 /* ScheduleCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000016 /* ScheduleCalendarView.swift */; };
 		01A000000000000000000017 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000017 /* MoreView.swift */; };
+		01A000000000000000000018 /* EngagementPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000018 /* EngagementPlanner.swift */; };
+		01A000000000000000000019 /* recon-companion.png in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000019 /* recon-companion.png */; };
+		01A00000000000000000001A /* BodyProgressAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001A /* BodyProgressAnalyzer.swift */; };
+		01A00000000000000000001B /* ProgressEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001B /* ProgressEngine.swift */; };
+		01A00000000000000000001C /* HealthDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001C /* HealthDataService.swift */; };
+		01A00000000000000000001D /* AppleHealthIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001E /* AppleHealthIcon.png */; };
+		01A000000000000000000020 /* BodyScanService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000020 /* BodyScanService.swift */; };
+		01A000000000000000000021 /* BodyCaptureValidationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000021 /* BodyCaptureValidationService.swift */; };
+		01A000000000000000000022 /* AnatomyMorphEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000022 /* AnatomyMorphEngine.swift */; };
+		01A000000000000000000023 /* AnatomyRendererView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000023 /* AnatomyRendererView.swift */; };
+		01A000000000000000000024 /* AnatomyGoalStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000024 /* AnatomyGoalStudioView.swift */; };
+		01A000000000000000000025 /* DebugDemoDataSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000025 /* DebugDemoDataSeeder.swift */; };
+		01A000000000000000000026 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 01P000000000000000000001 /* Supabase */; };
+		02A000000000000000000003 /* MuscleMap in Frameworks */ = {isa = PBXBuildFile; productRef = 02P000000000000000000003 /* MuscleMap */; };
+		01A000000000000000000027 /* ReconConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000027 /* ReconConfiguration.swift */; };
+		01A000000000000000000028 /* AuthSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000028 /* AuthSessionStore.swift */; };
+		01A000000000000000000029 /* SyncDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000029 /* SyncDataModels.swift */; };
+		01A000000000000000000030 /* WelcomeGym.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000030 /* WelcomeGym.jpg */; };
+		01A000000000000000000031 /* WelcomeLoop.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000031 /* WelcomeLoop.mp4 */; };
+		01A000000000000000000037 /* PlanPhotos in Resources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000037 /* PlanPhotos */; };
+		01A000000000000000000032 /* AIPlanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000032 /* AIPlanModels.swift */; };
+		01A000000000000000000033 /* PlanBlueprintBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000033 /* PlanBlueprintBuilder.swift */; };
+		01A000000000000000000034 /* AIPlanService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000034 /* AIPlanService.swift */; };
+		01A000000000000000000035 /* NormalizedSyncRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000035 /* NormalizedSyncRows.swift */; };
+		01A000000000000000000036 /* NormalizedSyncStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000036 /* NormalizedSyncStore.swift */; };
+		01A000000000000000000038 /* RunnaInspiredMainViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000038 /* RunnaInspiredMainViews.swift */; };
 		01A000000000000000000101 /* NutritionCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000101 /* NutritionCalculatorTests.swift */; };
 		01A000000000000000000102 /* WorkoutPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000102 /* WorkoutPlannerTests.swift */; };
 		01A000000000000000000103 /* FoodEstimationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000103 /* FoodEstimationServiceTests.swift */; };
 		01A000000000000000000104 /* PlanAdvisorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000104 /* PlanAdvisorTests.swift */; };
 		01A000000000000000000105 /* PersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000105 /* PersistenceTests.swift */; };
 		01A000000000000000000106 /* ExerciseCatalogServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */; };
+		01A000000000000000000107 /* AnatomyGoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000107 /* AnatomyGoalTests.swift */; };
+		01A000000000000000000108 /* AIPlanBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000108 /* AIPlanBuilderTests.swift */; };
+		02A000000000000000000001 /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02B000000000000000000001 /* SyncEngine.swift */; };
+		02A000000000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 02B000000000000000000002 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,19 +102,62 @@
 		01B000000000000000000015 /* ExerciseImages */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ExerciseImages; sourceTree = "<group>"; };
 		01B000000000000000000016 /* ScheduleCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCalendarView.swift; sourceTree = "<group>"; };
 		01B000000000000000000017 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		01B000000000000000000018 /* EngagementPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngagementPlanner.swift; sourceTree = "<group>"; };
+		01B000000000000000000019 /* recon-companion.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "recon-companion.png"; sourceTree = "<group>"; };
+		01B00000000000000000001A /* BodyProgressAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyProgressAnalyzer.swift; sourceTree = "<group>"; };
+		01B00000000000000000001B /* ProgressEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressEngine.swift; sourceTree = "<group>"; };
+		01B00000000000000000001C /* HealthDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataService.swift; sourceTree = "<group>"; };
+		01B00000000000000000001D /* Recon.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Recon.entitlements; sourceTree = "<group>"; };
+		01B00000000000000000001E /* AppleHealthIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppleHealthIcon.png; sourceTree = "<group>"; };
+		01B000000000000000000020 /* BodyScanService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyScanService.swift; sourceTree = "<group>"; };
+		01B000000000000000000021 /* BodyCaptureValidationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyCaptureValidationService.swift; sourceTree = "<group>"; };
+		01B000000000000000000022 /* AnatomyMorphEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnatomyMorphEngine.swift; sourceTree = "<group>"; };
+		01B000000000000000000023 /* AnatomyRendererView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnatomyRendererView.swift; sourceTree = "<group>"; };
+		01B000000000000000000024 /* AnatomyGoalStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnatomyGoalStudioView.swift; sourceTree = "<group>"; };
+		01B000000000000000000025 /* DebugDemoDataSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugDemoDataSeeder.swift; sourceTree = "<group>"; };
+		01B000000000000000000027 /* ReconConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconConfiguration.swift; sourceTree = "<group>"; };
+		01B000000000000000000028 /* AuthSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionStore.swift; sourceTree = "<group>"; };
+		01B000000000000000000029 /* SyncDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncDataModels.swift; sourceTree = "<group>"; };
+		01B000000000000000000030 /* WelcomeGym.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = WelcomeGym.jpg; sourceTree = "<group>"; };
+		01B000000000000000000038 /* RunnaInspiredMainViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnaInspiredMainViews.swift; sourceTree = "<group>"; };
+		01B000000000000000000031 /* WelcomeLoop.mp4 */ = {isa = PBXFileReference; lastKnownFileType = video.mp4; path = WelcomeLoop.mp4; sourceTree = "<group>"; };
+		01B000000000000000000037 /* PlanPhotos */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PlanPhotos; sourceTree = "<group>"; };
+		01B000000000000000000032 /* AIPlanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPlanModels.swift; sourceTree = "<group>"; };
+		01B000000000000000000033 /* PlanBlueprintBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanBlueprintBuilder.swift; sourceTree = "<group>"; };
+		01B000000000000000000034 /* AIPlanService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPlanService.swift; sourceTree = "<group>"; };
+		01B000000000000000000035 /* NormalizedSyncRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormalizedSyncRows.swift; sourceTree = "<group>"; };
+		01B000000000000000000036 /* NormalizedSyncStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NormalizedSyncStore.swift; sourceTree = "<group>"; };
 		01B000000000000000000101 /* NutritionCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionCalculatorTests.swift; sourceTree = "<group>"; };
 		01B000000000000000000102 /* WorkoutPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlannerTests.swift; sourceTree = "<group>"; };
 		01B000000000000000000103 /* FoodEstimationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEstimationServiceTests.swift; sourceTree = "<group>"; };
 		01B000000000000000000104 /* PlanAdvisorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanAdvisorTests.swift; sourceTree = "<group>"; };
 		01B000000000000000000105 /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCatalogServiceTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000108 /* AIPlanBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPlanBuilderTests.swift; sourceTree = "<group>"; };
+		01B000000000000000000107 /* AnatomyGoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnatomyGoalTests.swift; sourceTree = "<group>"; };
 		01F000000000000000000001 /* Recon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Recon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01F000000000000000000002 /* ReconTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReconTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		02B000000000000000000001 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngine.swift; sourceTree = "<group>"; };
+		02B000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		01G000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		01G000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		01G000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01A000000000000000000026 /* Supabase in Frameworks */,
+				02A000000000000000000003 /* MuscleMap in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01G000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -102,6 +175,7 @@
 			children = (
 				01B000000000000000000001 /* ReconApp.swift */,
 				01B000000000000000000002 /* RootView.swift */,
+				01B00000000000000000001D /* Recon.entitlements */,
 				01H000000000000000000003 /* Domain */,
 				01H000000000000000000004 /* Services */,
 				01H000000000000000000005 /* Views */,
@@ -114,7 +188,10 @@
 			isa = PBXGroup;
 			children = (
 				01B000000000000000000003 /* Models.swift */,
+				01B000000000000000000032 /* AIPlanModels.swift */,
 				01B000000000000000000004 /* SwiftDataModels.swift */,
+				01B000000000000000000029 /* SyncDataModels.swift */,
+				01B000000000000000000035 /* NormalizedSyncRows.swift */,
 				01B000000000000000000005 /* DateHelpers.swift */,
 			);
 			path = Domain;
@@ -125,9 +202,23 @@
 			children = (
 				01B000000000000000000006 /* NutritionCalculator.swift */,
 				01B000000000000000000007 /* WorkoutPlanner.swift */,
+				01B000000000000000000033 /* PlanBlueprintBuilder.swift */,
+				01B000000000000000000034 /* AIPlanService.swift */,
 				01B000000000000000000008 /* FoodEstimationService.swift */,
 				01B000000000000000000009 /* PlanAdvisor.swift */,
 				01B000000000000000000013 /* ExerciseCatalogService.swift */,
+				01B000000000000000000018 /* EngagementPlanner.swift */,
+				01B00000000000000000001A /* BodyProgressAnalyzer.swift */,
+				01B00000000000000000001B /* ProgressEngine.swift */,
+				01B00000000000000000001C /* HealthDataService.swift */,
+				01B000000000000000000020 /* BodyScanService.swift */,
+				01B000000000000000000021 /* BodyCaptureValidationService.swift */,
+				01B000000000000000000022 /* AnatomyMorphEngine.swift */,
+				01B000000000000000000025 /* DebugDemoDataSeeder.swift */,
+				01B000000000000000000027 /* ReconConfiguration.swift */,
+				01B000000000000000000028 /* AuthSessionStore.swift */,
+				02B000000000000000000001 /* SyncEngine.swift */,
+				01B000000000000000000036 /* NormalizedSyncStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -146,6 +237,9 @@
 				01B000000000000000000017 /* MoreView.swift */,
 				01B000000000000000000010 /* ProgressScreen.swift */,
 				01B000000000000000000011 /* SettingsView.swift */,
+				01B000000000000000000023 /* AnatomyRendererView.swift */,
+				01B000000000000000000024 /* AnatomyGoalStudioView.swift */,
+				01B000000000000000000038 /* RunnaInspiredMainViews.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -159,6 +253,8 @@
 				01B000000000000000000104 /* PlanAdvisorTests.swift */,
 				01B000000000000000000105 /* PersistenceTests.swift */,
 				01B000000000000000000106 /* ExerciseCatalogServiceTests.swift */,
+				01B000000000000000000107 /* AnatomyGoalTests.swift */,
+				01B000000000000000000108 /* AIPlanBuilderTests.swift */,
 			);
 			path = ReconTests;
 			sourceTree = "<group>";
@@ -177,6 +273,12 @@
 			children = (
 				01B000000000000000000012 /* exercises.normalized.json */,
 				01B000000000000000000015 /* ExerciseImages */,
+				01B000000000000000000019 /* recon-companion.png */,
+				01B00000000000000000001E /* AppleHealthIcon.png */,
+				01B000000000000000000030 /* WelcomeGym.jpg */,
+				01B000000000000000000031 /* WelcomeLoop.mp4 */,
+				01B000000000000000000037 /* PlanPhotos */,
+				02B000000000000000000002 /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -192,9 +294,15 @@
 				01G000000000000000000001 /* Frameworks */,
 				01K000000000000000000001 /* Resources */,
 			);
-			buildRules = ();
-			dependencies = ();
+			buildRules = (
+			);
+			dependencies = (
+			);
 			name = Recon;
+			packageProductDependencies = (
+				01P000000000000000000001 /* Supabase */,
+				02P000000000000000000003 /* MuscleMap */,
+			);
 			productName = Recon;
 			productReference = 01F000000000000000000001 /* Recon.app */;
 			productType = "com.apple.product-type.application";
@@ -207,7 +315,8 @@
 				01G000000000000000000002 /* Frameworks */,
 				01K000000000000000000002 /* Resources */,
 			);
-			buildRules = ();
+			buildRules = (
+			);
 			dependencies = (
 				01L000000000000000000001 /* PBXTargetDependency */,
 			);
@@ -226,16 +335,36 @@
 				LastSwiftUpdateCheck = 2630;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
-					01E000000000000000000001 = { CreatedOnToolsVersion = 26.3; };
-					01E000000000000000000002 = { CreatedOnToolsVersion = 26.3; TestTargetID = 01E000000000000000000001; };
+					01E000000000000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+						SystemCapabilities = {
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+							com.apple.SignInWithApple = {
+								enabled = 1;
+							};
+						};
+					};
+					01E000000000000000000002 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 01E000000000000000000001;
+					};
 				};
 			};
 			buildConfigurationList = 01I000000000000000000003 /* Build configuration list for PBXProject "Recon" */;
 			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (en, Base);
+			knownRegions = (
+				en,
+				Base,
+			);
 			mainGroup = 01H000000000000000000001;
+			packageReferences = (
+				01N000000000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				02N000000000000000000003 /* XCRemoteSwiftPackageReference "MuscleMap" */,
+			);
 			productRefGroup = 01H000000000000000000007 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -247,8 +376,28 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		01K000000000000000000001 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (01A000000000000000000012 /* exercises.normalized.json in Resources */, 01A000000000000000000015 /* ExerciseImages in Resources */); runOnlyForDeploymentPostprocessing = 0; };
-		01K000000000000000000002 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		01K000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01A000000000000000000012 /* exercises.normalized.json in Resources */,
+				01A000000000000000000015 /* ExerciseImages in Resources */,
+				01A000000000000000000019 /* recon-companion.png in Resources */,
+				01A00000000000000000001D /* AppleHealthIcon.png in Resources */,
+				01A000000000000000000030 /* WelcomeGym.jpg in Resources */,
+				01A000000000000000000031 /* WelcomeLoop.mp4 in Resources */,
+				01A000000000000000000037 /* PlanPhotos in Resources */,
+				02A000000000000000000002 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		01K000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -259,12 +408,29 @@
 				01A000000000000000000001 /* ReconApp.swift in Sources */,
 				01A000000000000000000002 /* RootView.swift in Sources */,
 				01A000000000000000000003 /* Models.swift in Sources */,
+				01A000000000000000000032 /* AIPlanModels.swift in Sources */,
 				01A000000000000000000004 /* SwiftDataModels.swift in Sources */,
 				01A000000000000000000005 /* DateHelpers.swift in Sources */,
 				01A000000000000000000006 /* NutritionCalculator.swift in Sources */,
 				01A000000000000000000007 /* WorkoutPlanner.swift in Sources */,
+				01A000000000000000000033 /* PlanBlueprintBuilder.swift in Sources */,
+				01A000000000000000000034 /* AIPlanService.swift in Sources */,
 				01A000000000000000000008 /* FoodEstimationService.swift in Sources */,
 				01A000000000000000000009 /* PlanAdvisor.swift in Sources */,
+				01A000000000000000000018 /* EngagementPlanner.swift in Sources */,
+				01A00000000000000000001A /* BodyProgressAnalyzer.swift in Sources */,
+				01A00000000000000000001B /* ProgressEngine.swift in Sources */,
+				01A00000000000000000001C /* HealthDataService.swift in Sources */,
+				01A000000000000000000020 /* BodyScanService.swift in Sources */,
+				01A000000000000000000021 /* BodyCaptureValidationService.swift in Sources */,
+				01A000000000000000000022 /* AnatomyMorphEngine.swift in Sources */,
+				01A000000000000000000025 /* DebugDemoDataSeeder.swift in Sources */,
+				01A000000000000000000027 /* ReconConfiguration.swift in Sources */,
+				01A000000000000000000028 /* AuthSessionStore.swift in Sources */,
+				01A000000000000000000029 /* SyncDataModels.swift in Sources */,
+				01A000000000000000000035 /* NormalizedSyncRows.swift in Sources */,
+				02A000000000000000000001 /* SyncEngine.swift in Sources */,
+				01A000000000000000000036 /* NormalizedSyncStore.swift in Sources */,
 				01A000000000000000000013 /* ExerciseCatalogService.swift in Sources */,
 				01A00000000000000000000A /* ReconStyle.swift in Sources */,
 				01A00000000000000000000B /* OnboardingView.swift in Sources */,
@@ -277,6 +443,9 @@
 				01A000000000000000000017 /* MoreView.swift in Sources */,
 				01A000000000000000000010 /* ProgressScreen.swift in Sources */,
 				01A000000000000000000011 /* SettingsView.swift in Sources */,
+				01A000000000000000000023 /* AnatomyRendererView.swift in Sources */,
+				01A000000000000000000024 /* AnatomyGoalStudioView.swift in Sources */,
+				01A000000000000000000038 /* RunnaInspiredMainViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -290,13 +459,19 @@
 				01A000000000000000000104 /* PlanAdvisorTests.swift in Sources */,
 				01A000000000000000000105 /* PersistenceTests.swift in Sources */,
 				01A000000000000000000106 /* ExerciseCatalogServiceTests.swift in Sources */,
+				01A000000000000000000107 /* AnatomyGoalTests.swift in Sources */,
+				01A000000000000000000108 /* AIPlanBuilderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		01L000000000000000000001 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 01E000000000000000000001 /* Recon */; targetProxy = 01C000000000000000000001 /* PBXContainerItemProxy */; };
+		01L000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 01E000000000000000000001 /* Recon */;
+			targetProxy = 01C000000000000000000001 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -340,7 +515,10 @@
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -413,24 +591,39 @@
 		01M000000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				CODE_SIGN_ENTITLEMENTS = Recon/ReconDebug.entitlements;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U8FPZXV6X6;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Recon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Recon uses the camera for optional front and side anatomy scans that you start.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Recon reads your steps and workouts to track activity and recognize completed training. Imported records stay on this device.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Recon can estimate macros from a food photo you choose.";
+				INFOPLIST_KEY_ReconBodyScanBaseURL = "$(RECON_BODY_SCAN_BASE_URL)";
+				INFOPLIST_KEY_ReconSupabasePublishableKey = "$(RECON_SUPABASE_PUBLISHABLE_KEY)";
+				INFOPLIST_KEY_ReconSupabaseURL = "$(RECON_SUPABASE_URL)";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davejaga.recon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "Recon Development HealthKit";
+				RECON_BODY_SCAN_BASE_URL = "";
+				RECON_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Lg2kU6dTQ3hjRY5XCbOBXQ_L1etWSeL";
+				RECON_SUPABASE_URL = "https://rtkfgbopsqtbpiewzuip.supabase.co";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -440,24 +633,39 @@
 		01M000000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Recon/Recon.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U8FPZXV6X6;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Recon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Recon uses the camera for optional front and side anatomy scans that you start.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Recon reads your steps and workouts to track activity and recognize completed training. Imported records stay on this device.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Recon can estimate macros from a food photo you choose.";
+				INFOPLIST_KEY_ReconBodyScanBaseURL = "$(RECON_BODY_SCAN_BASE_URL)";
+				INFOPLIST_KEY_ReconSupabasePublishableKey = "$(RECON_SUPABASE_PUBLISHABLE_KEY)";
+				INFOPLIST_KEY_ReconSupabaseURL = "$(RECON_SUPABASE_URL)";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davejaga.recon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				RECON_BODY_SCAN_BASE_URL = "";
+				RECON_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Lg2kU6dTQ3hjRY5XCbOBXQ_L1etWSeL";
+				RECON_SUPABASE_URL = "https://rtkfgbopsqtbpiewzuip.supabase.co";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -469,11 +677,15 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = U8FPZXV6X6;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
-				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app.tests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davejaga.recon.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -486,11 +698,15 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = U8FPZXV6X6;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks");
-				PRODUCT_BUNDLE_IDENTIFIER = com.recon.app.tests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davejaga.recon.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -503,23 +719,64 @@
 /* Begin XCConfigurationList section */
 		01I000000000000000000001 /* Build configuration list for PBXNativeTarget "Recon" */ = {
 			isa = XCConfigurationList;
-			buildConfigurations = (01M000000000000000000003 /* Debug */, 01M000000000000000000004 /* Release */);
+			buildConfigurations = (
+				01M000000000000000000003 /* Debug */,
+				01M000000000000000000004 /* Release */,
+			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		01I000000000000000000002 /* Build configuration list for PBXNativeTarget "ReconTests" */ = {
 			isa = XCConfigurationList;
-			buildConfigurations = (01M000000000000000000005 /* Debug */, 01M000000000000000000006 /* Release */);
+			buildConfigurations = (
+				01M000000000000000000005 /* Debug */,
+				01M000000000000000000006 /* Release */,
+			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		01I000000000000000000003 /* Build configuration list for PBXProject "Recon" */ = {
 			isa = XCConfigurationList;
-			buildConfigurations = (01M000000000000000000001 /* Debug */, 01M000000000000000000002 /* Release */);
+			buildConfigurations = (
+				01M000000000000000000001 /* Debug */,
+				01M000000000000000000002 /* Release */,
+			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		01N000000000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 2.46.0;
+			};
+		};
+		02N000000000000000000003 /* XCRemoteSwiftPackageReference "MuscleMap" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/melihcolpan/MuscleMap.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		01P000000000000000000001 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 01N000000000000000000001 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		02P000000000000000000003 /* MuscleMap */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 02N000000000000000000003 /* XCRemoteSwiftPackageReference "MuscleMap" */;
+			productName = MuscleMap;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 01D000000000000000000001 /* Project object */;
 }

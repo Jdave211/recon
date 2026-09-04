@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from agents import Agent, Runner, function_tool
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -15,49 +15,52 @@ CATALOG_PATH = REPO_ROOT / "Recon" / "Resources" / "exercises.normalized.json"
 KNOWLEDGE_PATH = REPO_ROOT / "data" / "knowledge" / "recon_knowledge.jsonl"
 
 
-class UserProfile(BaseModel):
+class PlanContext(BaseModel):
+    """Immutable targets calculated by Recon's versioned Swift planning policy."""
+
+    policyVersion: int
     goal: Literal["cut", "bulk"]
-    age: int
-    sex: Literal["male", "female"]
-    heightInches: float
-    weightPounds: float
-    targetWeightPounds: float | None = None
-    desiredTimelineWeeks: int | None = None
-    activityLevel: Literal["sedentary", "light", "moderate", "active", "veryActive"]
     experience: Literal["beginner", "intermediate", "advanced"]
     equipment: list[str]
-    trainingDays: list[str]
-    wantsCardio: bool = True
-    constraints: list[str] = Field(default_factory=list)
-    recentSignals: dict[str, Any] = Field(default_factory=dict)
+    currentPhase: str
+    calorieTarget: int
+    proteinTargetGrams: int
+    weeklyCalorieBudget: int
+    targetWeeklyWeightChangePounds: float
+    strengthDays: int
+    sessionMinutes: int
+    dailyStepTarget: int
+    weeklyConditioningMinutes: int
+    prescribedExerciseIds: list[str]
+    evidence: dict[str, Any] = Field(default_factory=dict)
+    allowedAdjustments: list[str] = Field(default_factory=list)
+    safetyFlags: list[str] = Field(default_factory=list)
 
 
-class ExercisePick(BaseModel):
+class CoachRequest(BaseModel):
+    question: str
+    planContext: PlanContext
+
+
+class ExerciseOption(BaseModel):
     id: str
     name: str
-    category: str
     equipment: str
     primaryMuscles: list[str]
-    image: str | None = None
+    reason: str
 
 
-class WorkoutBlock(BaseModel):
-    day: str
-    focus: str
-    exercises: list[ExercisePick]
-    prescription: list[str]
-    cardioOrSteps: str | None = None
-    coachNote: str
+class CoachResponse(BaseModel):
+    answer: str
+    sourceIds: list[str]
+    substitutions: list[ExerciseOption] = Field(default_factory=list)
+    requiresProfessionalSupport: bool = False
 
-
-class TrainerPlan(BaseModel):
-    goal: Literal["cut", "bulk"]
-    summary: str
-    weeklyStructure: list[WorkoutBlock]
-    progressionRule: str
-    adjustmentLogic: str
-    safetyFlags: list[str]
-    sourceIds: list[str] = Field(default_factory=list)
+    @model_validator(mode="after")
+    def require_grounding(self) -> "CoachResponse":
+        if not self.sourceIds:
+            raise ValueError("Coaching output must cite at least one reviewed source ID")
+        return self
 
 
 class KnowledgeRecord(BaseModel):
@@ -82,21 +85,11 @@ def load_catalog() -> list[dict[str, Any]]:
 def load_knowledge() -> list[KnowledgeRecord]:
     if not KNOWLEDGE_PATH.exists():
         return []
-    records: list[KnowledgeRecord] = []
-    for line in KNOWLEDGE_PATH.read_text().splitlines():
-        if line.strip():
-            records.append(KnowledgeRecord.model_validate_json(line))
-    return records
-
-
-def activity_multiplier(level: str) -> float:
-    return {
-        "sedentary": 1.2,
-        "light": 1.375,
-        "moderate": 1.55,
-        "active": 1.725,
-        "veryActive": 1.9,
-    }[level]
+    return [
+        KnowledgeRecord.model_validate_json(line)
+        for line in KNOWLEDGE_PATH.read_text().splitlines()
+        if line.strip()
+    ]
 
 
 def normalize_equipment(equipment: str) -> str:
@@ -108,106 +101,53 @@ def normalize_equipment(equipment: str) -> str:
 
 
 @function_tool
-def calculate_targets(profile_json: str) -> dict[str, int]:
-    """Calculate deterministic calorie and macro targets for the profile."""
-    profile = UserProfile.model_validate_json(profile_json)
-    weight_kg = profile.weightPounds * 0.45359237
-    height_cm = profile.heightInches * 2.54
-    sex_adjustment = 5 if profile.sex == "male" else -161
-    bmr = 10 * weight_kg + 6.25 * height_cm - 5 * profile.age + sex_adjustment
-    maintenance = round(bmr * activity_multiplier(profile.activityLevel))
-    target_weight = profile.targetWeightPounds or (profile.weightPounds * (0.9 if profile.goal == "cut" else 1.08))
-    total_change = target_weight - profile.weightPounds
-    default_rate = -min(max(profile.weightPounds * 0.007, 0.5), 1.75) if profile.goal == "cut" else min(max(profile.weightPounds * 0.003, 0.25), 0.9)
-    recommended_weeks = max(1, round(abs(total_change / default_rate))) if abs(default_rate) > 0 else 1
-    requested_weeks = profile.desiredTimelineWeeks or recommended_weeks
-    requested_rate = total_change / max(requested_weeks, 1)
-    safe_max = -min(max(profile.weightPounds * 0.0125, 1.0), 2.25) if profile.goal == "cut" else min(max(profile.weightPounds * 0.0045, 0.4), 1.25)
-    unsafe = abs(requested_rate) > abs(safe_max)
-    active_rate = safe_max if unsafe else requested_rate
-    calories = round(maintenance + active_rate * 3500 / 7)
-    if profile.goal == "cut":
-        calories = max(calories, max(1300 if profile.sex == "female" else 1600, round(maintenance * 0.7)))
-    else:
-        calories = min(calories, maintenance + 650)
-    protein = round(profile.weightPounds * (1.0 if profile.goal == "cut" else 0.9))
-    fat = max(40, round((calories * 0.25) / 9))
-    carbs = max(0, round((calories - protein * 4 - fat * 9) / 4))
-    return {
-        "maintenanceCalories": maintenance,
-        "calories": calories,
-        "protein": protein,
-        "carbs": carbs,
-        "fat": fat,
-        "recommendedWeeks": recommended_weeks,
-        "effectiveWeeks": max(1, round(abs(total_change / active_rate))) if abs(active_rate) > 0 else 1,
-        "unsafeTimeline": int(unsafe),
-    }
-
-
-@function_tool
 def search_exercises(
     query: str = "",
-    category: str = "",
     equipment: str = "",
     muscle: str = "",
-    limit: int = 12,
+    exclude_ids: list[str] | None = None,
+    limit: int = 8,
 ) -> list[dict[str, Any]]:
-    """Search the local licensed exercise catalog by name, category, equipment, or muscle."""
-    catalog = load_catalog()
+    """Find licensed alternatives. The caller may explain choices but cannot rewrite the plan."""
     query_lower = query.lower().strip()
-    category_lower = category.lower().strip()
     equipment_normalized = normalize_equipment(equipment) if equipment else ""
     muscle_lower = muscle.lower().strip()
-
+    excluded = set(exclude_ids or [])
     matches: list[dict[str, Any]] = []
-    for exercise in catalog:
+    for exercise in load_catalog():
         muscles = [m.lower() for m in exercise.get("primaryMuscles", []) + exercise.get("secondaryMuscles", [])]
-        if query_lower and query_lower not in exercise["name"].lower():
+        if exercise["id"] in excluded or exercise["category"] != "Strength":
             continue
-        if category_lower and category_lower != exercise["category"].lower():
+        if query_lower and query_lower not in exercise["name"].lower():
             continue
         if equipment_normalized and equipment_normalized != exercise["equipment"]:
             continue
         if muscle_lower and not any(muscle_lower in m for m in muscles):
             continue
-
-        matches.append(
-            {
-                "id": exercise["id"],
-                "name": exercise["name"],
-                "category": exercise["category"],
-                "equipment": exercise["equipment"],
-                "primaryMuscles": exercise.get("primaryMuscles", []),
-                "image": (exercise.get("localImageNames") or exercise.get("imageURLs") or [None])[0],
-            }
-        )
-
-    return matches[: max(1, min(limit, 30))]
+        matches.append({
+            "id": exercise["id"],
+            "name": exercise["name"],
+            "equipment": exercise["equipment"],
+            "primaryMuscles": exercise.get("primaryMuscles", []),
+            "instructions": exercise.get("instructions", ""),
+            "source": exercise.get("source", ""),
+            "license": exercise.get("license", ""),
+        })
+    return matches[: max(1, min(limit, 12))]
 
 
 @function_tool
-def catalog_summary() -> dict[str, Any]:
-    """Return aggregate counts for the licensed exercise catalog."""
-    catalog = load_catalog()
-    categories: dict[str, int] = {}
-    equipment: dict[str, int] = {}
-    for exercise in catalog:
-        categories[exercise["category"]] = categories.get(exercise["category"], 0) + 1
-        equipment[exercise["equipment"]] = equipment.get(exercise["equipment"], 0) + 1
-    return {"count": len(catalog), "categories": categories, "equipment": equipment}
-
-
-@function_tool
-def search_training_knowledge(query: str = "", goal: str = "any", experience: str = "any", limit: int = 6) -> list[dict[str, Any]]:
-    """Search reviewed Recon coaching knowledge records with provenance and licenses."""
+def search_training_knowledge(
+    query: str = "",
+    goal: str = "any",
+    experience: str = "any",
+    limit: int = 8,
+) -> list[dict[str, Any]]:
+    """Search only reviewed coaching claims with provenance."""
     terms = [term for term in query.lower().split() if term]
-    goal = goal.strip() or "any"
-    experience = experience.strip() or "any"
-
     scored: list[tuple[float, KnowledgeRecord]] = []
     for record in load_knowledge():
-        if record.reviewStatus != "reviewed":
+        if record.reviewStatus != "reviewed" or record.sourceId == "reddit_data_api_terms":
             continue
         if record.goal not in {"any", goal}:
             continue
@@ -216,45 +156,38 @@ def search_training_knowledge(query: str = "", goal: str = "any", experience: st
         haystack = f"{record.claim} {record.routinePattern} {record.evidenceType}".lower()
         score = record.confidence + sum(0.25 for term in terms if term in haystack)
         scored.append((score, record))
-
     scored.sort(key=lambda item: item[0], reverse=True)
-    return [
-        {
-            "id": record.id,
-            "claim": record.claim,
-            "sourceId": record.sourceId,
-            "sourceUrl": record.sourceUrl,
-            "license": record.license,
-            "confidence": record.confidence,
-        }
-        for _, record in scored[: max(1, min(limit, 12))]
-    ]
+    return [{
+        "id": record.id,
+        "claim": record.claim,
+        "sourceId": record.sourceId,
+        "sourceUrl": record.sourceUrl,
+        "confidence": record.confidence,
+    } for _, record in scored[: max(1, min(limit, 12))]]
 
 
 def build_agent() -> Agent:
     instructions = (Path(__file__).parent / "docs" / "prompt.md").read_text()
     return Agent(
-        name="Recon Trainer",
+        name="Recon Coach",
         model=os.environ.get("OPENAI_MODEL", "gpt-4.1-mini"),
         instructions=instructions,
-        tools=[calculate_targets, search_exercises, catalog_summary, search_training_knowledge],
-        output_type=TrainerPlan,
+        tools=[search_exercises, search_training_knowledge],
+        output_type=CoachResponse,
     )
 
 
-async def create_plan(profile: dict[str, Any]) -> TrainerPlan:
-    parsed = UserProfile.model_validate(profile)
-    agent = build_agent()
+async def coach(request: dict[str, Any]) -> CoachResponse:
+    parsed = CoachRequest.model_validate(request)
     prompt = (
-        "Create a week of training for this Recon user. "
-        "Use catalog_summary first, calculate_targets with the USER_PROFILE_JSON string second, "
-        "search_training_knowledge third, then search_exercises for movements. "
-        "Return a plan that fits their days, equipment, target timeline, goal, experience, and recent signals.\n\n"
-        f"USER_PROFILE_JSON:\n{parsed.model_dump_json(indent=2)}"
+        "Answer the user's question using the immutable PLAN_CONTEXT. "
+        "Search reviewed knowledge before explaining. Search exercises only when a substitution is requested. "
+        "Never recalculate or replace any target.\n\n"
+        f"QUESTION:\n{parsed.question}\n\nPLAN_CONTEXT:\n{parsed.planContext.model_dump_json(indent=2)}"
     )
-    result = await Runner.run(agent, prompt)
+    result = await Runner.run(build_agent(), prompt)
     return result.final_output
 
 
-def create_plan_sync(profile: dict[str, Any]) -> TrainerPlan:
-    return asyncio.run(create_plan(profile))
+def coach_sync(request: dict[str, Any]) -> CoachResponse:
+    return asyncio.run(coach(request))

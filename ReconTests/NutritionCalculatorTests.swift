@@ -2,6 +2,55 @@ import XCTest
 @testable import Recon
 
 final class NutritionCalculatorTests: XCTestCase {
+    func testNutritionRailKeepsTodayFirstAndMovesItBackAsDaysPass() throws {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date(timeIntervalSince1970: 1_788_307_200))
+        let tomorrow = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: today))
+        let loggedToday = NutritionAdherenceDay(date: today, calories: 900, target: 1_000)
+
+        let currentDisplay = NutritionRailDisplay(
+            days: [loggedToday],
+            dayCount: 8,
+            referenceDate: today
+        )
+        XCTAssertEqual(currentDisplay.todayIndex, 0)
+        XCTAssertEqual(currentDisplay.levels[0], loggedToday.level)
+
+        let nextDayDisplay = NutritionRailDisplay(
+            days: [loggedToday],
+            dayCount: 8,
+            referenceDate: tomorrow
+        )
+        XCTAssertEqual(nextDayDisplay.todayIndex, 0)
+        XCTAssertEqual(nextDayDisplay.levels[0], 0)
+        XCTAssertEqual(nextDayDisplay.levels[1], loggedToday.level)
+    }
+
+    func testNutritionRailPreviewShowsActivityInsideTodayOutline() {
+        let display = NutritionRailDisplay(days: [], dayCount: 8)
+
+        XCTAssertEqual(display.todayIndex, 0)
+        XCTAssertGreaterThan(display.levels[0], 0)
+    }
+
+    func testNutritionRailCanPreviewTodayAlongsideOlderRealHistory() throws {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date(timeIntervalSince1970: 1_788_307_200))
+        let yesterday = try XCTUnwrap(calendar.date(byAdding: .day, value: -1, to: today))
+        let olderLog = NutritionAdherenceDay(date: yesterday, calories: 900, target: 1_000)
+
+        let display = NutritionRailDisplay(
+            days: [olderLog],
+            dayCount: 8,
+            referenceDate: today,
+            previewToday: true
+        )
+
+        XCTAssertEqual(display.todayIndex, 0)
+        XCTAssertGreaterThan(display.levels[0], 0)
+        XCTAssertEqual(display.levels[1], olderLog.level)
+    }
+
     func testCutTargetCreatesDeficitAndFullMacros() {
         var profile = ProfileSnapshot.preview
         profile.goal = .cut
@@ -74,8 +123,10 @@ final class NutritionCalculatorTests: XCTestCase {
         var profile = ProfileSnapshot.preview
         profile.goal = .cut
         profile.currentWeightPounds = 200
+        profile.startingWeightPounds = 200
         profile.targetWeightPounds = 190
         profile.desiredTimelineWeeks = nil
+        profile.paceDifficulty = nil
 
         let timeline = NutritionCalculator.goalTimeline(for: profile)
 
@@ -91,12 +142,203 @@ final class NutritionCalculatorTests: XCTestCase {
         profile.currentWeightPounds = 200
         profile.targetWeightPounds = 180
         profile.desiredTimelineWeeks = 2
+        profile.paceDifficulty = nil
 
         let timeline = NutritionCalculator.goalTimeline(for: profile)
 
         XCTAssertEqual(timeline.safetyStatus, .unsafe)
         XCTAssertGreaterThan(timeline.effectiveWeeks, 2)
         XCTAssertLessThanOrEqual(timeline.weeklyWeightChangePercent, 0.0125 + 0.001)
+    }
+
+    func testBulkIntensityTiersAreDistinctForFivePoundGoal() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.currentWeightPounds = 180
+        profile.startingWeightPounds = 180
+        profile.targetWeightPounds = 185
+        profile.experience = .intermediate
+
+        let easy = NutritionCalculator.timelineWeeks(for: .easy, profile: profile)
+        let medium = NutritionCalculator.timelineWeeks(for: .medium, profile: profile)
+        let hard = NutritionCalculator.timelineWeeks(for: .hard, profile: profile)
+        let elite = NutritionCalculator.timelineWeeks(for: .elite, profile: profile)
+
+        XCTAssertGreaterThan(easy, medium)
+        XCTAssertGreaterThan(medium, hard)
+        XCTAssertGreaterThan(hard, elite)
+        XCTAssertEqual(easy, 14)
+        XCTAssertEqual(medium, 10)
+        XCTAssertEqual(hard, 8)
+        XCTAssertEqual(elite, 7)
+    }
+
+    func testAdvancedBulkElitePaceDoesNotExceedPointThreeFivePercentPerWeek() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.currentWeightPounds = 180
+        profile.targetWeightPounds = 190
+        profile.experience = .advanced
+
+        let weeks = NutritionCalculator.timelineWeeks(for: .elite, profile: profile)
+        let weeklyRate = 10 / Double(weeks)
+
+        XCTAssertLessThanOrEqual(weeklyRate / profile.currentWeightPounds, 0.0035 + 0.0001)
+    }
+
+    func testSemanticBulkDifficultyRecalculatesAfterExperienceChanges() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.currentWeightPounds = 180
+        profile.targetWeightPounds = 190
+        profile.desiredTimelineWeeks = nil
+        profile.paceDifficulty = .elite
+        profile.experience = .beginner
+
+        let beginnerTimeline = NutritionCalculator.goalTimeline(for: profile)
+        profile.experience = .advanced
+        let advancedTimeline = NutritionCalculator.goalTimeline(for: profile)
+
+        XCTAssertGreaterThan(advancedTimeline.effectiveWeeks, beginnerTimeline.effectiveWeeks)
+        XCTAssertEqual(
+            advancedTimeline.effectiveWeeks,
+            NutritionCalculator.timelineWeeks(for: .elite, profile: profile)
+        )
+    }
+
+    func testLegacyFixedTimelineStillWorksWithoutSemanticDifficulty() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .cut
+        profile.currentWeightPounds = 200
+        profile.targetWeightPounds = 190
+        profile.paceDifficulty = nil
+        profile.desiredTimelineWeeks = 12
+
+        let timeline = NutritionCalculator.goalTimeline(for: profile)
+
+        XCTAssertEqual(timeline.requestedWeeks, 12)
+    }
+
+    func testCutElitePaceDoesNotExceedOnePercentOrTwoPoundsPerWeek() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .cut
+        profile.currentWeightPounds = 180
+        profile.targetWeightPounds = 160
+        profile.experience = .beginner
+        profile.wantsCardio = true
+
+        let weeks = NutritionCalculator.timelineWeeks(for: .elite, profile: profile)
+        let weeklyRate = 20 / Double(weeks)
+
+        XCTAssertLessThanOrEqual(weeklyRate / profile.currentWeightPounds, 0.01 + 0.0001)
+        XCTAssertLessThanOrEqual(weeklyRate, 2.0)
+    }
+
+    func testCutTargetBoundsRejectImplausiblyLowWeight() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .cut
+        profile.heightInches = 70
+        profile.currentWeightPounds = 185
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertTrue(bounds.isFeasible)
+        XCTAssertFalse(bounds.contains(10))
+        XCTAssertGreaterThanOrEqual(bounds.minimumPounds, 129)
+        XCTAssertLessThan(bounds.maximumPounds, profile.currentWeightPounds)
+    }
+
+    func testCutBoundsAllowAHighWeightUserToReachHealthyScreeningRange() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .cut
+        profile.heightInches = 70
+        profile.currentWeightPounds = 300
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertTrue(bounds.contains(180))
+        XCTAssertEqual(bounds.minimumPounds, 129, accuracy: 0.5)
+        XCTAssertEqual(bounds.suggestedPounds, bounds.healthyMaximumPounds, accuracy: 0.5)
+    }
+
+    func testCutBoundsDoNotAllowUnderweightTarget() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .cut
+        profile.heightInches = 70
+        profile.currentWeightPounds = 180
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertFalse(bounds.contains(120))
+        XCTAssertGreaterThanOrEqual(bounds.minimumPounds, 129)
+    }
+
+    func testBulkBoundsRejectExtremeGain() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.heightInches = 70
+        profile.currentWeightPounds = 180
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertTrue(bounds.isFeasible)
+        XCTAssertFalse(bounds.contains(300))
+        XCTAssertLessThanOrEqual(bounds.maximumPounds, 207)
+        XCTAssertEqual(bounds.suggestedPounds, 189, accuracy: 0.5)
+    }
+
+    func testBulkRangeIsNotHardCappedAtBMIThirty() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.heightInches = 67
+        profile.currentWeightPounds = 180
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertTrue(bounds.isFeasible)
+        XCTAssertEqual(bounds.maximumPounds, 207, accuracy: 0.5)
+        XCTAssertGreaterThan(bounds.maximumPounds, 30 * 67 * 67 / 703)
+    }
+
+    func testElevatedBMIBulkRemainsAvailableButRequiresReview() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.heightInches = 67
+        profile.currentWeightPounds = 200
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertTrue(bounds.isFeasible)
+        XCTAssertTrue(bounds.requiresBodyCompositionReview)
+        XCTAssertEqual(bounds.maximumPounds, 230, accuracy: 0.5)
+    }
+
+    func testBulkIsUnavailableAtExtremeWeightToHeightScreeningLevel() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.heightInches = 70
+        profile.currentWeightPounds = 300
+
+        let bounds = NutritionCalculator.targetWeightBounds(for: profile)
+
+        XCTAssertFalse(bounds.isFeasible)
+    }
+
+    func testAdultTargetScreeningBoundsDoNotChangeByAgeOrSex() {
+        var first = ProfileSnapshot.preview
+        first.goal = .cut
+        first.heightInches = 66
+        first.currentWeightPounds = 200
+        first.age = 22
+        first.sex = .female
+        var second = first
+        second.age = 68
+        second.sex = .male
+
+        let firstBounds = NutritionCalculator.targetWeightBounds(for: first)
+        let secondBounds = NutritionCalculator.targetWeightBounds(for: second)
+
+        XCTAssertEqual(firstBounds, secondBounds)
     }
 
     func testTrainingDayCaloriesAreHigherWhileWeeklyAverageStaysCentral() {
@@ -111,5 +353,40 @@ final class NutritionCalculatorTests: XCTestCase {
         XCTAssertGreaterThan(plan.trainingDayMacros.calories, plan.weeklyAverageMacros.calories)
         XCTAssertLessThan(plan.restDayMacros.calories, plan.weeklyAverageMacros.calories)
         XCTAssertEqual(plan.targetMacros, plan.weeklyAverageMacros)
+    }
+
+    func testGoalProgressWorksForCutAndBulk() {
+        XCTAssertEqual(
+            NutritionCalculator.goalProgress(startingWeight: 200, currentWeight: 190, targetWeight: 180),
+            0.5,
+            accuracy: 0.001
+        )
+        XCTAssertEqual(
+            NutritionCalculator.goalProgress(startingWeight: 180, currentWeight: 186, targetWeight: 192),
+            0.5,
+            accuracy: 0.001
+        )
+    }
+
+    func testGoalProgressClampsBeforeStartAndAfterGoal() {
+        XCTAssertEqual(
+            NutritionCalculator.goalProgress(startingWeight: 200, currentWeight: 205, targetWeight: 180),
+            0
+        )
+        XCTAssertEqual(
+            NutritionCalculator.goalProgress(startingWeight: 180, currentWeight: 195, targetWeight: 192),
+            1
+        )
+    }
+
+    func testSharedPlanningPolicyOwnsSafetyAndAdjustmentCaps() {
+        let policy = PlanningPolicy.current
+
+        XCTAssertEqual(policy.maximumStrengthDays(for: .beginner), 3)
+        XCTAssertEqual(policy.maximumStrengthDays(for: .intermediate), 4)
+        XCTAssertEqual(policy.maximumStrengthDays(for: .advanced), 5)
+        XCTAssertEqual(policy.maximumWeeklyCalorieAdjustment, 100)
+        XCTAssertEqual(policy.maximumStepIncreaseFromBaseline, 2_000)
+        XCTAssertGreaterThan(policy.calorieFloor(for: .male), policy.calorieFloor(for: .female))
     }
 }

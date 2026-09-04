@@ -22,4 +22,13 @@ final class FoodEstimationServiceTests: XCTestCase {
             XCTAssertTrue(error is FoodEstimationError)
         }
     }
+
+    func testFoodSearchReturnsConfirmableEstimate() async throws {
+        let result = try await MockFoodEstimationService().searchFoods("chicken bowl")
+
+        let estimate = try XCTUnwrap(result.first)
+        XCTAssertFalse(estimate.name.isEmpty)
+        XCTAssertGreaterThan(estimate.calories, 0)
+        XCTAssertFalse(estimate.confidenceNote.isEmpty)
+    }
 }

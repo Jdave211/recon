@@ -63,6 +63,7 @@ struct ExerciseLibraryView: View {
                 }
                 .padding(16)
             }
+            .reconScreenBackground()
             .navigationTitle("Library")
             .searchable(text: $query, prompt: "Search exercises")
         }
@@ -116,7 +117,7 @@ struct ExerciseRow: View {
                 .foregroundStyle(.secondary)
         }
         .padding(12)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .reconCard()
     }
 }
 
@@ -135,7 +136,7 @@ struct ExerciseDetailView: View {
                 }
                 .frame(height: 300)
                 .tabViewStyle(.page)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .reconCard()
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(exercise.name)
@@ -161,6 +162,7 @@ struct ExerciseDetailView: View {
             }
             .padding(16)
         }
+        .reconScreenBackground()
         .navigationTitle("Exercise")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -207,7 +209,7 @@ struct ExerciseImageView: View {
     private var placeholder: some View {
         ZStack {
             Rectangle()
-                .fill(.background.secondary)
+                .fill(ReconTheme.surface)
             Image(systemName: "figure.strengthtraining.traditional")
                 .font(.title2)
                 .foregroundStyle(.secondary)

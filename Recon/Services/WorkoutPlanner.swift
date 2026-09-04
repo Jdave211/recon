@@ -1,165 +1,851 @@
 import Foundation
 
 enum WorkoutPlanner {
-    static func prescription(for date: Date = .now, profile: ProfileSnapshot) -> WorkoutPrescription {
-        let weekday = DateHelpers.weekday(for: date)
-        let preferredDays = profile.preferredTrainingWeekdays.isEmpty ? defaultTrainingDays(for: profile) : profile.preferredTrainingWeekdays
-        let timeline = NutritionCalculator.goalTimeline(for: profile, on: date)
-        let phase = timeline.phases.first { timeline.currentWeek >= $0.weekStart && timeline.currentWeek <= $0.weekEnd }
-
-        guard preferredDays.contains(weekday) else {
-            return recoveryPrescription(for: date, profile: profile, timeline: timeline, phase: phase)
-        }
-
-        let trainingIndex = preferredDays.sorted().firstIndex(of: weekday) ?? 0
-        let title: String
-        let focus: String
-        let items: [WorkoutItem]
-
-        if profile.equipment.contains(.fullGym) {
-            let split = gymSplit(for: profile, index: trainingIndex, timeline: timeline, phase: phase)
-            title = split.title
-            focus = split.focus
-            items = split.items + accessoryActivity(for: profile, timeline: timeline)
-        } else if profile.equipment.contains(.dumbbells) {
-            title = "Dumbbell Strength"
-            focus = phaseFocus(defaultFocus: "Keep the main lifts controlled and close to failure.", phase: phase)
-            items = [
-                item("goblet-squat", "Goblet squat", "3 sets x 8-12 reps, 90 sec rest", "Strength", 15),
-                item("db-press", "Dumbbell press", "3 sets x 8-12 reps, 90 sec rest", "Strength", 15),
-                item("db-row", "One-arm dumbbell row", "3 sets x 10-12 reps each side", "Strength", 12),
-                item("rdl", "Dumbbell Romanian deadlift", "3 sets x 8-10 reps", "Strength", 12)
-            ] + accessoryActivity(for: profile, timeline: timeline)
+    static func resolvedTrainingDemand(for profile: ProfileSnapshot) -> TrainingDemandProfile {
+        let base: TrainingDemandProfile
+        if let intensity = profile.paceDifficulty {
+            base = intensity.trainingDemand
         } else {
-            title = "Bodyweight Base"
-            focus = phaseFocus(defaultFocus: "Build consistency with hard sets and clean movement.", phase: phase)
-            items = [
-                item("pushup", "Push-ups", "4 sets, stop 1-2 reps before failure", "Strength", 12),
-                item("split-squat", "Split squats", "3 sets x 10-15 reps each leg", "Strength", 12),
-                item("inverted-row", "Table or towel rows", "4 sets x 8-12 reps", "Strength", 12),
-                item("plank", "Plank", "3 rounds x 45-60 sec", "Core", 8)
-            ] + accessoryActivity(for: profile, timeline: timeline)
+            base = switch profile.experience {
+            case .beginner: GoalPaceDifficulty.easy.trainingDemand
+            case .intermediate: GoalPaceDifficulty.medium.trainingDemand
+            case .advanced: GoalPaceDifficulty.hard.trainingDemand
+            }
         }
 
-        let weekLabel = "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks)"
-        return WorkoutPrescription(id: "workout-\(weekday)-\(profile.goal.rawValue)", date: date, title: title, focus: "\(weekLabel): \(focus)", items: items)
-    }
-
-    static func defaultTrainingDays(for profile: ProfileSnapshot) -> Set<Int> {
-        switch profile.experience {
-        case .beginner: [2, 4, 6]
-        case .intermediate: [2, 3, 5, 7]
-        case .advanced: [2, 3, 4, 6, 7]
+        let focusLoad = profile.anatomyPriorities.values.reduce(0) { partial, priority in
+            partial + priority.extraWeeklySets
         }
-    }
+        let optionalMovement = profile.preferredConditioning.subtracting([.walking])
+        let movementRecoveryLoad = optionalMovement.reduce(0) { $0 + $1.recoveryCost }
+            + (profile.preferredSports.count > 1 ? 1 : 0)
+        let experienceCap = PlanningPolicy.current.maximumStrengthDays(for: profile.experience)
 
-    private static func gymSplit(for profile: ProfileSnapshot, index: Int, timeline: GoalTimelinePlan, phase: GoalPlanPhase?) -> WorkoutPrescription {
-        let cutSuffix = profile.goal == .cut ? "Keep load heavy, leave one rep in reserve." : "Add reps or load when all sets feel clean."
-        let intensityNote: String
-        switch timeline.safetyStatus {
-        case .recommended:
-            intensityNote = cutSuffix
-        case .intensified:
-            intensityNote = profile.goal == .cut ? "Keep top sets heavy, trim junk volume, and finish the activity work." : "Push progression on the first two lifts before adding calories."
-        case .maxSafe, .unsafe:
-            intensityNote = profile.goal == .cut ? "Prioritize strength retention and recovery; no extra failure work." : "Use controlled extra volume, not sloppy max-effort sets."
-        }
-        let templates: [(String, String, [WorkoutItem])] = [
-            (
-                "Upper Strength",
-                intensityNote,
-                [
-                    item("bench", "Bench press", "4 sets x 4-6 reps, 2-3 min rest", "Strength", 18),
-                    item("row", "Chest-supported row", "4 sets x 6-8 reps", "Strength", 14),
-                    item("ohp", "Overhead press", "3 sets x 6-8 reps", "Strength", 12),
-                    item("pulldown", "Lat pulldown", "3 sets x 8-10 reps", "Strength", 12)
-                ]
-            ),
-            (
-                "Lower Strength",
-                intensityNote,
-                [
-                    item("squat", "Back squat", "4 sets x 4-6 reps, 2-3 min rest", "Strength", 18),
-                    item("rdl", "Romanian deadlift", "3 sets x 6-8 reps", "Strength", 14),
-                    item("leg-press", "Leg press", "3 sets x 10-12 reps", "Strength", 12),
-                    item("calf", "Standing calf raise", "3 sets x 10-15 reps", "Accessory", 8)
-                ]
-            ),
-            (
-                "Upper Volume",
-                "Accumulate quality volume without chasing failure too early.",
-                [
-                    item("incline-db", "Incline dumbbell press", "3 sets x 8-12 reps", "Hypertrophy", 14),
-                    item("cable-row", "Seated cable row", "3 sets x 8-12 reps", "Hypertrophy", 12),
-                    item("lateral-raise", "Lateral raise", "3 sets x 12-20 reps", "Accessory", 8),
-                    item("curl-triceps", "Curl + triceps pressdown", "3 supersets x 10-15 reps", "Accessory", 12)
-                ]
-            ),
-            (
-                "Lower Volume",
-                "Use stable reps and controlled eccentrics.",
-                [
-                    item("deadlift", "Deadlift or trap-bar deadlift", "3 sets x 3-5 reps", "Strength", 16),
-                    item("bulgarian", "Bulgarian split squat", "3 sets x 8-10 reps each leg", "Hypertrophy", 14),
-                    item("hamstring-curl", "Hamstring curl", "3 sets x 10-15 reps", "Accessory", 8),
-                    item("cable-crunch", "Cable crunch", "3 sets x 10-15 reps", "Core", 8)
-                ]
-            )
-        ]
+        var days = min(base.recommendedStrengthDays, experienceCap)
+        var maximumDays = min(base.maximumStrengthDays, experienceCap)
+        var sessionMinutes = base.sessionMinutes
+        var weeklySets = base.weeklySetsPerMuscle
 
-        let selected = templates[index % templates.count]
-        return WorkoutPrescription(id: selected.0, date: .now, title: selected.0, focus: phaseFocus(defaultFocus: selected.1, phase: phase), items: selected.2)
-    }
-
-    private static func recoveryPrescription(for date: Date, profile: ProfileSnapshot, timeline: GoalTimelinePlan, phase: GoalPlanPhase?) -> WorkoutPrescription {
-        let stepDetail: String
-        switch (profile.goal, timeline.safetyStatus) {
-        case (.cut, .recommended):
-            stepDetail = "Hit 8,000-10,000 steps"
-        case (.cut, _):
-            stepDetail = "Hit 10,000-12,000 steps if recovery is normal"
-        case (.bulk, .recommended):
-            stepDetail = "Hit 6,000-8,000 easy steps"
-        case (.bulk, _):
-            stepDetail = "Hit 6,000-8,000 steps and keep recovery high"
+        if focusLoad >= 2 {
+            weeklySets += 1
         }
 
-        var items = [
-            item("steps", "Steps", stepDetail, "Activity", 35),
-            item("mobility", "Mobility", "10 minutes for hips, upper back, and ankles", "Recovery", 10)
-        ]
-
-        if profile.wantsCardio || profile.goal == .cut {
-            let minutes = timeline.safetyStatus == .recommended ? "20-30" : "30-40"
-            items.append(item("zone2", "Easy cardio", "\(minutes) minutes at conversational pace", "Cardio", 25))
+        if movementRecoveryLoad >= 3, days > PlanningPolicy.current.minimumStrengthDays {
+            days -= 1
+            maximumDays = max(days, maximumDays - 1)
         }
 
-        return WorkoutPrescription(
-            id: "recovery-\(DateHelpers.weekday(for: date))",
-            date: date,
-            title: "Recovery and Activity",
-            focus: phaseFocus(defaultFocus: "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks): Move enough to support the goal without turning recovery into a hard workout.", phase: phase),
-            items: items
+        if profile.goal == .bulk, focusLoad >= 3, days == maximumDays, movementRecoveryLoad > 1 {
+            sessionMinutes = min(sessionMinutes + 15, 75)
+        }
+
+        if profile.goal == .cut {
+            weeklySets = min(weeklySets, 10)
+        }
+
+        return TrainingDemandProfile(
+            recommendedStrengthDays: max(days, PlanningPolicy.current.minimumStrengthDays),
+            maximumStrengthDays: max(maximumDays, days),
+            sessionMinutes: min(max(sessionMinutes, 45), 75),
+            weeklySetsPerMuscle: min(max(weeklySets, 6), 12),
+            perExerciseSetAdjustment: base.perExerciseSetAdjustment
         )
     }
 
-    private static func accessoryActivity(for profile: ProfileSnapshot, timeline: GoalTimelinePlan) -> [WorkoutItem] {
-        guard profile.goal == .cut || profile.wantsCardio else { return [] }
+    static func recommendedTrainingPlan(
+        for profile: ProfileSnapshot,
+        on date: Date = .now
+    ) -> AdaptiveTrainingPlan {
+        var recommendationProfile = profile
+        recommendationProfile.preferredTrainingWeekdays = []
+        recommendationProfile.gymSessionMinutes = recommendedSessionMinutes(for: profile)
+        return trainingPlan(for: recommendationProfile, on: date)
+    }
 
-        if profile.goal == .cut {
-            let minutes = timeline.safetyStatus == .recommended ? "12-20" : "20-30"
-            return [item("post-lift-cardio", "Post-lift incline walk", "\(minutes) minutes easy pace", "Cardio", 15)]
+    static func adaptationContext(
+        from activity: [DailyActivitySummary],
+        on date: Date = .now,
+        calendar: Calendar = .current
+    ) -> TrainingAdaptationContext {
+        let today = calendar.startOfDay(for: date)
+        let stepStart = calendar.date(byAdding: .day, value: -13, to: today) ?? today
+        let cardioStart = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        let stepDays = activity.filter {
+            $0.hasStepData && $0.date >= stepStart && $0.date <= today
+        }
+        let averageSteps = stepDays.isEmpty
+            ? nil
+            : stepDays.reduce(0) { $0 + $1.steps } / stepDays.count
+        let conditioningMinutes = Int(activity
+            .filter { $0.hasCardioData && $0.date >= cardioStart && $0.date <= today }
+            .reduce(0) { $0 + $1.cardioMinutes }
+            .rounded())
+
+        return TrainingAdaptationContext(
+            recentAverageSteps: averageSteps,
+            strengthAdherence: nil,
+            weeklyConditioningMinutes: conditioningMinutes > 0 ? conditioningMinutes : nil,
+            recoveryIsLimited: false
+        )
+    }
+
+    static func trainingPlan(
+        for profile: ProfileSnapshot,
+        on date: Date = .now,
+        context: TrainingAdaptationContext = .empty
+    ) -> AdaptiveTrainingPlan {
+        let timeline = NutritionCalculator.goalTimeline(for: profile, on: date)
+        // Onboarding offers 2–5 sessions. A six/seven-day set is legacy "availability"
+        // data and should still be narrowed to the recommendation.
+        let hasExplicitSchedule = !profile.preferredTrainingWeekdays.isEmpty
+            && profile.preferredTrainingWeekdays.count <= 5
+        let availableDays = hasExplicitSchedule
+            ? profile.preferredTrainingWeekdays
+            : defaultTrainingDays(for: profile)
+
+        // Onboarding has already reconciled the requested frequency with the days the user
+        // can train. Once that explicit schedule exists, it is the source of truth rather
+        // than another input to cap against a generic recommendation.
+        var gymDayCount = hasExplicitSchedule
+            ? availableDays.count
+            : min(availableDays.count, recommendedGymDayCount(for: profile))
+        if context.recoveryIsLimited || (context.strengthAdherence ?? 1) < 0.6 {
+            gymDayCount = max(min(gymDayCount - 1, availableDays.count), min(2, availableDays.count))
+        }
+        if profile.goal == .cut, timeline.safetyStatus == .maxSafe || timeline.safetyStatus == .unsafe {
+            gymDayCount = min(gymDayCount, max(min(4, availableDays.count), min(2, availableDays.count)))
         }
 
-        return [item("steps", "Steps", "6,000-8,000 total steps today", "Activity", 20)]
+        let gymWeekdays = selectSpacedDays(from: availableDays, count: max(gymDayCount, 1))
+        let conditioningActivities = preferredConditioningActivities(for: profile)
+        let conditioningActivity = conditioningActivities.first ?? .walking
+        let weeklyConditioningMinutes = conditioningDose(
+            profile: profile,
+            timeline: timeline,
+            context: context
+        )
+        let conditioningSessions = conditioningSessionCount(
+            weeklyMinutes: weeklyConditioningMinutes,
+            activity: conditioningActivity
+        )
+        let conditioningWeekdays = selectConditioningDays(
+            gymWeekdays: gymWeekdays,
+            count: conditioningSessions,
+            maximumRecoveryCost: conditioningActivities.map(\.recoveryCost).max() ?? 0
+        )
+        let conditioningSchedule = makeConditioningSchedule(
+            weekdays: conditioningWeekdays,
+            activities: conditioningActivities
+        )
+        let sessionMinutes = resolvedSessionMinutes(profile: profile, context: context)
+        let stepTarget = dailyStepTarget(profile: profile, timeline: timeline, context: context)
+        let weeklySets = targetWeeklySets(profile: profile, timeline: timeline)
+
+        var rationale = [
+            "Train every major muscle group at least twice each week.",
+            "Keep gym sessions near \(sessionMinutes) minutes so the plan fits your schedule.",
+            "Use \(stepTarget.formatted()) daily steps as a consistent activity target."
+        ]
+        if weeklyConditioningMinutes > 0 {
+            let activityNames = conditioningActivities.map { $0.title.lowercased() }.joined(separator: ", ")
+            rationale.append("Add \(weeklyConditioningMinutes) weekly minutes across \(activityNames) without replacing strength work.")
+        } else {
+            rationale.append("No structured cardio is required; daily movement remains part of the plan.")
+        }
+
+        return AdaptiveTrainingPlan(
+            gymWeekdays: gymWeekdays,
+            conditioningWeekdays: conditioningWeekdays,
+            conditioningSchedule: conditioningSchedule,
+            splitName: splitName(for: gymWeekdays.count),
+            sessionMinutes: sessionMinutes,
+            dailyStepTarget: stepTarget,
+            weeklyConditioningMinutes: weeklyConditioningMinutes,
+            conditioningSessions: conditioningSessions,
+            conditioningActivity: conditioningActivity,
+            targetWeeklySetsPerMuscle: weeklySets,
+            rationale: rationale
+        )
+    }
+
+    static func prescription(
+        for date: Date = .now,
+        profile: ProfileSnapshot,
+        context: TrainingAdaptationContext = .empty,
+        substitutions: [String: String] = [:],
+        program: GeneratedWorkoutProgram? = nil
+    ) -> WorkoutPrescription {
+        let plan = trainingPlan(for: profile, on: date, context: context)
+        let timeline = NutritionCalculator.goalTimeline(for: profile, on: date)
+        let phase = timeline.phases.first { timeline.currentWeek >= $0.weekStart && timeline.currentWeek <= $0.weekEnd }
+
+        let gymWeekdays = resolvedTrainingWeekdays(profile: profile, program: program, fallback: plan.gymWeekdays)
+        guard isScheduledTrainingDay(date, weekdays: gymWeekdays, startingOn: profile.planStartDate) else {
+            return recoveryPrescription(
+                for: date,
+                profile: profile,
+                plan: plan,
+                timeline: timeline,
+                phase: phase
+            )
+        }
+
+        if let program,
+           let prescription = generatedGymPrescription(
+                for: date,
+                profile: profile,
+                plan: plan,
+                timeline: timeline,
+                phase: phase,
+                substitutions: substitutions,
+                program: program,
+                trainingWeekdays: gymWeekdays
+           ) {
+            return prescription
+        }
+
+        return gymPrescription(
+            for: date,
+            profile: profile,
+            plan: plan,
+            timeline: timeline,
+            phase: phase,
+            substitutions: substitutions
+        )
+    }
+
+    private static func generatedGymPrescription(
+        for date: Date,
+        profile: ProfileSnapshot,
+        plan: AdaptiveTrainingPlan,
+        timeline: GoalTimelinePlan,
+        phase: GoalPlanPhase?,
+        substitutions: [String: String],
+        program: GeneratedWorkoutProgram,
+        trainingWeekdays: Set<Int>
+    ) -> WorkoutPrescription? {
+        let weekday = DateHelpers.weekday(for: date)
+        let orderedDays = mondayFirst(trainingWeekdays)
+        guard let trainingIndex = orderedDays.firstIndex(of: weekday), !program.sessions.isEmpty else { return nil }
+        let session = program.sessions[trainingIndex % program.sessions.count]
+        var items = session.exercises.map { exercise -> WorkoutItem in
+            guard let replacementID = substitutions[exercise.catalogExerciseID],
+                  exercise.substitutionIDs.contains(replacementID),
+                  let replacement = ExerciseCatalogService.exercise(id: replacementID, compatibleWith: profile) else {
+                return exercise.workoutItem
+            }
+            var item = exercise.workoutItem
+            item.id = replacement.id
+            item.title = replacement.name
+            return item
+        }
+        items = AnatomyMorphEngine.applyingWeeklyPriorities(
+            to: items,
+            profile: profile,
+            trainingIndex: trainingIndex,
+            trainingDayCount: trainingWeekdays.count
+        )
+        items.append(stepItem(target: plan.dailyStepTarget))
+
+        let goalFocus = profile.goal == .cut
+            ? "Keep strength and clean reps while body weight trends down."
+            : "Add reps, then load, while body weight rises gradually."
+        return WorkoutPrescription(
+            id: "program-\(program.id.uuidString.lowercased())-\(session.id)-\(weekday)",
+            date: date,
+            title: session.title,
+            focus: "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks) · \(phaseFocus(defaultFocus: goalFocus, phase: phase))",
+            items: items,
+            plannedSessionMinutes: plan.sessionMinutes,
+            dailyStepTarget: plan.dailyStepTarget,
+            splitName: program.splitName
+        )
+    }
+
+    static func resolvedTrainingWeekdays(
+        profile: ProfileSnapshot,
+        program: GeneratedWorkoutProgram?,
+        fallback: Set<Int>? = nil
+    ) -> Set<Int> {
+        if !profile.preferredTrainingWeekdays.isEmpty,
+           profile.preferredTrainingWeekdays.count <= 5 {
+            return profile.preferredTrainingWeekdays
+        }
+        if let program, !program.trainingWeekdays.isEmpty {
+            return Set(program.trainingWeekdays)
+        }
+        return fallback ?? trainingPlan(for: profile).gymWeekdays
+    }
+
+    static func isScheduledTrainingDay(
+        _ date: Date,
+        weekdays: Set<Int>,
+        startingOn planStartDate: Date,
+        calendar: Calendar = .current
+    ) -> Bool {
+        let day = calendar.startOfDay(for: date)
+        let start = calendar.startOfDay(for: planStartDate)
+        guard day >= start else { return false }
+        return weekdays.contains(calendar.component(.weekday, from: day))
+    }
+
+    static func defaultTrainingDays(for profile: ProfileSnapshot) -> Set<Int> {
+        let dayCount = recommendedGymDayCount(for: profile)
+        return switch dayCount {
+        case ...2: [2, 5]
+        case 3: [2, 4, 6]
+        case 4: [2, 3, 5, 7]
+        default: [2, 3, 4, 6, 7]
+        }
+    }
+
+    private static func gymPrescription(
+        for date: Date,
+        profile: ProfileSnapshot,
+        plan: AdaptiveTrainingPlan,
+        timeline: GoalTimelinePlan,
+        phase: GoalPlanPhase?,
+        substitutions: [String: String]
+    ) -> WorkoutPrescription {
+        let weekday = DateHelpers.weekday(for: date)
+        let orderedDays = mondayFirst(plan.gymWeekdays)
+        let trainingIndex = orderedDays.firstIndex(of: weekday) ?? 0
+        let template = sessionTemplates(for: plan.gymWeekdays.count, equipment: profile.equipment)[trainingIndex % sessionTemplates(for: plan.gymWeekdays.count, equipment: profile.equipment).count]
+
+        var selectedCatalogIDs = Set<String>()
+        let builtItems = template.exerciseIDs.map { slotID in
+            let defaultExercise = ExerciseCatalogService.selectedExercise(
+                for: slotID,
+                profile: profile,
+                excluding: selectedCatalogIDs
+            )
+            let catalogExercise = defaultExercise
+                .flatMap { substitutions[$0.id] }
+                .flatMap { ExerciseCatalogService.exercise(id: $0, compatibleWith: profile) }
+                ?? defaultExercise
+            if let catalogExercise { selectedCatalogIDs.insert(catalogExercise.id) }
+            return exerciseItem(
+                slotID: slotID,
+                catalogExercise: catalogExercise,
+                profile: profile,
+                timeline: timeline,
+                sessionMinutes: plan.sessionMinutes
+            )
+        }
+        let fittedItems = fit(builtItems, into: plan.sessionMinutes)
+        var items = AnatomyMorphEngine.applyingWeeklyPriorities(
+            to: fittedItems,
+            profile: profile,
+            trainingIndex: trainingIndex,
+            trainingDayCount: plan.gymWeekdays.count
+        )
+        items.append(stepItem(target: plan.dailyStepTarget))
+
+        let weekLabel = "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks)"
+        let goalFocus = profile.goal == .cut
+            ? "Keep strength and clean reps while body weight trends down."
+            : "Add reps, then load, while body weight rises gradually."
+        return WorkoutPrescription(
+            id: "gym-\(weekday)-\(template.id)-\(profile.goal.rawValue)",
+            date: date,
+            title: template.title,
+            focus: "\(weekLabel) · \(phaseFocus(defaultFocus: goalFocus, phase: phase))",
+            items: items,
+            plannedSessionMinutes: plan.sessionMinutes,
+            dailyStepTarget: plan.dailyStepTarget,
+            splitName: plan.splitName
+        )
+    }
+
+    private static func recoveryPrescription(
+        for date: Date,
+        profile: ProfileSnapshot,
+        plan: AdaptiveTrainingPlan,
+        timeline: GoalTimelinePlan,
+        phase: GoalPlanPhase?
+    ) -> WorkoutPrescription {
+        let weekday = DateHelpers.weekday(for: date)
+        let hasConditioning = plan.conditioningWeekdays.contains(weekday) && plan.weeklyConditioningMinutes > 0
+        let conditioningActivity = plan.conditioningSchedule[weekday] ?? plan.conditioningActivity
+        let scheduledSport = selectedSport(for: weekday, from: profile.preferredSports)
+        let conditioningMinutes = hasConditioning
+            ? max(plan.weeklyConditioningMinutes / max(plan.conditioningSessions, 1), 20)
+            : 0
+        var items = [stepItem(target: plan.dailyStepTarget)]
+
+        if hasConditioning {
+            items.append(conditioningItem(
+                activity: conditioningActivity,
+                sport: scheduledSport,
+                minutes: conditioningMinutes,
+                goal: profile.goal
+            ))
+        }
+        if followsGymDay(weekday, gymWeekdays: plan.gymWeekdays) {
+            items.append(activityItem("mobility", "Mobility reset", "8–10 easy minutes for hips, upper back, and ankles", "Recovery", 10))
+        }
+
+        let conditioningTitle = conditioningActivity == .sport
+            ? scheduledSport?.title ?? conditioningActivity.title
+            : conditioningActivity.title
+        let title = hasConditioning ? "\(conditioningTitle) + Recovery" : "Daily Movement"
+        let focus = hasConditioning
+            ? "Support fitness without turning recovery into another hard workout."
+            : "Hit the movement target and arrive fresh for the next gym session."
+        return WorkoutPrescription(
+            id: "recovery-\(weekday)-\(profile.goal.rawValue)",
+            date: date,
+            title: title,
+            focus: "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks) · \(phaseFocus(defaultFocus: focus, phase: phase))",
+            items: items,
+            plannedSessionMinutes: conditioningMinutes,
+            dailyStepTarget: plan.dailyStepTarget,
+            splitName: plan.splitName
+        )
+    }
+
+    private static func recommendedGymDayCount(for profile: ProfileSnapshot) -> Int {
+        resolvedTrainingDemand(for: profile).recommendedStrengthDays
+    }
+
+    private static func recommendedSessionMinutes(for profile: ProfileSnapshot) -> Int {
+        resolvedTrainingDemand(for: profile).sessionMinutes
+    }
+
+    private static func splitName(for count: Int) -> String {
+        switch count {
+        case ...1: "Full body"
+        case 2: "Full body A/B"
+        case 3: "Full body A/B/C"
+        case 4: "Upper/Lower"
+        default: "Push/Pull/Legs + Upper/Lower"
+        }
+    }
+
+    private static func resolvedSessionMinutes(profile: ProfileSnapshot, context: TrainingAdaptationContext) -> Int {
+        let requested = min(max(profile.gymSessionMinutes, 30), 90)
+        let rounded = Int((Double(requested) / 15).rounded()) * 15
+        return context.recoveryIsLimited ? min(rounded, 45) : rounded
+    }
+
+    private static func targetWeeklySets(profile: ProfileSnapshot, timeline: GoalTimelinePlan) -> Int {
+        let base = resolvedTrainingDemand(for: profile).weeklySetsPerMuscle
+        if profile.goal == .cut, timeline.safetyStatus != .recommended {
+            return max(base - 2, 6)
+        }
+        return profile.goal == .bulk ? base : min(base, 10)
+    }
+
+    private static func dailyStepTarget(
+        profile: ProfileSnapshot,
+        timeline: GoalTimelinePlan,
+        context: TrainingAdaptationContext
+    ) -> Int {
+        let activityBaseline: Int
+        switch profile.activityLevel {
+        case .sedentary: activityBaseline = 6_000
+        case .light: activityBaseline = 7_000
+        case .moderate: activityBaseline = 7_500
+        case .active: activityBaseline = 8_000
+        case .veryActive: activityBaseline = 8_500
+        }
+
+        let observedBaseline = context.recentAverageSteps.map { min(max($0, 4_000), 10_000) }
+        let baseline = observedBaseline ?? activityBaseline
+        let adjustment: Int
+        if profile.goal == .bulk {
+            adjustment = 0
+        } else {
+            switch timeline.safetyStatus {
+            case .recommended: adjustment = 500
+            case .intensified: adjustment = 1_000
+            case .maxSafe, .unsafe: adjustment = 1_500
+            }
+        }
+        let maxIncreaseFromObserved = observedBaseline.map { $0 + PlanningPolicy.current.maximumStepIncreaseFromBaseline } ?? 12_000
+        let goalCap = profile.goal == .bulk ? 9_000 : 12_000
+        let target = min(baseline + adjustment, min(maxIncreaseFromObserved, goalCap))
+        return Int((Double(max(target, 5_000)) / 500).rounded()) * 500
+    }
+
+    private static func conditioningDose(
+        profile: ProfileSnapshot,
+        timeline: GoalTimelinePlan,
+        context: TrainingAdaptationContext
+    ) -> Int {
+        guard profile.wantsCardio,
+              !profile.preferredConditioning.isEmpty || profile.openToConditioningSuggestions else { return 0 }
+        var target: Int
+        if profile.goal == .bulk {
+            target = 60
+        } else {
+            switch timeline.safetyStatus {
+            case .recommended: target = 75
+            case .intensified: target = 105
+            case .maxSafe, .unsafe: target = 135
+            }
+        }
+        if context.recoveryIsLimited {
+            target = max(target - 30, 30)
+        }
+        if let completed = context.weeklyConditioningMinutes, completed > target {
+            target = min(completed, 150)
+        }
+        return target
+    }
+
+    private static func conditioningSessionCount(weeklyMinutes: Int, activity: ConditioningActivity) -> Int {
+        guard weeklyMinutes > 0 else { return 0 }
+        let sessionLength = activity == .sport ? 45 : 30
+        return min(max(Int(ceil(Double(weeklyMinutes) / Double(sessionLength))), 1), activity.recoveryCost == 2 ? 3 : 4)
+    }
+
+    private static func preferredConditioningActivities(for profile: ProfileSnapshot) -> [ConditioningActivity] {
+        let selected = profile.preferredConditioning
+        let order: [ConditioningActivity] = profile.goal == .cut
+            ? [.walking, .cycling, .swimming, .running, .sport]
+            : [.cycling, .walking, .swimming, .running, .sport]
+        var matches = order.filter(selected.contains)
+        if !matches.isEmpty {
+            if profile.openToConditioningSuggestions,
+               matches.allSatisfy({ $0.recoveryCost > 1 }) {
+                matches.append(profile.goal == .cut ? .walking : .cycling)
+            }
+            return matches
+        }
+        return profile.openToConditioningSuggestions ? [.walking] : []
+    }
+
+    private static func selectSpacedDays(from available: Set<Int>, count: Int) -> Set<Int> {
+        guard available.count > count else { return available }
+        let preferredPatterns: [Int: [Int]] = [
+            1: [2],
+            2: [2, 5],
+            3: [2, 4, 6],
+            4: [2, 3, 5, 7],
+            5: [2, 3, 4, 6, 7],
+            6: [2, 3, 4, 5, 6, 7]
+        ]
+        var selected: [Int] = []
+        for day in preferredPatterns[count] ?? mondayFirst(available) where available.contains(day) && selected.count < count {
+            selected.append(day)
+        }
+        for day in mondayFirst(available) where !selected.contains(day) && selected.count < count {
+            selected.append(day)
+        }
+        return Set(selected)
+    }
+
+    private static func selectConditioningDays(
+        gymWeekdays: Set<Int>,
+        count: Int,
+        maximumRecoveryCost: Int
+    ) -> Set<Int> {
+        guard count > 0 else { return [] }
+        var candidates = mondayFirst(Set(1...7).subtracting(gymWeekdays))
+        if candidates.count < count, maximumRecoveryCost <= 1 {
+            candidates += mondayFirst(gymWeekdays)
+        }
+        guard let first = maximumRecoveryCost > 1
+            ? candidates.first(where: { !followsGymDay($0, gymWeekdays: gymWeekdays) }) ?? candidates.first
+            : candidates.first else { return [] }
+
+        var selected = [first]
+        var remaining = candidates.filter { $0 != first }
+        while selected.count < count, !remaining.isEmpty {
+            let next = remaining.max { lhs, rhs in
+                let lhsDistance = selected.map { circularWeekdayDistance(lhs, $0) }.min() ?? 0
+                let rhsDistance = selected.map { circularWeekdayDistance(rhs, $0) }.min() ?? 0
+                if lhsDistance == rhsDistance {
+                    return (candidates.firstIndex(of: lhs) ?? 0) > (candidates.firstIndex(of: rhs) ?? 0)
+                }
+                return lhsDistance < rhsDistance
+            }
+            guard let next else { break }
+            selected.append(next)
+            remaining.removeAll { $0 == next }
+        }
+        return Set(selected)
+    }
+
+    private static func makeConditioningSchedule(
+        weekdays: Set<Int>,
+        activities: [ConditioningActivity]
+    ) -> [Int: ConditioningActivity] {
+        guard !activities.isEmpty else { return [:] }
+        return Dictionary(uniqueKeysWithValues: mondayFirst(weekdays).enumerated().map { index, weekday in
+            (weekday, activities[index % activities.count])
+        })
+    }
+
+    private static func mondayFirst(_ days: Set<Int>) -> [Int] {
+        [2, 3, 4, 5, 6, 7, 1].filter(days.contains)
+    }
+
+    private static func followsGymDay(_ weekday: Int, gymWeekdays: Set<Int>) -> Bool {
+        let previous = weekday == 1 ? 7 : weekday - 1
+        return gymWeekdays.contains(previous)
+    }
+
+    private static func circularWeekdayDistance(_ lhs: Int, _ rhs: Int) -> Int {
+        let distance = abs(lhs - rhs)
+        return min(distance, 7 - distance)
+    }
+
+    private static func sessionTemplates(for dayCount: Int, equipment: Set<EquipmentAccess>) -> [SessionTemplate] {
+        if !equipment.contains(.fullGym) {
+            return limitedEquipmentTemplates(dayCount: dayCount, equipment: equipment)
+        }
+        switch dayCount {
+        case ...1:
+            return [SessionTemplate(id: "full", title: "Full Body", exerciseIDs: ["squat", "bench", "row", "rdl", "pulldown", "cable-crunch"])]
+        case 2:
+            return [
+                SessionTemplate(id: "full-a", title: "Full Body A", exerciseIDs: ["squat", "bench", "row", "rdl", "lateral-raise", "cable-crunch"]),
+                SessionTemplate(id: "full-b", title: "Full Body B", exerciseIDs: ["deadlift", "incline-db", "pulldown", "bulgarian", "curl-triceps", "calf"])
+            ]
+        case 3:
+            return [
+                SessionTemplate(id: "full-a", title: "Full Body A", exerciseIDs: ["squat", "bench", "row", "rdl", "lateral-raise"]),
+                SessionTemplate(id: "full-b", title: "Full Body B", exerciseIDs: ["deadlift", "incline-db", "pulldown", "bulgarian", "curl-triceps"]),
+                SessionTemplate(id: "full-c", title: "Full Body C", exerciseIDs: ["leg-press", "ohp", "cable-row", "hamstring-curl", "calf", "cable-crunch"])
+            ]
+        case 4:
+            return [
+                SessionTemplate(id: "upper-a", title: "Upper A", exerciseIDs: ["bench", "row", "ohp", "pulldown", "curl-triceps"]),
+                SessionTemplate(id: "lower-a", title: "Lower A", exerciseIDs: ["squat", "rdl", "leg-press", "calf", "cable-crunch"]),
+                SessionTemplate(id: "upper-b", title: "Upper B", exerciseIDs: ["incline-db", "cable-row", "ohp", "pulldown", "lateral-raise", "curl-triceps"]),
+                SessionTemplate(id: "lower-b", title: "Lower B", exerciseIDs: ["deadlift", "bulgarian", "hamstring-curl", "calf", "cable-crunch"])
+            ]
+        default:
+            return [
+                SessionTemplate(id: "push", title: "Push", exerciseIDs: ["bench", "ohp", "incline-db", "lateral-raise", "curl-triceps"]),
+                SessionTemplate(id: "pull", title: "Pull", exerciseIDs: ["deadlift", "row", "pulldown", "cable-row", "curl-triceps"]),
+                SessionTemplate(id: "legs", title: "Legs", exerciseIDs: ["squat", "rdl", "leg-press", "hamstring-curl", "calf"]),
+                SessionTemplate(id: "upper", title: "Upper", exerciseIDs: ["incline-db", "row", "ohp", "pulldown", "lateral-raise", "curl-triceps"]),
+                SessionTemplate(id: "lower", title: "Lower", exerciseIDs: ["deadlift", "bulgarian", "leg-press", "hamstring-curl", "calf", "cable-crunch"])
+            ]
+        }
+    }
+
+    private static func limitedEquipmentTemplates(dayCount: Int, equipment: Set<EquipmentAccess>) -> [SessionTemplate] {
+        let hasDumbbells = equipment.contains(.dumbbells)
+        let templates = hasDumbbells
+            ? [
+                SessionTemplate(id: "db-a", title: "Dumbbell Full Body A", exerciseIDs: ["goblet-squat", "db-press", "db-row", "rdl", "lateral-raise"]),
+                SessionTemplate(id: "db-b", title: "Dumbbell Full Body B", exerciseIDs: ["bulgarian", "incline-db", "db-row", "rdl", "curl-triceps"]),
+                SessionTemplate(id: "db-c", title: "Dumbbell Full Body C", exerciseIDs: ["goblet-squat", "ohp", "db-row", "split-squat", "plank"])
+            ]
+            : [
+                SessionTemplate(id: "body-a", title: "Bodyweight Full Body A", exerciseIDs: ["pushup", "split-squat", "inverted-row", "plank"]),
+                SessionTemplate(id: "body-b", title: "Bodyweight Full Body B", exerciseIDs: ["pushup", "bulgarian", "inverted-row", "plank"])
+            ]
+        return Array(templates.prefix(max(min(dayCount, templates.count), 1)))
+    }
+
+    private static func fit(_ items: [WorkoutItem], into sessionMinutes: Int) -> [WorkoutItem] {
+        let workMinutes = max(sessionMinutes - (sessionMinutes <= 30 ? 4 : 7), 20)
+        var selected: [WorkoutItem] = []
+        var used = 0
+        for item in items {
+            if selected.count < 3 || used + item.estimatedMinutes <= workMinutes {
+                selected.append(item)
+                used += item.estimatedMinutes
+            }
+        }
+        return selected
+    }
+
+    private static func exerciseItem(
+        slotID: String,
+        catalogExercise: CatalogExercise?,
+        profile: ProfileSnapshot,
+        timeline: GoalTimelinePlan,
+        sessionMinutes: Int
+    ) -> WorkoutItem {
+        let definition = exerciseDefinition(for: slotID)
+        let target = setTarget(for: slotID)
+        var sets = target?.sets
+        if let currentSets = sets {
+            let adjustment = resolvedTrainingDemand(for: profile).perExerciseSetAdjustment
+            if adjustment != 0 {
+                let appliesToExercise = adjustment < 0 || definition.category != "Strength"
+                if appliesToExercise {
+                    sets = min(max(currentSets + adjustment, 2), 4)
+                }
+            } else if profile.experience == .beginner || sessionMinutes <= 45 {
+                sets = max(currentSets - 1, 2)
+            } else if profile.goal == .bulk, profile.experience == .advanced, definition.category != "Strength" {
+                sets = min(currentSets + 1, 4)
+            }
+            if profile.goal == .cut, timeline.safetyStatus != .recommended, definition.category == "Accessory" {
+                sets = max((sets ?? currentSets) - 1, 2)
+            }
+        }
+
+        let detail: String
+        if let sets, let target {
+            let rest = target.minimumReps <= 6 ? "2–3 min rest" : "60–90 sec rest"
+            detail = "\(sets) sets × \(target.minimumReps)–\(target.maximumReps) reps · \(rest)"
+        } else if slotID == "plank" {
+            detail = "3 rounds × 30–60 seconds"
+        } else {
+            detail = definition.detail
+        }
+        let minutes = estimatedMinutes(sets: sets, minimumReps: target?.minimumReps, fallback: definition.minutes)
+        return WorkoutItem(
+            id: catalogExercise?.id ?? slotID,
+            title: catalogExercise?.name ?? definition.title,
+            detail: detail,
+            category: definition.category,
+            estimatedMinutes: minutes,
+            prescribedSets: sets,
+            minimumReps: target?.minimumReps,
+            maximumReps: target?.maximumReps,
+            loadBasis: target?.loadBasis ?? .none,
+            progressionIncrementPounds: target?.incrementPounds ?? 0
+        )
+    }
+
+    private static func estimatedMinutes(sets: Int?, minimumReps: Int?, fallback: Int) -> Int {
+        guard let sets else { return fallback }
+        let minutesPerSet = (minimumReps ?? 8) <= 6 ? 3.0 : 2.25
+        return max(Int(ceil(Double(sets) * minutesPerSet)), 5)
+    }
+
+    private static func stepItem(target: Int) -> WorkoutItem {
+        activityItem(
+            "steps",
+            "Daily steps",
+            "Reach \(target.formatted()) total steps across the day",
+            "Activity",
+            0
+        )
+    }
+
+    private static func conditioningItem(
+        activity: ConditioningActivity,
+        sport: PreferredSport?,
+        minutes: Int,
+        goal: GoalType
+    ) -> WorkoutItem {
+        let intensity = goal == .bulk || activity.recoveryCost > 1
+            ? "Keep most of it easy enough to recover for lifting"
+            : "Use a conversational, sustainable pace"
+        let title: String
+        switch activity {
+        case .walking: title = "Brisk walk"
+        case .running: title = "Easy run"
+        case .cycling: title = "Easy ride"
+        case .swimming: title = "Swim"
+        case .sport: title = sport?.title ?? "Sport session"
+        }
+        return activityItem(
+            "conditioning-\(activity.rawValue)",
+            title,
+            "\(minutes) minutes · \(intensity)",
+            "Cardio",
+            minutes
+        )
+    }
+
+    private static func selectedSport(for weekday: Int, from sports: Set<PreferredSport>) -> PreferredSport? {
+        let ordered = sports.sorted { $0.rawValue < $1.rawValue }
+        guard !ordered.isEmpty else { return nil }
+        return ordered[(max(weekday, 1) - 1) % ordered.count]
+    }
+
+    private static func activityItem(_ id: String, _ title: String, _ detail: String, _ category: String, _ minutes: Int) -> WorkoutItem {
+        WorkoutItem(id: id, title: title, detail: detail, category: category, estimatedMinutes: minutes)
     }
 
     private static func phaseFocus(defaultFocus: String, phase: GoalPlanPhase?) -> String {
         guard let phase else { return defaultFocus }
-        return "\(phase.title): \(defaultFocus) \(phase.trainingFocus)"
+        return "\(phase.title): \(defaultFocus)"
     }
 
-    private static func item(_ id: String, _ title: String, _ detail: String, _ category: String, _ minutes: Int) -> WorkoutItem {
-        WorkoutItem(id: id, title: title, detail: detail, category: category, estimatedMinutes: minutes)
+    private static func exerciseDefinition(for id: String) -> ExerciseDefinition {
+        let definitions: [String: ExerciseDefinition] = [
+            "bench": ExerciseDefinition("Bench press", "Strength", 12),
+            "row": ExerciseDefinition("Chest-supported row", "Strength", 11),
+            "ohp": ExerciseDefinition("Overhead press", "Strength", 10),
+            "pulldown": ExerciseDefinition("Lat pulldown", "Hypertrophy", 9),
+            "squat": ExerciseDefinition("Back squat", "Strength", 13),
+            "rdl": ExerciseDefinition("Romanian deadlift", "Strength", 11),
+            "leg-press": ExerciseDefinition("Leg press", "Hypertrophy", 9),
+            "calf": ExerciseDefinition("Standing calf raise", "Accessory", 7),
+            "incline-db": ExerciseDefinition("Incline dumbbell press", "Hypertrophy", 9),
+            "cable-row": ExerciseDefinition("Seated cable row", "Hypertrophy", 9),
+            "lateral-raise": ExerciseDefinition("Lateral raise", "Accessory", 7),
+            "curl-triceps": ExerciseDefinition("Curl + triceps pressdown", "Accessory", 8),
+            "deadlift": ExerciseDefinition("Trap-bar deadlift", "Strength", 12),
+            "bulgarian": ExerciseDefinition("Bulgarian split squat", "Hypertrophy", 9),
+            "hamstring-curl": ExerciseDefinition("Hamstring curl", "Accessory", 7),
+            "cable-crunch": ExerciseDefinition("Cable crunch", "Accessory", 6),
+            "goblet-squat": ExerciseDefinition("Goblet squat", "Strength", 9),
+            "db-press": ExerciseDefinition("Dumbbell press", "Strength", 9),
+            "db-row": ExerciseDefinition("One-arm dumbbell row", "Strength", 9),
+            "pushup": ExerciseDefinition("Push-ups", "Strength", 8),
+            "split-squat": ExerciseDefinition("Split squats", "Strength", 8),
+            "inverted-row": ExerciseDefinition("Inverted row", "Strength", 8),
+            "plank": ExerciseDefinition("Plank", "Core", 6, detail: "3 controlled rounds")
+        ]
+        return definitions[id] ?? ExerciseDefinition(id.replacingOccurrences(of: "-", with: " ").capitalized, "Strength", 8)
     }
+
+    private static func setTarget(for id: String) -> SetTarget? {
+        switch id {
+        case "bench": SetTarget(sets: 4, minimumReps: 4, maximumReps: 6, loadBasis: .total, incrementPounds: 5)
+        case "row": SetTarget(sets: 4, minimumReps: 6, maximumReps: 8, loadBasis: .total, incrementPounds: 5)
+        case "ohp": SetTarget(sets: 3, minimumReps: 6, maximumReps: 8, loadBasis: .total, incrementPounds: 5)
+        case "pulldown": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .total, incrementPounds: 5)
+        case "squat": SetTarget(sets: 4, minimumReps: 4, maximumReps: 6, loadBasis: .total, incrementPounds: 10)
+        case "rdl": SetTarget(sets: 3, minimumReps: 6, maximumReps: 8, loadBasis: .total, incrementPounds: 10)
+        case "leg-press": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .total, incrementPounds: 10)
+        case "calf": SetTarget(sets: 3, minimumReps: 10, maximumReps: 15, loadBasis: .total, incrementPounds: 5)
+        case "incline-db": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .perHand, incrementPounds: 2.5)
+        case "cable-row": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .total, incrementPounds: 5)
+        case "lateral-raise": SetTarget(sets: 3, minimumReps: 12, maximumReps: 20, loadBasis: .perHand, incrementPounds: 2.5)
+        case "curl-triceps": SetTarget(sets: 3, minimumReps: 10, maximumReps: 15, loadBasis: .total, incrementPounds: 5)
+        case "deadlift": SetTarget(sets: 3, minimumReps: 3, maximumReps: 5, loadBasis: .total, incrementPounds: 10)
+        case "bulgarian": SetTarget(sets: 3, minimumReps: 8, maximumReps: 10, loadBasis: .perHand, incrementPounds: 2.5)
+        case "hamstring-curl": SetTarget(sets: 3, minimumReps: 10, maximumReps: 15, loadBasis: .total, incrementPounds: 5)
+        case "cable-crunch": SetTarget(sets: 3, minimumReps: 10, maximumReps: 15, loadBasis: .total, incrementPounds: 5)
+        case "goblet-squat": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .total, incrementPounds: 5)
+        case "db-press": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .perHand, incrementPounds: 2.5)
+        case "db-row": SetTarget(sets: 3, minimumReps: 8, maximumReps: 12, loadBasis: .perHand, incrementPounds: 2.5)
+        case "pushup": SetTarget(sets: 4, minimumReps: 6, maximumReps: 15, loadBasis: .bodyweight, incrementPounds: 0)
+        case "split-squat": SetTarget(sets: 3, minimumReps: 10, maximumReps: 15, loadBasis: .bodyweight, incrementPounds: 0)
+        case "inverted-row": SetTarget(sets: 4, minimumReps: 8, maximumReps: 12, loadBasis: .bodyweight, incrementPounds: 0)
+        default: nil
+        }
+    }
+}
+
+private struct SessionTemplate {
+    var id: String
+    var title: String
+    var exerciseIDs: [String]
+}
+
+private struct ExerciseDefinition {
+    var title: String
+    var category: String
+    var minutes: Int
+    var detail: String
+
+    init(_ title: String, _ category: String, _ minutes: Int, detail: String = "Controlled working sets") {
+        self.title = title
+        self.category = category
+        self.minutes = minutes
+        self.detail = detail
+    }
+}
+
+private struct SetTarget {
+    var sets: Int
+    var minimumReps: Int
+    var maximumReps: Int
+    var loadBasis: WorkoutLoadBasis
+    var incrementPounds: Double
 }

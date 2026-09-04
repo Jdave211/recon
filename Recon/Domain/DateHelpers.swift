@@ -13,3 +13,31 @@ enum DateHelpers {
         calendar.date(byAdding: .day, value: -days, to: date) ?? date
     }
 }
+
+enum WorkoutLoggingWindow {
+    static let calendarDayCount = 2
+
+    static func contains(
+        _ date: Date,
+        today: Date = .now,
+        calendar: Calendar = .current
+    ) -> Bool {
+        let selectedDay = calendar.startOfDay(for: date)
+        let currentDay = calendar.startOfDay(for: today)
+        guard selectedDay <= currentDay,
+              let earliestDay = calendar.date(
+                byAdding: .day,
+                value: -(calendarDayCount - 1),
+                to: currentDay
+              ) else { return false }
+        return selectedDay >= earliestDay
+    }
+
+    static func closesOn(_ workoutDate: Date, calendar: Calendar = .current) -> Date {
+        calendar.date(
+            byAdding: .day,
+            value: calendarDayCount - 1,
+            to: calendar.startOfDay(for: workoutDate)
+        ) ?? workoutDate
+    }
+}
