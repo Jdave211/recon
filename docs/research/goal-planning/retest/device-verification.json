@@ -1,0 +1,20 @@
+{
+  "installedOn": "iPhone 12",
+  "bundleID": "com.davejaga.recon",
+  "activeLocalPolicy": 10,
+  "activeCloudPolicy": 10,
+  "activeProgramCount": 1,
+  "durationWeeks": 8,
+  "split": "Full Body",
+  "priorPlanActive": false,
+  "pendingSyncEntries": 0,
+  "completedSessionCount": 0,
+  "backendGenerationStatus": "completed",
+  "backendGenerationLatencyMilliseconds": 69533,
+  "catalogMigrationApplied": "202609100001_program_equipment_and_shoulders",
+  "planBuildDeployed": true,
+  "verifiedAtUTC": "2026-09-10T05:01:01.757810+00:00",
+  "iOSVersion": "18.3.1",
+  "syncDiagnostic": "complete",
+  "cloudReadBackSucceeded": true
+}

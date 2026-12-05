@@ -1,0 +1,3408 @@
+{
+  "blocks" : [
+    {
+      "focus" : "Build recoverable volume before pushing harder growth work. Start with clean reps and room to recover.",
+      "id" : "controlledBuild-block-1",
+      "isRecovery" : false,
+      "kind" : "onRamp",
+      "sessionMinutes" : 45,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 36
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A stable loaded squat best supports eight clean reps, while depth aids can help early technique.",
+              "slotID" : "controlledBuild-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat" : 10,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "This anchor favors a stable compound press with direct chest and triceps loading at eight reps.",
+              "slotID" : "controlledBuild-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Three anchor sets reward a stable back-dominant row that limits fatigue from holding the hinge position.",
+              "slotID" : "controlledBuild-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The support hinge should directly load hamstrings and glutes without excessive technical complexity.",
+              "slotID" : "controlledBuild-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Bilateral stability and straightforward loading matter most for productive shoulder and triceps work.",
+              "slotID" : "controlledBuild-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_One-Arm_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The hinge anchor needs scalable resistance and strong hamstring overlap across clean sets of eight.",
+              "slotID" : "controlledBuild-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Incline_Dumbbell_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work should emphasize upper chest and shoulders with stable, easily controlled resistance.",
+              "slotID" : "controlledBuild-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "Incline_Dumbbell_Press" : 10,
+                "Incline_Push-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Incline_Push-Up"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Incline Dumbbell Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Back-focused volume favors supported or braced rowing with strong middle-back and lat involvement.",
+              "slotID" : "controlledBuild-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 6,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Step_Ups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controlled unilateral pattern with simple balance demands best serves ten-rep quad and glute work.",
+              "slotID" : "controlledBuild-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 7.5,
+                "Dumbbell_Rear_Lunge" : 7.5,
+                "Dumbbell_Step_Ups" : 7.5,
+                "Split_Squat_with_Dumbbells" : 7.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Lunges",
+                "Dumbbell_Step_Ups"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Split Squat with Dumbbells"
+            },
+            {
+              "catalogExerciseID" : "Reverse_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bent-Knee_Hip_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 31
+                },
+                "Seated_Flat_Bench_Leg_Pull-In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Tuck_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 14,
+              "minimumReps" : 14,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "The signature slot favors repeatable abdominal flexion that can progress cleanly without added equipment.",
+              "slotID" : "controlledBuild-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Bent-Knee_Hip_Raise" : 0,
+                "Reverse_Crunch" : 0,
+                "Seated_Flat_Bench_Leg_Pull-In" : 0,
+                "Tuck_Crunch" : 0
+              },
+              "substitutionIDs" : [
+                "Bent-Knee_Hip_Raise",
+                "Tuck_Crunch",
+                "Seated_Flat_Bench_Leg_Pull-In"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Reverse Crunch"
+            }
+          ],
+          "id" : "controlledBuild-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating a stable compound press improves beginner practice while preserving direct chest and triceps work.",
+              "slotID" : "controlledBuild-full-volume-0-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Squat_To_A_Bench",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat_To_A_Bench" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work benefits from controlled depth, stability, and resistance that remains easy to scale.",
+              "slotID" : "controlledBuild-full-volume-1-leg-press",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat_To_A_Bench" : 7.5,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Squat To A Bench"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A stable row with broad back overlap fits the short support slot and complements the heavier pull day.",
+              "slotID" : "controlledBuild-full-volume-2-cable-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 14,
+              "minimumReps" : 14,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The available bodyweight hinge offers repeatable glute work, though hamstring loading is comparatively limited.",
+              "slotID" : "controlledBuild-full-volume-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A simple bilateral press best balances shoulder loading, triceps contribution, and beginner stability.",
+              "slotID" : "controlledBuild-full-volume-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_One-Arm_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Dumbbell Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-volume",
+          "title" : "Full Body · Volume"
+        }
+      ],
+      "title" : "Establish",
+      "weekEnd" : 3,
+      "weekStart" : 1
+    },
+    {
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "controlledBuild-block-2",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "sessionMinutes" : 45,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 36
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A stable loaded squat best supports eight clean reps, while depth aids can help early technique.",
+              "slotID" : "controlledBuild-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat" : 10,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "This anchor favors a stable compound press with direct chest and triceps loading at eight reps.",
+              "slotID" : "controlledBuild-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Three anchor sets reward a stable back-dominant row that limits fatigue from holding the hinge position.",
+              "slotID" : "controlledBuild-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The support hinge should directly load hamstrings and glutes without excessive technical complexity.",
+              "slotID" : "controlledBuild-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_One-Arm_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Bilateral stability and straightforward loading matter most for productive shoulder and triceps work.",
+              "slotID" : "controlledBuild-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell One-Arm Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The hinge anchor needs scalable resistance and strong hamstring overlap across clean sets of eight.",
+              "slotID" : "controlledBuild-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Hammer_Grip_Incline_DB_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work should emphasize upper chest and shoulders with stable, easily controlled resistance.",
+              "slotID" : "controlledBuild-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "Incline_Dumbbell_Press" : 10,
+                "Incline_Push-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Dumbbell_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Incline_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Hammer Grip Incline DB Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Back-focused volume favors supported or braced rowing with strong middle-back and lat involvement.",
+              "slotID" : "controlledBuild-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Rear_Lunge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Step_Ups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controlled unilateral pattern with simple balance demands best serves ten-rep quad and glute work.",
+              "slotID" : "controlledBuild-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 7.5,
+                "Dumbbell_Rear_Lunge" : 7.5,
+                "Dumbbell_Step_Ups" : 7.5,
+                "Split_Squat_with_Dumbbells" : 7.5
+              },
+              "substitutionIDs" : [
+                "Split_Squat_with_Dumbbells",
+                "Dumbbell_Lunges",
+                "Dumbbell_Step_Ups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Rear Lunge"
+            },
+            {
+              "catalogExerciseID" : "Bent-Knee_Hip_Raise",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bent-Knee_Hip_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 31
+                },
+                "Seated_Flat_Bench_Leg_Pull-In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Tuck_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "The signature slot favors repeatable abdominal flexion that can progress cleanly without added equipment.",
+              "slotID" : "controlledBuild-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Bent-Knee_Hip_Raise" : 0,
+                "Reverse_Crunch" : 0,
+                "Seated_Flat_Bench_Leg_Pull-In" : 0,
+                "Tuck_Crunch" : 0
+              },
+              "substitutionIDs" : [
+                "Reverse_Crunch",
+                "Tuck_Crunch",
+                "Seated_Flat_Bench_Leg_Pull-In"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bent-Knee Hip Raise"
+            }
+          ],
+          "id" : "controlledBuild-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating a stable compound press improves beginner practice while preserving direct chest and triceps work.",
+              "slotID" : "controlledBuild-full-volume-0-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat_To_A_Bench" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work benefits from controlled depth, stability, and resistance that remains easy to scale.",
+              "slotID" : "controlledBuild-full-volume-1-leg-press",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat_To_A_Bench" : 7.5,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Squat_To_A_Bench",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A stable row with broad back overlap fits the short support slot and complements the heavier pull day.",
+              "slotID" : "controlledBuild-full-volume-2-cable-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The available bodyweight hinge offers repeatable glute work, though hamstring loading is comparatively limited.",
+              "slotID" : "controlledBuild-full-volume-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_One-Arm_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A simple bilateral press best balances shoulder loading, triceps contribution, and beginner stability.",
+              "slotID" : "controlledBuild-full-volume-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell One-Arm Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-volume",
+          "title" : "Full Body · Volume"
+        }
+      ],
+      "title" : "Build",
+      "weekEnd" : 7,
+      "weekStart" : 4
+    },
+    {
+      "focus" : "Apply the foundation with harder targets and purposeful support variation.",
+      "id" : "controlledBuild-block-3",
+      "isRecovery" : false,
+      "kind" : "realization",
+      "sessionMinutes" : 45,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 36
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A stable loaded squat best supports eight clean reps, while depth aids can help early technique.",
+              "slotID" : "controlledBuild-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat" : 10,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "This anchor favors a stable compound press with direct chest and triceps loading at eight reps.",
+              "slotID" : "controlledBuild-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Three anchor sets reward a stable back-dominant row that limits fatigue from holding the hinge position.",
+              "slotID" : "controlledBuild-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The support hinge should directly load hamstrings and glutes without excessive technical complexity.",
+              "slotID" : "controlledBuild-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_One-Arm_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Bilateral stability and straightforward loading matter most for productive shoulder and triceps work.",
+              "slotID" : "controlledBuild-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell One-Arm Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The hinge anchor needs scalable resistance and strong hamstring overlap across clean sets of eight.",
+              "slotID" : "controlledBuild-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press_with_Neutral_Grip",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work should emphasize upper chest and shoulders with stable, easily controlled resistance.",
+              "slotID" : "controlledBuild-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "Incline_Dumbbell_Press" : 10,
+                "Incline_Push-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Dumbbell_Press",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Incline_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press with Neutral Grip"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Back-focused volume favors supported or braced rowing with strong middle-back and lat involvement.",
+              "slotID" : "controlledBuild-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Lunges",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Step_Ups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controlled unilateral pattern with simple balance demands best serves ten-rep quad and glute work.",
+              "slotID" : "controlledBuild-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 7.5,
+                "Dumbbell_Rear_Lunge" : 7.5,
+                "Dumbbell_Step_Ups" : 7.5,
+                "Split_Squat_with_Dumbbells" : 7.5
+              },
+              "substitutionIDs" : [
+                "Split_Squat_with_Dumbbells",
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Step_Ups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Lunges"
+            },
+            {
+              "catalogExerciseID" : "Tuck_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bent-Knee_Hip_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 31
+                },
+                "Seated_Flat_Bench_Leg_Pull-In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Tuck_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "The signature slot favors repeatable abdominal flexion that can progress cleanly without added equipment.",
+              "slotID" : "controlledBuild-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Bent-Knee_Hip_Raise" : 0,
+                "Reverse_Crunch" : 0,
+                "Seated_Flat_Bench_Leg_Pull-In" : 0,
+                "Tuck_Crunch" : 0
+              },
+              "substitutionIDs" : [
+                "Reverse_Crunch",
+                "Bent-Knee_Hip_Raise",
+                "Seated_Flat_Bench_Leg_Pull-In"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Tuck Crunch"
+            }
+          ],
+          "id" : "controlledBuild-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating a stable compound press improves beginner practice while preserving direct chest and triceps work.",
+              "slotID" : "controlledBuild-full-volume-0-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Plie_Dumbbell_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat_To_A_Bench" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work benefits from controlled depth, stability, and resistance that remains easy to scale.",
+              "slotID" : "controlledBuild-full-volume-1-leg-press",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat_To_A_Bench" : 7.5,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Squat_To_A_Bench",
+                "Bodyweight_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Plie Dumbbell Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A stable row with broad back overlap fits the short support slot and complements the heavier pull day.",
+              "slotID" : "controlledBuild-full-volume-2-cable-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The available bodyweight hinge offers repeatable glute work, though hamstring loading is comparatively limited.",
+              "slotID" : "controlledBuild-full-volume-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_One-Arm_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A simple bilateral press best balances shoulder loading, triceps contribution, and beginner stability.",
+              "slotID" : "controlledBuild-full-volume-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell One-Arm Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-volume",
+          "title" : "Full Body · Volume"
+        }
+      ],
+      "title" : "Progress",
+      "weekEnd" : 11,
+      "weekStart" : 8
+    },
+    {
+      "focus" : "Make the current workload repeatable before the next progression.",
+      "id" : "controlledBuild-block-4",
+      "isRecovery" : false,
+      "kind" : "foundation",
+      "sessionMinutes" : 45,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 36
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A stable loaded squat best supports eight clean reps, while depth aids can help early technique.",
+              "slotID" : "controlledBuild-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat" : 10,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Squat"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "This anchor favors a stable compound press with direct chest and triceps loading at eight reps.",
+              "slotID" : "controlledBuild-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Three anchor sets reward a stable back-dominant row that limits fatigue from holding the hinge position.",
+              "slotID" : "controlledBuild-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The support hinge should directly load hamstrings and glutes without excessive technical complexity.",
+              "slotID" : "controlledBuild-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Bilateral stability and straightforward loading matter most for productive shoulder and triceps work.",
+              "slotID" : "controlledBuild-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_One-Arm_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.2,
+                  "maximumGainPercent" : 37
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The hinge anchor needs scalable resistance and strong hamstring overlap across clean sets of eight.",
+              "slotID" : "controlledBuild-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Stiff-Legged_Dumbbell_Deadlift" : 15
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Stiff-Legged Dumbbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Incline_Dumbbell_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work should emphasize upper chest and shoulders with stable, easily controlled resistance.",
+              "slotID" : "controlledBuild-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "Incline_Dumbbell_Press" : 10,
+                "Incline_Push-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Incline_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Incline Dumbbell Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Back-focused volume favors supported or braced rowing with strong middle-back and lat involvement.",
+              "slotID" : "controlledBuild-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Step_Ups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controlled unilateral pattern with simple balance demands best serves ten-rep quad and glute work.",
+              "slotID" : "controlledBuild-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 7.5,
+                "Dumbbell_Rear_Lunge" : 7.5,
+                "Dumbbell_Step_Ups" : 7.5,
+                "Split_Squat_with_Dumbbells" : 7.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Lunges",
+                "Dumbbell_Step_Ups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Split Squat with Dumbbells"
+            },
+            {
+              "catalogExerciseID" : "Seated_Flat_Bench_Leg_Pull-In",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bent-Knee_Hip_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 31
+                },
+                "Seated_Flat_Bench_Leg_Pull-In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Tuck_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "The signature slot favors repeatable abdominal flexion that can progress cleanly without added equipment.",
+              "slotID" : "controlledBuild-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Bent-Knee_Hip_Raise" : 0,
+                "Reverse_Crunch" : 0,
+                "Seated_Flat_Bench_Leg_Pull-In" : 0,
+                "Tuck_Crunch" : 0
+              },
+              "substitutionIDs" : [
+                "Reverse_Crunch",
+                "Bent-Knee_Hip_Raise",
+                "Tuck_Crunch"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Seated Flat Bench Leg Pull-In"
+            }
+          ],
+          "id" : "controlledBuild-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Dumbbell_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 35
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "One_Arm_Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 27
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating a stable compound press improves beginner practice while preserving direct chest and triceps work.",
+              "slotID" : "controlledBuild-full-volume-0-bench",
+              "startingLoadsPounds" : {
+                "Dumbbell_Bench_Press" : 12.5,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+                "One_Arm_Dumbbell_Bench_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "One_Arm_Dumbbell_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Squat_To_A_Bench",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Dumbbell_Squat_To_A_Bench" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                },
+                "Plie_Dumbbell_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten-rep support work benefits from controlled depth, stability, and resistance that remains easy to scale.",
+              "slotID" : "controlledBuild-full-volume-1-leg-press",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0,
+                "Dumbbell_Squat_To_A_Bench" : 7.5,
+                "Plie_Dumbbell_Squat" : 10
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Squat",
+                "Plie_Dumbbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Squat To A Bench"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Incline_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Bent_Over_Two-Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 33
+                },
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                },
+                "Dumbbell_Incline_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2.1,
+                  "maximumGainPercent" : 36
+                },
+                "One-Arm_Dumbbell_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.9,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A stable row with broad back overlap fits the short support slot and complements the heavier pull day.",
+              "slotID" : "controlledBuild-full-volume-2-cable-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Two-Dumbbell_Row" : 15,
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+                "Dumbbell_Incline_Row" : 12.5,
+                "One-Arm_Dumbbell_Row" : 15
+              },
+              "substitutionIDs" : [
+                "One-Arm_Dumbbell_Row",
+                "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+                "Bent_Over_Two-Dumbbell_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Incline Row"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The available bodyweight hinge offers repeatable glute work, though hamstring loading is comparatively limited.",
+              "slotID" : "controlledBuild-full-volume-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 28
+                },
+                "Dumbbell_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 34
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A simple bilateral press best balances shoulder loading, triceps contribution, and beginner stability.",
+              "slotID" : "controlledBuild-full-volume-4-ohp",
+              "startingLoadsPounds" : {
+                "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+                "Dumbbell_Shoulder_Press" : 10
+              },
+              "substitutionIDs" : [
+                "Dumbbell_One-Arm_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Dumbbell Shoulder Press"
+            }
+          ],
+          "id" : "controlledBuild-full-volume",
+          "title" : "Full Body · Volume"
+        }
+      ],
+      "title" : "Consolidate",
+      "weekEnd" : 12,
+      "weekStart" : 12
+    }
+  ],
+  "catalogVersion" : "2026.08.15-plan-v1",
+  "createdAt" : "2026-09-10T04:46:33Z",
+  "durationWeeks" : 12,
+  "effectiveDate" : "2026-09-14T12:00:00Z",
+  "id" : "34593A77-7CD4-4A8E-8F60-630FE67686FB",
+  "model" : "gpt-5.6-sol",
+  "policyVersion" : 10,
+  "profileID" : "28CF2AD4-9F26-426F-AAE8-C31A52DB706E",
+  "programID" : "controlledBuild",
+  "providerRequestID" : "req_0b6270d8d9a447bd9fa51c33f2ddcd88",
+  "rationale" : "Build from repeatable work and logged performance. Full Body fits your 3 training days and 45-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 6, back 8, quads 6, hamstrings 5, glutes 9, shoulders 7. Compound assistance counts fractionally; opening and recovery weeks use less work.\n\nThree full-body days provide frequent beginner practice, balanced growth work, and extra back exposure with recovery between sessions. Conservative opening loads allow adaptation, while the positive energy balance supports modest exposure-based progression.",
+  "requestHash" : "fictional-audit",
+  "sessions" : [
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Dumbbell_Squat",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Bodyweight_Squat" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            },
+            "Dumbbell_Squat" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.2,
+              "maximumGainPercent" : 36
+            },
+            "Plie_Dumbbell_Squat" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "A stable loaded squat best supports eight clean reps, while depth aids can help early technique.",
+          "slotID" : "controlledBuild-full-squat-0-squat",
+          "startingLoadsPounds" : {
+            "Bodyweight_Squat" : 0,
+            "Dumbbell_Squat" : 10,
+            "Plie_Dumbbell_Squat" : 10
+          },
+          "substitutionIDs" : [
+            "Bodyweight_Squat",
+            "Plie_Dumbbell_Squat"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Squat"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Bench_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.1,
+              "maximumGainPercent" : 35
+            },
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Hammer_Grip_Incline_DB_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "One_Arm_Dumbbell_Bench_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 27
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "This anchor favors a stable compound press with direct chest and triceps loading at eight reps.",
+          "slotID" : "controlledBuild-full-squat-1-bench",
+          "startingLoadsPounds" : {
+            "Dumbbell_Bench_Press" : 12.5,
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+            "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+            "One_Arm_Dumbbell_Bench_Press" : 10
+          },
+          "substitutionIDs" : [
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "One_Arm_Dumbbell_Bench_Press"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Bench Press"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Incline_Row",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Bent_Over_Two-Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Dumbbell_Incline_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.1,
+              "maximumGainPercent" : 36
+            },
+            "One-Arm_Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 32
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "Three anchor sets reward a stable back-dominant row that limits fatigue from holding the hinge position.",
+          "slotID" : "controlledBuild-full-squat-2-row",
+          "startingLoadsPounds" : {
+            "Bent_Over_Two-Dumbbell_Row" : 15,
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+            "Dumbbell_Incline_Row" : 12.5,
+            "One-Arm_Dumbbell_Row" : 15
+          },
+          "substitutionIDs" : [
+            "One-Arm_Dumbbell_Row",
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+            "Bent_Over_Two-Dumbbell_Row"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Incline Row"
+        },
+        {
+          "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Stiff-Legged_Dumbbell_Deadlift" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.2,
+              "maximumGainPercent" : 37
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "The support hinge should directly load hamstrings and glutes without excessive technical complexity.",
+          "slotID" : "controlledBuild-full-squat-3-rdl",
+          "startingLoadsPounds" : {
+            "Stiff-Legged_Dumbbell_Deadlift" : 15
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Stiff-Legged Dumbbell Deadlift"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_One-Arm_Shoulder_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 28
+            },
+            "Dumbbell_Shoulder_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Bilateral stability and straightforward loading matter most for productive shoulder and triceps work.",
+          "slotID" : "controlledBuild-full-squat-4-ohp",
+          "startingLoadsPounds" : {
+            "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+            "Dumbbell_Shoulder_Press" : 10
+          },
+          "substitutionIDs" : [
+            "Dumbbell_One-Arm_Shoulder_Press"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Shoulder Press"
+        }
+      ],
+      "id" : "controlledBuild-full-squat",
+      "title" : "Full Body · Squat & Press"
+    },
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Stiff-Legged_Dumbbell_Deadlift",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Stiff-Legged_Dumbbell_Deadlift" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.2,
+              "maximumGainPercent" : 37
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "The hinge anchor needs scalable resistance and strong hamstring overlap across clean sets of eight.",
+          "slotID" : "controlledBuild-full-hinge-0-hinge",
+          "startingLoadsPounds" : {
+            "Stiff-Legged_Dumbbell_Deadlift" : 15
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Stiff-Legged Dumbbell Deadlift"
+        },
+        {
+          "catalogExerciseID" : "Incline_Dumbbell_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Hammer_Grip_Incline_DB_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "Incline_Dumbbell_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Incline_Push-Up" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Ten-rep support work should emphasize upper chest and shoulders with stable, easily controlled resistance.",
+          "slotID" : "controlledBuild-full-hinge-1-incline-db",
+          "startingLoadsPounds" : {
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+            "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+            "Incline_Dumbbell_Press" : 10,
+            "Incline_Push-Up" : 0
+          },
+          "substitutionIDs" : [
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Incline_Push-Up"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Incline Dumbbell Press"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Incline_Row",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Bent_Over_Two-Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Dumbbell_Incline_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.1,
+              "maximumGainPercent" : 36
+            },
+            "One-Arm_Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 32
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Back-focused volume favors supported or braced rowing with strong middle-back and lat involvement.",
+          "slotID" : "controlledBuild-full-hinge-2-pulldown",
+          "startingLoadsPounds" : {
+            "Bent_Over_Two-Dumbbell_Row" : 15,
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+            "Dumbbell_Incline_Row" : 12.5,
+            "One-Arm_Dumbbell_Row" : 15
+          },
+          "substitutionIDs" : [
+            "One-Arm_Dumbbell_Row",
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+            "Bent_Over_Two-Dumbbell_Row"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Incline Row"
+        },
+        {
+          "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 6,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_Lunges" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 29
+            },
+            "Dumbbell_Rear_Lunge" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            },
+            "Dumbbell_Step_Ups" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 27
+            },
+            "Split_Squat_with_Dumbbells" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 32
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A controlled unilateral pattern with simple balance demands best serves ten-rep quad and glute work.",
+          "slotID" : "controlledBuild-full-hinge-3-bulgarian",
+          "startingLoadsPounds" : {
+            "Dumbbell_Lunges" : 7.5,
+            "Dumbbell_Rear_Lunge" : 7.5,
+            "Dumbbell_Step_Ups" : 7.5,
+            "Split_Squat_with_Dumbbells" : 7.5
+          },
+          "substitutionIDs" : [
+            "Dumbbell_Rear_Lunge",
+            "Dumbbell_Lunges",
+            "Dumbbell_Step_Ups"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Split Squat with Dumbbells"
+        },
+        {
+          "catalogExerciseID" : "Reverse_Crunch",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Bent-Knee_Hip_Raise" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            },
+            "Reverse_Crunch" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 31
+            },
+            "Seated_Flat_Bench_Leg_Pull-In" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 28
+            },
+            "Tuck_Crunch" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 29
+            }
+          },
+          "maximumReps" : 14,
+          "minimumReps" : 14,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 90,
+          "role" : "signature",
+          "selectionReason" : "The signature slot favors repeatable abdominal flexion that can progress cleanly without added equipment.",
+          "slotID" : "controlledBuild-full-hinge-4-core",
+          "startingLoadsPounds" : {
+            "Bent-Knee_Hip_Raise" : 0,
+            "Reverse_Crunch" : 0,
+            "Seated_Flat_Bench_Leg_Pull-In" : 0,
+            "Tuck_Crunch" : 0
+          },
+          "substitutionIDs" : [
+            "Bent-Knee_Hip_Raise",
+            "Tuck_Crunch",
+            "Seated_Flat_Bench_Leg_Pull-In"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Reverse Crunch"
+        }
+      ],
+      "id" : "controlledBuild-full-hinge",
+      "title" : "Full Body · Hinge & Pull"
+    },
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Dumbbell_Bench_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.1,
+              "maximumGainPercent" : 35
+            },
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Hammer_Grip_Incline_DB_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "One_Arm_Dumbbell_Bench_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 27
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "Repeating a stable compound press improves beginner practice while preserving direct chest and triceps work.",
+          "slotID" : "controlledBuild-full-volume-0-bench",
+          "startingLoadsPounds" : {
+            "Dumbbell_Bench_Press" : 12.5,
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : 12.5,
+            "Hammer_Grip_Incline_DB_Bench_Press" : 10,
+            "One_Arm_Dumbbell_Bench_Press" : 10
+          },
+          "substitutionIDs" : [
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "One_Arm_Dumbbell_Bench_Press"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Bench Press"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Squat_To_A_Bench",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Bodyweight_Squat" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            },
+            "Dumbbell_Squat_To_A_Bench" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 32
+            },
+            "Plie_Dumbbell_Squat" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Ten-rep support work benefits from controlled depth, stability, and resistance that remains easy to scale.",
+          "slotID" : "controlledBuild-full-volume-1-leg-press",
+          "startingLoadsPounds" : {
+            "Bodyweight_Squat" : 0,
+            "Dumbbell_Squat_To_A_Bench" : 7.5,
+            "Plie_Dumbbell_Squat" : 10
+          },
+          "substitutionIDs" : [
+            "Bodyweight_Squat",
+            "Plie_Dumbbell_Squat"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Squat To A Bench"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Incline_Row",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Bent_Over_Two-Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 33
+            },
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            },
+            "Dumbbell_Incline_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2.1,
+              "maximumGainPercent" : 36
+            },
+            "One-Arm_Dumbbell_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.9,
+              "maximumGainPercent" : 32
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A stable row with broad back overlap fits the short support slot and complements the heavier pull day.",
+          "slotID" : "controlledBuild-full-volume-2-cable-row",
+          "startingLoadsPounds" : {
+            "Bent_Over_Two-Dumbbell_Row" : 15,
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In" : 15,
+            "Dumbbell_Incline_Row" : 12.5,
+            "One-Arm_Dumbbell_Row" : 15
+          },
+          "substitutionIDs" : [
+            "One-Arm_Dumbbell_Row",
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+            "Bent_Over_Two-Dumbbell_Row"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Incline Row"
+        },
+        {
+          "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Single_Leg_Glute_Bridge" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 28
+            }
+          },
+          "maximumReps" : 14,
+          "minimumReps" : 14,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "The available bodyweight hinge offers repeatable glute work, though hamstring loading is comparatively limited.",
+          "slotID" : "controlledBuild-full-volume-3-hamstring-curl",
+          "startingLoadsPounds" : {
+            "Single_Leg_Glute_Bridge" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Single Leg Glute Bridge"
+        },
+        {
+          "catalogExerciseID" : "Dumbbell_Shoulder_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_One-Arm_Shoulder_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 28
+            },
+            "Dumbbell_Shoulder_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 34
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A simple bilateral press best balances shoulder loading, triceps contribution, and beginner stability.",
+          "slotID" : "controlledBuild-full-volume-4-ohp",
+          "startingLoadsPounds" : {
+            "Dumbbell_One-Arm_Shoulder_Press" : 7.5,
+            "Dumbbell_Shoulder_Press" : 10
+          },
+          "substitutionIDs" : [
+            "Dumbbell_One-Arm_Shoulder_Press"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Dumbbell Shoulder Press"
+        }
+      ],
+      "id" : "controlledBuild-full-volume",
+      "title" : "Full Body · Volume"
+    }
+  ],
+  "sourceIDs" : [
+    "acsm_resistance_2026",
+    "acsm_resistance_progression",
+    "issn_protein_exercise"
+  ],
+  "splitID" : "controlledBuild-full-body-3",
+  "splitName" : "Full Body",
+  "trainingWeekdays" : [
+    2,
+    4,
+    6
+  ]
+}

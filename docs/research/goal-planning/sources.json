@@ -1,0 +1,309 @@
+{
+  "sources": [
+    {
+      "id": "C1",
+      "footnote": 1,
+      "title": "The Best Gym Cutting Workout Plans",
+      "url": "https://www.puregym.com/blog/the-best-gym-cutting-workout-plans/",
+      "citation": "Hannah Kerridge, PureGym. [The Best Gym Cutting Workout Plans](https://www.puregym.com/blog/the-best-gym-cutting-workout-plans/). November 15, 2023.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "C2",
+      "footnote": 2,
+      "title": "12 Week Fat Destroyer",
+      "url": "https://www.muscleandstrength.com/workouts/12-week-fat-destroyer",
+      "citation": "Max Riley, Muscle & Strength. [12 Week Fat Destroyer](https://www.muscleandstrength.com/workouts/12-week-fat-destroyer). May 17, 2013; updated March 22, 2021.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "C3",
+      "footnote": 3,
+      "title": "12 Week Total Fat Annihilation Workout Plan",
+      "url": "https://www.muscleandstrength.com/workouts/12-week-fat-annihilation-workout",
+      "citation": "Josh England, Muscle & Strength. [12 Week Total Fat Annihilation Workout Plan](https://www.muscleandstrength.com/workouts/12-week-fat-annihilation-workout). April 15, 2019; updated August 13, 2019.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "C4",
+      "footnote": 4,
+      "title": "Fat Blaster: 6 Day Weight/Cardio Cutting Workout",
+      "url": "https://www.muscleandstrength.com/workouts/20-6-day-weight-cardio-cutting-workout.html",
+      "citation": "M&S Writers. [Fat Blaster: 6 Day Weight/Cardio Cutting Workout](https://www.muscleandstrength.com/workouts/20-6-day-weight-cardio-cutting-workout.html). September 27, 2009; updated October 27, 2021.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "C5",
+      "footnote": 5,
+      "title": "8 Week Fat Loss Workout for Beginners",
+      "url": "https://www.muscleandstrength.com/workouts/beginner-fat-loss-workout",
+      "citation": "Roger Lockridge, Muscle & Strength. [8 Week Fat Loss Workout for Beginners](https://www.muscleandstrength.com/workouts/beginner-fat-loss-workout). October 7, 2024.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "C6",
+      "footnote": 6,
+      "title": "8 Week Fat Loss Workout Plan for Men",
+      "url": "https://tigerfitness.com/blogs/workouts/fat-loss-workout-plan-men",
+      "citation": "Tiger Fitness. [8 Week Fat Loss Workout Plan for Men](https://tigerfitness.com/blogs/workouts/fat-loss-workout-plan-men). Current page inspected; exact publication date not independently confirmed.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "B1",
+      "footnote": 7,
+      "title": "The Best Gym Workout Plan for Gaining Muscle",
+      "url": "https://www.puregym.com/us/blog/the-best-gym-workout-plan-for-gaining-muscle",
+      "citation": "Spencer Cartwright, PureGym. [The Best Gym Workout Plan for Gaining Muscle](https://www.puregym.com/us/blog/the-best-gym-workout-plan-for-gaining-muscle). Current US edition; publication date not independently confirmed.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "B2",
+      "footnote": 8,
+      "title": "Power Hypertrophy Upper Lower",
+      "url": "https://www.muscleandstrength.com/workouts/phul-workout",
+      "citation": "Brandon Campbell, Muscle & Strength. [Power Hypertrophy Upper Lower](https://www.muscleandstrength.com/workouts/phul-workout). February 15, 2013; updated May 26, 2021.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "B3",
+      "footnote": 9,
+      "title": "3 Day Full Body Dumbbell Workout",
+      "url": "https://www.muscleandstrength.com/workouts/3-day-full-body-dumbbell-workout",
+      "citation": "Josh England, Muscle & Strength. [3 Day Full Body Dumbbell Workout](https://www.muscleandstrength.com/workouts/3-day-full-body-dumbbell-workout). June 22, 2017; updated June 19, 2025.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "B4",
+      "footnote": 10,
+      "title": "10 Week Mass Building Program",
+      "url": "https://www.muscleandstrength.com/workouts/10-week-mass-building-program.html",
+      "citation": "M&S Writers. [10 Week Mass Building Program](https://www.muscleandstrength.com/workouts/10-week-mass-building-program.html). September 27, 2009; updated March 22, 2021.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "B5",
+      "footnote": 11,
+      "title": "8 Week Mass Building Workout for Beginners",
+      "url": "https://www.muscleandstrength.com/workouts/8-week-mass-building-workout-for-beginners",
+      "citation": "Roger Lockridge, Muscle & Strength. [8 Week Mass Building Workout for Beginners](https://www.muscleandstrength.com/workouts/8-week-mass-building-workout-for-beginners). November 7, 2023; updated November 20, 2025.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "S1",
+      "footnote": 12,
+      "title": "The Starting Strength Program",
+      "url": "https://startingstrength.com/get-started/programs",
+      "citation": "Starting Strength. [The Starting Strength Program](https://startingstrength.com/get-started/programs). Current program page; undated.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "S2",
+      "footnote": 13,
+      "title": "5\u00d75 Workout Program: Quick Start Guide",
+      "url": "https://stronglifts.com/stronglifts-5x5/workout-program/",
+      "citation": "Stronglifts. [5\u00d75 Workout Program: Quick Start Guide](https://stronglifts.com/stronglifts-5x5/workout-program/). Current program page; undated.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "S3",
+      "footnote": 14,
+      "title": "Boring But Big",
+      "url": "https://www.jimwendler.com/blogs/jimwendler-com/101077382-boring-but-big",
+      "citation": "Jim Wendler. [Boring But Big](https://www.jimwendler.com/blogs/jimwendler-com/101077382-boring-but-big). May 20, 2013.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "S4",
+      "footnote": 15,
+      "title": "Madcow 5\u00d75",
+      "url": "https://stronglifts.com/madcow-5x5/",
+      "citation": "Stronglifts. [Madcow 5\u00d75](https://stronglifts.com/madcow-5x5/). Current 2026 guide landing page; heavy/light/medium structure verified. Full linked spreadsheet was not acquired.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "S5",
+      "footnote": 16,
+      "title": "GZCL Applications & Adaptations",
+      "url": "https://swoleateveryheight.blogspot.com/2016/02/gzcl-applications-adaptations.html",
+      "citation": "Cody Lefever. [GZCL Applications & Adaptations](https://swoleateveryheight.blogspot.com/2016/02/gzcl-applications-adaptations.html). February 2016. GZCLP section inspected on the original page.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "R1",
+      "footnote": 17,
+      "title": "5\u00d75 Lite",
+      "url": "https://stronglifts.com/stronglifts-5x5/lite/",
+      "citation": "Stronglifts. [5\u00d75 Lite](https://stronglifts.com/stronglifts-5x5/lite/). Current program page; undated.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "R2",
+      "footnote": 18,
+      "title": "5\u00d75 Mini",
+      "url": "https://stronglifts.com/stronglifts-5x5/mini/",
+      "citation": "Stronglifts. [5\u00d75 Mini](https://stronglifts.com/stronglifts-5x5/mini/). Current program page; undated.",
+      "accessed": "2026-09-09/10",
+      "type": "published_program"
+    },
+    {
+      "id": "E1",
+      "footnote": 19,
+      "title": "Nutrition Recommendations for Bodybuilders in the Off-Season",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31247944/",
+      "citation": "Iraki, Fitschen, Espinar and Helms. [Nutrition Recommendations for Bodybuilders in the Off-Season](https://pubmed.ncbi.nlm.nih.gov/31247944/). Sports, June 26, 2019. Narrative review; abstract inspected.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E2",
+      "footnote": 20,
+      "title": "Effect of Small and Large Energy Surpluses on Strength, Muscle, and Skinfold Thickness",
+      "url": "https://link.springer.com/article/10.1186/s40798-023-00651-y",
+      "citation": "Helms et al. [Effect of Small and Large Energy Surpluses on Strength, Muscle, and Skinfold Thickness](https://link.springer.com/article/10.1186/s40798-023-00651-y). Sports Medicine \u2013 Open, 2023. Original intervention.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E3",
+      "footnote": 21,
+      "title": "Effect of Two Different Weight-Loss Rates on Body Composition and Strength and Power-Related Performance in Elite Athletes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/",
+      "citation": "Garthe et al. [Effect of Two Different Weight-Loss Rates on Body Composition and Strength and Power-Related Performance in Elite Athletes](https://pubmed.ncbi.nlm.nih.gov/21558571/). April 2011. Original randomized study; abstract inspected.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E4",
+      "footnote": 22,
+      "title": "Protein Supplementation and Resistance-Training Gains",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+      "citation": "Morton et al. [Protein Supplementation and Resistance-Training Gains](https://pubmed.ncbi.nlm.nih.gov/28698222/). British Journal of Sports Medicine, 2018; correction indexed in 2020. Meta-analysis; indexed abstract inspected.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E5",
+      "footnote": 23,
+      "title": "Evidence-Based Recommendations for Natural Bodybuilding Contest Preparation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+      "citation": "Helms, Aragon and Fitschen. [Evidence-Based Recommendations for Natural Bodybuilding Contest Preparation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/). May 12, 2014. Narrative review; full text inspected.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E6",
+      "footnote": 24,
+      "title": "Updated Resistance Training Guidelines",
+      "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+      "citation": "ACSM. [Updated Resistance Training Guidelines](https://acsm.org/resistance-training-guidelines-update-2026/). 2026. Official announcement summarizing the position stand; [official summary](https://www.acsm.org/wp-content/uploads/2026/03/Resistance-Training-Position-Stand-infographic.pdf).",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E7",
+      "footnote": 25,
+      "title": "ISSN Position Stand: Protein and Exercise",
+      "url": "https://link.springer.com/article/10.1186/s12970-017-0177-8",
+      "citation": "J\u00e4ger et al. [ISSN Position Stand: Protein and Exercise](https://link.springer.com/article/10.1186/s12970-017-0177-8). 2017. Professional position stand.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    },
+    {
+      "id": "E8",
+      "footnote": 26,
+      "title": "Body Weight Planner",
+      "url": "https://www.niddk.nih.gov/bwp",
+      "citation": "NIDDK. [Body Weight Planner](https://www.niddk.nih.gov/bwp). Current official calculator and explanatory material; undated.",
+      "accessed": "2026-09-09/10",
+      "type": "evidence"
+    }
+  ],
+  "goalCoverage": {
+    "cut": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "E3",
+      "E5",
+      "E7",
+      "E8"
+    ],
+    "bulk": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "S3",
+      "E1",
+      "E2",
+      "E4",
+      "E7"
+    ],
+    "buildMuscle": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "S5",
+      "E1",
+      "E2",
+      "E4",
+      "E7"
+    ],
+    "liftHeavier": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "B2",
+      "E1",
+      "E2",
+      "E4",
+      "E7"
+    ],
+    "returnToGym": [
+      "R1",
+      "R2",
+      "B3",
+      "S1",
+      "C1",
+      "E4",
+      "E7",
+      "E8"
+    ],
+    "generalStrength": [
+      "R1",
+      "R2",
+      "B3",
+      "S1",
+      "C1",
+      "E4",
+      "E7",
+      "E8"
+    ]
+  },
+  "note": "Shared sources are listed explicitly; source count is not a quality score. E6 is shared training guidance."
+}

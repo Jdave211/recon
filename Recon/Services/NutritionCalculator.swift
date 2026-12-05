@@ -3,6 +3,16 @@ import Foundation
 enum NutritionCalculator {
     private static let policy = PlanningPolicy.current
 
+    /// A scale-weight target and its lifting calendar share one attainable duration.
+    /// Non-weight goals retain their chosen review block.
+    static func programWeeks(for profile: ProfileSnapshot, requested: Int) -> Int {
+        guard profile.trainingGoalIntent?.usesExplicitWeightTarget == true else { return requested }
+        var bounded = profile
+        bounded.desiredTimelineWeeks = requested
+        bounded.paceDifficulty = nil
+        return min(max(goalTimeline(for: bounded).effectiveWeeks, 2), 52)
+    }
+
     static func target(for profile: ProfileSnapshot) -> NutritionTarget {
         target(for: profile, on: .now)
     }
@@ -25,7 +35,7 @@ enum NutritionCalculator {
         let maintenance = maintenanceCalories(for: profile)
         let timeline = goalTimeline(for: profile, on: date)
         let targetRate = timeline.weeklyWeightChangePounds
-        let calorieDelta = calorieDelta(for: profile, weeklyChangePounds: targetRate)
+        let calorieDelta = Int((targetRate * 500).rounded())
         let rawTargetCalories = maintenance + calorieDelta
         let targetCalories = boundedTargetCalories(rawTargetCalories, profile: profile, maintenance: maintenance)
         let averageMacros = macroTarget(for: profile, targetCalories: targetCalories)
@@ -59,62 +69,64 @@ enum NutritionCalculator {
     static func goalTimeline(for profile: ProfileSnapshot, on date: Date = .now) -> GoalTimelinePlan {
         let currentWeight = max(profile.currentWeightPounds, 1)
         let targetWeight = resolvedTargetWeight(for: profile)
-        let totalChange = targetWeight - currentWeight
-        let recommendedWeeklyChange = recommendedWeeklyRate(for: profile)
-        let safeMaxWeeklyChange = safeMaxWeeklyRate(for: profile)
-        let recommendedWeeks = weeksNeeded(for: totalChange, weeklyChange: recommendedWeeklyChange)
-        let requestedWeeks = profile.paceDifficulty.map { timelineWeeks(for: $0, profile: profile) }
-            ?? profile.desiredTimelineWeeks.flatMap { $0 > 0 ? min($0, policy.maximumRequestedTimelineWeeks) : nil }
-
-        let effectiveWeeks: Int
-        let safetyStatus: PlanSafetyStatus
-
-        if let requestedWeeks {
-            let requestedWeeklyChange = totalChange / Double(max(requestedWeeks, 1))
-            let requestedIntensity = abs(requestedWeeklyChange)
-            let safeIntensity = abs(safeMaxWeeklyChange)
-            let recommendedIntensity = abs(recommendedWeeklyChange)
-
-            if requestedIntensity > safeIntensity {
-                effectiveWeeks = weeksNeeded(for: totalChange, weeklyChange: safeMaxWeeklyChange)
-                safetyStatus = .unsafe
-            } else {
-                effectiveWeeks = max(requestedWeeks, 1)
-                if requestedIntensity >= safeIntensity * 0.9 {
-                    safetyStatus = .maxSafe
-                } else if requestedIntensity > recommendedIntensity * 1.05 {
-                    safetyStatus = .intensified
-                } else {
-                    safetyStatus = .recommended
-                }
-            }
-        } else {
-            effectiveWeeks = recommendedWeeks
-            safetyStatus = .recommended
+        let rawChange = targetWeight - currentWeight
+        let totalChange = profile.maintainsWeight ? 0 : (profile.goal == .cut ? min(rawChange, 0) : max(rawChange, 0))
+        let maintenance = maintenanceCalories(for: profile)
+        func deliverableRate(_ rate: Double) -> Double {
+            let calories = boundedTargetCalories(maintenance + calorieDelta(for: profile, weeklyChangePounds: rate),
+                                                profile: profile, maintenance: maintenance)
+            let delivered = Double(calories - maintenance) / 500
+            return profile.goal == .cut ? min(delivered, 0) : max(delivered, 0)
         }
-
-        let weeklyChange = totalChange / Double(max(effectiveWeeks, 1))
-        let weeklyPercent = abs(weeklyChange) / currentWeight
-        let startDate = profile.planStartDate
-        let currentWeek = currentWeekIndex(startDate: startDate, currentDate: date, totalWeeks: effectiveWeeks)
-        let completionDate = Calendar.current.date(byAdding: .day, value: effectiveWeeks * 7, to: startDate) ?? date
-
+        if profile.trainingGoalIntent?.usesExplicitWeightTarget == false {
+            let reviewWeeks = min(max(profile.desiredTimelineWeeks ?? 12, 2), 52)
+            let rate = profile.maintainsWeight ? 0 : deliverableRate(recommendedWeeklyRate(for: profile))
+            let completionDate = Calendar.current.date(byAdding: .day, value: reviewWeeks * 7, to: date) ?? date
+            return GoalTimelinePlan(goal: profile.goal, currentWeightPounds: currentWeight, targetWeightPounds: currentWeight,
+                totalWeightChangePounds: 0, recommendedWeeks: 12, requestedWeeks: profile.desiredTimelineWeeks,
+                effectiveWeeks: reviewWeeks, weeklyWeightChangePounds: rate, weeklyWeightChangePercent: abs(rate) / currentWeight,
+                safetyStatus: .recommended, currentWeek: currentWeekIndex(startDate: profile.planStartDate, currentDate: date, totalWeeks: reviewWeeks),
+                estimatedCompletionDate: completionDate, phases: phases(for: profile, totalWeeks: reviewWeeks, safetyStatus: .recommended),
+                summary: "Review training after \(reviewWeeks) weeks. " + (profile.maintainsWeight ? "Start at estimated maintenance." : "Start with a modest calorie surplus and review your weight trend and lifting progress."),
+                safetyNote: "This is a training review date, not a deadline for muscle gain or scale weight.")
+        }
+        let recommendedRate = deliverableRate(recommendedWeeklyRate(for: profile))
+        let recommendedWeeks = weeksNeeded(for: totalChange, weeklyChange: recommendedRate)
+        // A hypertrophy/strength block length is not a deadline for scale weight.
+        let requestedWeeks = profile.trainingGoalIntent?.usesExplicitWeightTarget == false ? nil :
+            (profile.paceDifficulty.map { timelineWeeks(for: $0, profile: profile) }
+             ?? profile.desiredTimelineWeeks.flatMap { $0 > 0 ? min($0, policy.maximumRequestedTimelineWeeks) : nil })
+        let requestedRate = requestedWeeks.map { totalChange / Double($0) } ?? recommendedWeeklyRate(for: profile)
+        let limit = abs(safeMaxWeeklyRate(for: profile))
+        let cappedRate = min(abs(requestedRate), limit) * (profile.goal == .cut ? -1 : 1)
+        let actualRate = abs(totalChange) <= 0.05 ? 0 : deliverableRate(cappedRate)
+        let limited = abs(actualRate) + 0.051 < abs(requestedRate)
+        let safetyStatus: PlanSafetyStatus = requestedWeeks != nil && limited ? .unsafe :
+            (abs(actualRate) > abs(recommendedRate) * 1.05 ? .intensified : .recommended)
+        let effectiveWeeks = profile.maintainsWeight
+            ? min(max(profile.desiredTimelineWeeks ?? 12, 2), 52)
+            : weeksNeeded(for: totalChange, weeklyChange: actualRate)
+        let completionDate = Calendar.current.date(byAdding: .day, value: effectiveWeeks * 7, to: date) ?? date
+        let summary: String
+        if profile.maintainsWeight {
+            summary = "Maintain weight while progressing your lifts. Review training after \(effectiveWeeks) weeks."
+        } else if abs(totalChange) <= 0.05 {
+            summary = "Weight target reached. Start with estimated maintenance and review your next goal."
+        } else if abs(actualRate) < 0.05 {
+            summary = "The calorie guardrails leave no planned deficit. Review your target and activity before setting a finish date."
+        } else {
+            summary = "Starting estimate: about \(effectiveWeeks) weeks at the prescribed calories. Reassess after 14 days of reliable logs."
+        }
         return GoalTimelinePlan(
-            goal: profile.goal,
-            currentWeightPounds: currentWeight,
-            targetWeightPounds: targetWeight,
-            totalWeightChangePounds: totalChange,
-            recommendedWeeks: recommendedWeeks,
-            requestedWeeks: requestedWeeks,
-            effectiveWeeks: effectiveWeeks,
-            weeklyWeightChangePounds: weeklyChange,
-            weeklyWeightChangePercent: weeklyPercent,
-            safetyStatus: safetyStatus,
-            currentWeek: currentWeek,
+            goal: profile.goal, currentWeightPounds: currentWeight, targetWeightPounds: targetWeight,
+            totalWeightChangePounds: totalChange, recommendedWeeks: recommendedWeeks, requestedWeeks: requestedWeeks,
+            effectiveWeeks: effectiveWeeks, weeklyWeightChangePounds: actualRate,
+            weeklyWeightChangePercent: abs(actualRate) / currentWeight, safetyStatus: safetyStatus,
+            currentWeek: currentWeekIndex(startDate: profile.planStartDate, currentDate: date, totalWeeks: effectiveWeeks),
             estimatedCompletionDate: completionDate,
-            phases: phases(for: profile, totalWeeks: effectiveWeeks, safetyStatus: safetyStatus),
-            summary: timelineSummary(goal: profile.goal, recommendedWeeks: recommendedWeeks, requestedWeeks: requestedWeeks, effectiveWeeks: effectiveWeeks, safetyStatus: safetyStatus),
-            safetyNote: safetyNote(for: profile, status: safetyStatus, requestedWeeks: requestedWeeks, effectiveWeeks: effectiveWeeks)
+            phases: phases(for: profile, totalWeeks: effectiveWeeks, safetyStatus: safetyStatus), summary: summary,
+            safetyNote: "Calories start from an estimate, not a measured metabolism. Weight change is not linear; the date is provisional. " +
+                (limited ? "The requested pace was reduced to fit the calorie and rate limits." : "Adjust only after reviewing weight trend, food logging and recovery.")
         )
     }
 
@@ -248,6 +260,7 @@ enum NutritionCalculator {
 
     private static func resolvedTargetWeight(for profile: ProfileSnapshot) -> Double {
         let current = max(profile.currentWeightPounds, 1)
+        if profile.maintainsWeight { return profile.startingWeightPounds ?? current }
         let planStart = max(profile.startingWeightPounds ?? current, 1)
         if let target = profile.targetWeightPounds, target > 0 {
             switch profile.goal {
@@ -270,6 +283,10 @@ enum NutritionCalculator {
 
     private static func recommendedWeeklyRate(for profile: ProfileSnapshot) -> Double {
         let bodyWeight = max(profile.currentWeightPounds, 1)
+        if profile.maintainsWeight { return 0 }
+        if profile.trainingGoalIntent == .buildMuscle {
+            return bodyWeight * (profile.experience == .advanced ? 0.001 : 0.0015)
+        }
         switch profile.goal {
         case .cut:
             let basePercent: Double
@@ -278,15 +295,14 @@ enum NutritionCalculator {
             case .intermediate: basePercent = 0.006
             case .advanced: basePercent = 0.005
             }
-            let cardioAdjustment = profile.wantsCardio ? 0.001 : 0
-            let weeklyLoss = min(bodyWeight * (basePercent + cardioAdjustment), 1.75)
-            return -max(weeklyLoss, 0.5)
+            let weeklyLoss = min(bodyWeight * basePercent, 1.5)
+            return -weeklyLoss
         case .bulk:
             let percent: Double
             switch profile.experience {
-            case .beginner: percent = 0.004
-            case .intermediate: percent = 0.003
-            case .advanced: percent = 0.002
+            case .beginner: percent = 0.0025
+            case .intermediate: percent = 0.002
+            case .advanced: percent = 0.001
             }
             let weeklyGain = min(bodyWeight * percent, 0.9)
             return max(weeklyGain, 0.15)
@@ -381,18 +397,24 @@ enum NutritionCalculator {
     }
 
     private static func calorieDelta(for profile: ProfileSnapshot, weeklyChangePounds: Double) -> Int {
+        guard abs(weeklyChangePounds) > 0.001, !profile.maintainsWeight else { return 0 }
+        // Initial approximation only (NIDDK uses a dynamic model); calibrate from logs.
         let estimatedDailyEnergy = weeklyChangePounds * 3500 / 7
-        let rounded = Int((estimatedDailyEnergy / 25).rounded()) * 25
+        // Round the requested energy change away from zero by at most one calorie.
+        // Rounding a 588.24 kcal deficit down to 588 can otherwise turn a 17-week
+        // target into 18 weeks when the chosen duration is evaluated again.
+        let rounded = Int(estimatedDailyEnergy.rounded(.awayFromZero))
 
         switch profile.goal {
         case .cut:
-            return max(rounded, -800)
+            return max(rounded, -600)
         case .bulk:
-            return min(max(rounded, 150), 500)
+            return min(max(rounded, 0), profile.trainingGoalIntent == .buildMuscle ? 200 : policy.maximumBulkSurplusCalories)
         }
     }
 
     private static func boundedTargetCalories(_ calories: Int, profile: ProfileSnapshot, maintenance: Int) -> Int {
+        if profile.maintainsWeight { return max(calories, policy.calorieFloor(for: profile.sex)) }
         switch profile.goal {
         case .cut:
             let floor = policy.calorieFloor(for: profile.sex)
@@ -404,25 +426,25 @@ enum NutritionCalculator {
     }
 
     private static func dayTypeMacros(for profile: ProfileSnapshot, weeklyAverage: MacroTarget, trainingDays: Int) -> (MacroTarget, MacroTarget) {
-        let clampedTrainingDays = min(max(trainingDays, 1), 6)
-        let restDays = max(7 - clampedTrainingDays, 1)
-        let swing = profile.goal == .cut ? policy.cutTrainingDayCalorieSwing : policy.bulkTrainingDayCalorieSwing
+        let count = min(max(trainingDays, 0), 7)
+        guard count > 0, count < 7 else { return (weeklyAverage, weeklyAverage) }
+        let restDays = 7 - count
+        let minimum = max(policy.calorieFloor(for: profile.sex),
+                          profile.goal == .cut ? Int(ceil(Double(maintenanceCalories(for: profile)) * (1 - policy.maximumDeficitFraction))) : 0)
+        let desiredSwing = profile.goal == .cut ? policy.cutTrainingDayCalorieSwing : policy.bulkTrainingDayCalorieSwing
+        let affordableSwing = max((weeklyAverage.calories - minimum) * restDays / count, 0)
+        // A multiple of restDays makes the 7-day calorie sum exact in integer kcal.
+        let swing = min(desiredSwing, affordableSwing) / restDays * restDays
         let trainingCalories = weeklyAverage.calories + swing
-        let restCalories = max(
-            (weeklyAverage.calories * 7 - trainingCalories * clampedTrainingDays) / restDays,
-            policy.calorieFloor(for: profile.sex)
-        )
-
-        return (
-            macroTarget(for: profile, targetCalories: trainingCalories),
-            macroTarget(for: profile, targetCalories: restCalories)
-        )
+        let restCalories = weeklyAverage.calories - swing * count / restDays
+        return (macroTarget(for: profile, targetCalories: trainingCalories),
+                macroTarget(for: profile, targetCalories: restCalories))
     }
 
     private static func macroTarget(for profile: ProfileSnapshot, targetCalories: Int) -> MacroTarget {
         let proteinRange = proteinRange(for: profile)
         let fatRange = fatRange(for: profile)
-        let protein = profile.goal == .cut ? proteinRange.upperBound : proteinRange.lowerBound
+        let protein = min((proteinRange.lowerBound + proteinRange.upperBound) / 2, Int(Double(targetCalories) * 0.40 / 4))
         let fat = min(max(Int(Double(targetCalories) * 0.25 / 9), fatRange.lowerBound), fatRange.upperBound)
         let usedCalories = protein * 4 + fat * 9
         let carbs = max((targetCalories - usedCalories) / 4, 0)
@@ -435,21 +457,28 @@ enum NutritionCalculator {
         )
     }
 
+    private static func macroReferenceWeight(for profile: ProfileSnapshot) -> Double {
+        // Avoid scaling protein/fat indefinitely with adipose mass. This is a
+        // transparent product heuristic, not a body-composition measurement.
+        let upperReference = weightPounds(forBMI: 27.5, heightInches: profile.heightInches)
+        return min(max(profile.currentWeightPounds, 1), max(upperReference, 1)) * 0.45359237
+    }
+
     private static func proteinRange(for profile: ProfileSnapshot) -> ClosedRange<Int> {
-        let lowerMultiplier = profile.goal == .cut ? 0.9 : 0.75
-        let upperMultiplier = profile.goal == .cut ? 1.1 : 0.95
-        let lower = Int((profile.currentWeightPounds * lowerMultiplier).rounded())
-        let upper = Int((profile.currentWeightPounds * upperMultiplier).rounded())
-        return max(lower, 80)...max(upper, max(lower, 80))
+        let kg = macroReferenceWeight(for: profile)
+        let lower = Int((kg * (profile.goal == .cut ? 1.8 : 1.6)).rounded())
+        let upper = Int((kg * 2.2).rounded())
+        return max(lower, 60)...max(upper, max(lower, 60))
     }
 
     private static func fatRange(for profile: ProfileSnapshot) -> ClosedRange<Int> {
-        let lower = Int((profile.currentWeightPounds * 0.25).rounded())
-        let upper = Int((profile.currentWeightPounds * 0.4).rounded())
-        return max(lower, 45)...max(upper, max(lower, 45))
+        let kg = macroReferenceWeight(for: profile)
+        let lower = max(Int((kg * 0.6).rounded()), 40)
+        return lower...max(Int((kg * 1.0).rounded()), lower)
     }
 
     private static func summary(for profile: ProfileSnapshot, timeline: GoalTimelinePlan, calorieDelta: Int) -> String {
+        if abs(timeline.weeklyWeightChangePounds) < 0.001 { return timeline.summary }
         let direction = profile.goal == .cut ? "loss" : "gain"
         let pace = abs(timeline.weeklyWeightChangePounds).formatted(.number.precision(.fractionLength(1)))
         let delta = calorieDelta > 0 ? "+\(calorieDelta)" : "\(calorieDelta)"
@@ -458,8 +487,8 @@ enum NutritionCalculator {
 
     private static func nutritionGuidance(for profile: ProfileSnapshot, macros: MacroTarget, proteinRange: ClosedRange<Int>, fatRange: ClosedRange<Int>, timeline: GoalTimelinePlan) -> [String] {
         var guidance = [
-            "Hit \(proteinRange.lowerBound)-\(proteinRange.upperBound)g protein before worrying about perfect carb/fat splits.",
-            "Keep fats around \(fatRange.lowerBound)-\(fatRange.upperBound)g; let carbs fill the rest for training performance.",
+            "Aim for \(macros.proteinGrams)g protein daily; spread it across 3–5 meals using foods you enjoy.",
+            "Start with \(macros.fatGrams)g fat and \(macros.carbsGrams)g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
             "Treat \(macros.calories) kcal as the weekly average. Training days can run higher and rest days lower."
         ]
 
@@ -469,6 +498,7 @@ enum NutritionCalculator {
             guidance.append("This is an intensified timeline. Keep sleep, steps, and weigh-ins consistent before cutting calories further.")
         }
 
+        guidance.append("Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.")
         guidance.append("Do not add workout calories back automatically.")
         return guidance
     }
@@ -484,87 +514,28 @@ enum NutritionCalculator {
         case .bulk:
             return [
                 "Lift \(trainingDays)x/week and push progressive overload before increasing calories.",
-                timeline.safetyStatus == .recommended ? "Keep cardio easy enough that it does not interfere with hard sets." : "The faster timeline increases volume before adding a large surplus."
+                timeline.safetyStatus == .recommended ? "Keep cardio easy enough that it does not interfere with hard sets." : "Keep training recoverable; a shorter timeline does not justify extra volume."
             ]
         }
     }
 
     private static func resolvedTrainingDays(for profile: ProfileSnapshot) -> Set<Int> {
-        profile.preferredTrainingWeekdays.isEmpty ? WorkoutPlanner.defaultTrainingDays(for: profile) : profile.preferredTrainingWeekdays
+        WorkoutPlanner.resolvedTrainingWeekdays(profile: profile, program: nil)
     }
 
     private static func isTrainingDay(_ date: Date, profile: ProfileSnapshot) -> Bool {
         resolvedTrainingDays(for: profile).contains(DateHelpers.weekday(for: date))
     }
 
-    private static func timelineSummary(goal: GoalType, recommendedWeeks: Int, requestedWeeks: Int?, effectiveWeeks: Int, safetyStatus: PlanSafetyStatus) -> String {
-        if let requestedWeeks {
-            switch safetyStatus {
-            case .unsafe:
-                return "Recommended: \(recommendedWeeks) weeks. \(requestedWeeks) weeks is too aggressive, so Recon caps this at \(effectiveWeeks) weeks."
-            case .maxSafe:
-                return "Recommended: \(recommendedWeeks) weeks. \(requestedWeeks) weeks is right at the safe intensity cap."
-            case .intensified:
-                return "Recommended: \(recommendedWeeks) weeks. \(requestedWeeks) weeks is achievable with higher plan intensity."
-            case .recommended:
-                return "This looks achievable in \(requestedWeeks) weeks."
-            }
-        }
-        return "This looks achievable in about \(recommendedWeeks) weeks."
-    }
-
-    private static func safetyNote(for profile: ProfileSnapshot, status: PlanSafetyStatus, requestedWeeks: Int?, effectiveWeeks: Int) -> String {
-        switch status {
-        case .recommended:
-            return "Recommended pace keeps the plan conservative and easier to adhere to."
-        case .intensified:
-            return profile.goal == .cut ? "Recon increases steps/cardio and uses a larger deficit before hitting safety limits." : "Recon raises training volume and uses a controlled surplus before pushing scale gain further."
-        case .maxSafe:
-            return "This is the highest intensity Recon will plan without medical supervision."
-        case .unsafe:
-            let requested = requestedWeeks.map { "\($0) weeks" } ?? "that timeline"
-            return "\(requested) is beyond Recon's safety rules, so the active plan is capped at \(effectiveWeeks) weeks."
-        }
-    }
-
     private static func phases(for profile: ProfileSnapshot, totalWeeks: Int, safetyStatus: PlanSafetyStatus) -> [GoalPlanPhase] {
-        let totalWeeks = max(totalWeeks, 1)
-        var phases: [GoalPlanPhase] = []
-        var start = 1
-
-        while start <= totalWeeks {
-            let end = min(start + 3, totalWeeks)
-            let block = ((start - 1) / 4) + 1
-            let isDeload = block > 1 && start % 4 == 1
-            let intensityBump = safetyStatus == .recommended ? 0 : (profile.goal == .cut ? -75 : 75)
-            let title = isDeload ? "Reassess" : (block == 1 ? "Base" : "Build \(block)")
-            let calorieAdjustment = isDeload ? 0 : intensityBump
-            let trainingFocus: String
-            let cardioFocus: String
-
-            switch profile.goal {
-            case .cut:
-                trainingFocus = isDeload ? "Hold loads and reduce accessory volume." : "Keep main lifts heavy and volume recoverable."
-                cardioFocus = safetyStatus == .recommended ? "Steady steps." : "Add easy cardio before deeper calorie cuts."
-            case .bulk:
-                trainingFocus = isDeload ? "Back off volume, keep movement quality high." : "Progress reps or load on priority lifts."
-                cardioFocus = "Keep easy cardio low enough to preserve lifting performance."
-            }
-
-            phases.append(
-                GoalPlanPhase(
-                    id: "phase-\(start)-\(end)",
-                    weekStart: start,
-                    weekEnd: end,
-                    title: title,
-                    calorieAdjustment: calorieAdjustment,
-                    trainingFocus: trainingFocus,
-                    cardioFocus: cardioFocus
-                )
+        stride(from: 1, through: max(totalWeeks, 1), by: 4).map { start in
+            let end = min(start + 3, max(totalWeeks, 1))
+            return GoalPlanPhase(
+                id: "phase-\(start)-\(end)", weekStart: start, weekEnd: end,
+                title: start == 1 ? "Calibrate" : "Review \((start - 1) / 4 + 1)", calorieAdjustment: 0,
+                trainingFocus: profile.goal == .cut ? "Keep main lifts challenging and volume recoverable." : "Progress reps or load while keeping technique repeatable.",
+                cardioFocus: "Keep movement consistent; adjust from observed tolerance and recovery."
             )
-            start += 4
         }
-
-        return phases
     }
 }

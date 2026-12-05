@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MoreView: View {
     @Environment(\.modelContext) private var modelContext
@@ -8,12 +9,16 @@ struct MoreView: View {
     @Bindable var profile: UserProfile
     @Query private var profiles: [UserProfile]
     @Query private var healthConnections: [AppleHealthConnection]
+    @Query private var workoutPrograms: [WorkoutProgramRecord]
 
     @State private var confirmRestartSetup = false
     @State private var confirmDeleteAccount = false
     @State private var confirmDiscardAndSignOut = false
     @State private var accountError: String?
     @State private var exportURL: URL?
+    @State private var showsPlanImporter = false
+    @State private var confirmPlanImport = false
+    @State private var pendingPlan: GeneratedWorkoutProgram?
 
     var body: some View {
         NavigationStack {
@@ -70,6 +75,17 @@ struct MoreView: View {
             } message: {
                 Text("Recon will remove the current profile and show onboarding again.")
             }
+            .fileImporter(isPresented: $showsPlanImporter, allowedContentTypes: [.json]) { result in
+                preparePlanImport(result)
+            }
+            .confirmationDialog("Import this plan?", isPresented: $confirmPlanImport, titleVisibility: .visible) {
+                Button("Use \(pendingPlan?.splitName ?? "plan")") {
+                    installPendingPlan()
+                }
+                Button("Cancel", role: .cancel) { pendingPlan = nil }
+            } message: {
+                Text("Its dated workouts will become your active Recon plan. Your current plan and completed workouts stay saved.")
+            }
             .confirmationDialog("Discard unsynced changes?", isPresented: $confirmDiscardAndSignOut, titleVisibility: .visible) {
                 Button("Discard and sign out", role: .destructive) {
                     Task { await finishSignOut(discardPending: true) }
@@ -114,6 +130,12 @@ struct MoreView: View {
             }
             .disabled(syncEngine.state == .syncing)
 
+            Button {
+                showsPlanImporter = true
+            } label: {
+                Label("Import dated training plan", systemImage: "square.and.arrow.down")
+            }
+
             if let exportURL {
                 ShareLink(item: exportURL) {
                     Label("Share account export", systemImage: "square.and.arrow.up")
@@ -139,6 +161,38 @@ struct MoreView: View {
             }
         }
         .listRowBackground(ReconMainChrome.card)
+    }
+
+    private func preparePlanImport(_ result: Result<URL, Error>) {
+        do {
+            let url = try result.get()
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            let data = try Data(contentsOf: url)
+            let program = try FixedDatePlanImporter.program(from: data, profileID: profile.id)
+            if workoutPrograms.contains(where: { $0.id == program.id && $0.isActive }) {
+                accountError = "This plan is already active in Recon."
+                return
+            }
+            pendingPlan = program
+            confirmPlanImport = true
+        } catch {
+            accountError = error.localizedDescription
+        }
+    }
+
+    private func installPendingPlan() {
+        guard let program = pendingPlan else { return }
+        do {
+            try FixedDatePlanInstaller.install(program, for: profile, records: workoutPrograms, in: modelContext)
+            pendingPlan = nil
+            if case let .authenticated(userID, email) = auth.state, let client = auth.client {
+                Task { await syncEngine.sync(userID: userID, email: email, client: client, modelContext: modelContext) }
+            }
+        } catch {
+            modelContext.rollback()
+            accountError = error.localizedDescription
+        }
     }
 
     private var syncIcon: String {

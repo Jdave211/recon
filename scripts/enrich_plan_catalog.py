@@ -22,6 +22,8 @@ EXCLUDED_TERMS = {
     "plyometric",
     "jump squat",
     "box jump",
+    "calf raise on a dumbbell",
+    "scapular pull up",
 }
 
 
@@ -33,6 +35,12 @@ def movement_pattern(exercise: dict) -> str | None:
     name = normalized(exercise["name"])
     muscles = set(exercise.get("primaryMuscles", []))
 
+    if exercise["id"] in {"Side_Lateral_Raise", "Seated_Side_Lateral_Raise"}:
+        return "shoulderAbduction"
+    if exercise["id"] in {"Seated_Bent-Over_Rear_Delt_Raise", "Reverse_Flyes", "Cable_Rear_Delt_Fly", "Face_Pull"}:
+        return "rearDelt"
+    if exercise["id"] in {"Calf-Machine_Shoulder_Shrug", "Smith_Machine_Reverse_Calf_Raises"}:
+        return None
     if "calf" in name or "toe raise" in name:
         return "calfRaise"
     if muscles & {"abdominals"} or any(term in name for term in ("plank", "crunch", "sit up", "rollout", "pallof")):
@@ -73,6 +81,8 @@ def family(exercise: dict, pattern: str | None) -> str | None:
         "kneeFlexion": ("leg curl", "glute ham raise"),
         "calfRaise": ("calf raise",),
         "core": ("plank", "cable crunch", "crunch", "sit up", "pallof", "rollout"),
+        "shoulderAbduction": ("lateral raise",),
+        "rearDelt": ("rear delt", "reverse fly", "face pull"),
         "armAccessory": ("curl", "triceps extension", "pushdown", "skull crusher"),
     }
     return next((anchor.replace(" ", "-") for anchor in anchors[pattern] if anchor in name), pattern)

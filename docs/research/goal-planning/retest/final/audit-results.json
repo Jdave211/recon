@@ -1,0 +1,60 @@
+{
+  "passed": 5,
+  "results": [
+    {
+      "sample": "cut-history",
+      "weeks": 13,
+      "prescriptionsChecked": 286,
+      "maxEstimatedSessionMinutes": 47,
+      "budgetMinutes": 60,
+      "calories": 2221,
+      "proteinGrams": 168,
+      "changingSlots": 22,
+      "totalSlots": 22
+    },
+    {
+      "sample": "cut-no-history",
+      "weeks": 13,
+      "prescriptionsChecked": 286,
+      "maxEstimatedSessionMinutes": 47,
+      "budgetMinutes": 60,
+      "calories": 2221,
+      "proteinGrams": 168,
+      "changingSlots": 22,
+      "totalSlots": 22
+    },
+    {
+      "sample": "bulk-dumbbells",
+      "weeks": 12,
+      "prescriptionsChecked": 180,
+      "maxEstimatedSessionMinutes": 30,
+      "budgetMinutes": 45,
+      "calories": 2555,
+      "proteinGrams": 129,
+      "changingSlots": 15,
+      "totalSlots": 15
+    },
+    {
+      "sample": "strength-older",
+      "weeks": 12,
+      "prescriptionsChecked": 120,
+      "maxEstimatedSessionMinutes": 59,
+      "budgetMinutes": 60,
+      "calories": 2166,
+      "proteinGrams": 151,
+      "changingSlots": 10,
+      "totalSlots": 10
+    },
+    {
+      "sample": "muscle-bodyweight-verified",
+      "weeks": 12,
+      "prescriptionsChecked": 144,
+      "maxEstimatedSessionMinutes": 29,
+      "budgetMinutes": 30,
+      "calories": 1935,
+      "proteinGrams": 121,
+      "changingSlots": 12,
+      "totalSlots": 12
+    }
+  ]
+}

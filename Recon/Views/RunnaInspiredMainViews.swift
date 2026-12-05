@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 import UserNotifications
 
 enum ReconMainChrome {
@@ -8,7 +9,7 @@ enum ReconMainChrome {
     static let card = Color(red: 37.0 / 255.0, green: 43.0 / 255.0, blue: 52.0 / 255.0)
     // Pixel-matched to the Runna Today/calendar surface from the 1170 × 2532 reference.
     static let header = Color(red: 36.0 / 255.0, green: 43.0 / 255.0, blue: 53.0 / 255.0)
-    static let secondary = Color(red: 100.0 / 255.0, green: 116.0 / 255.0, blue: 139.0 / 255.0)
+    static let secondary = Color(red: 148.0 / 255.0, green: 163.0 / 255.0, blue: 184.0 / 255.0)
     static let subdued = Color(red: 68.0 / 255.0, green: 79.0 / 255.0, blue: 95.0 / 255.0)
     static let border = Color(red: 68.0 / 255.0, green: 79.0 / 255.0, blue: 95.0 / 255.0)
     static let primary = Color(red: 226.0 / 255.0, green: 232.0 / 255.0, blue: 240.0 / 255.0)
@@ -31,8 +32,9 @@ private struct ReconTodayPlanState {
     let strengthItems: [WorkoutItem]
     let completedCount: Int
 
-    var isRestDay: Bool { strengthItems.isEmpty }
-    var isComplete: Bool { !strengthItems.isEmpty && completedCount == strengthItems.count }
+    var primaryItems: [WorkoutItem] { WorkoutDayPlan(prescription: prescription).primaryItems }
+    var isRestDay: Bool { primaryItems.isEmpty }
+    var isComplete: Bool { !primaryItems.isEmpty && completedCount == primaryItems.count }
 }
 
 private struct ReconElevatedCardButtonStyle: ButtonStyle {
@@ -111,6 +113,20 @@ private struct ReconRestDayBackdrop: View {
 struct ReconTodayView: View {
     @Bindable var profile: UserProfile
     var openFood: () -> Void
+    var openProgress: () -> Void
+    var openPlan: () -> Void
+
+    @Environment(\.modelContext) private var modelContext
+    @Query private var activitySummaries: [DailyActivitySummary]
+    @Query private var adjustments: [TrainingPlanAdjustment]
+    @Query private var reviews: [WeeklyProgressReview]
+    @Query private var substitutions: [ExerciseSubstitutionPreference]
+    @Query private var swaps: [WorkoutExerciseSwap]
+    @Query private var exerciseLogs: [ExercisePerformanceLog]
+    @Query private var setLogs: [WorkoutSetLog]
+    @State private var showsMoveWorkout = false
+    @State private var moveDestination: Date?
+    @State private var moveError: String?
 
     @Query(sort: \WorkoutCompletion.completedAt, order: .reverse) private var completions: [WorkoutCompletion]
     @Query(sort: \WorkoutSessionLog.date, order: .reverse) private var workoutSessions: [WorkoutSessionLog]
@@ -132,17 +148,17 @@ struct ReconTodayView: View {
     }
 
     private var currentPlanState: ReconTodayPlanState {
-        let prescription = WorkoutPlanner.prescription(
-            for: selectedDate,
-            profile: profile.snapshot,
-            context: WorkoutPlanner.adaptationContext(from: [], on: selectedDate),
-            program: program
-        )
+        let datedProgram = WorkoutProgramRecord.program(on: selectedDate, profileID: profile.id, records: programRecords)
+        let prescription = WorkoutPlanner.resolvedWorkout(on: selectedDate, profile: profile.snapshot, profileID: profile.id,
+            program: datedProgram, activity: activitySummaries, adjustments: adjustments,
+            substitutions: substitutions, swaps: swaps, sessions: workoutSessions,
+            exerciseLogs: exerciseLogs, setLogs: setLogs).prescription
         let strengthItems = prescription.items.filter(\.supportsSetLogging)
+        let primaryItems = WorkoutDayPlan(prescription: prescription).primaryItems
         let completedIDs = Set(completions.lazy.filter {
             $0.status == .done && Calendar.current.isDate($0.date, inSameDayAs: selectedDate)
         }.map(\.itemID))
-        let resolvedCompletedCount = strengthItems.lazy.filter { completedIDs.contains($0.id) }.count
+        let resolvedCompletedCount = primaryItems.lazy.filter { completedIDs.contains($0.id) }.count
 #if DEBUG
         let completedCount = ProcessInfo.processInfo.arguments.contains("-reconCompletedWorkout")
             ? strengthItems.count
@@ -178,6 +194,7 @@ struct ReconTodayView: View {
                             weekOverview(planState)
                             trainingInsights(planState)
                         }
+                        nextActions(planState)
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, planState.isRestDay ? 0 : 28)
@@ -226,11 +243,55 @@ struct ReconTodayView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .overlay(alignment: .bottom) {
-                primaryAction
-                    .zIndex(4)
+                if !planState.isRestDay {
+                    primaryAction(planState)
+                        .zIndex(4)
+                }
             }
             .fullScreenCover(isPresented: $showsWorkout, onDismiss: handleWorkoutDismissal) {
                 WorkoutView(profile: profile, date: selectedDate, showsCloseButton: true)
+            }
+            .sheet(isPresented: $showsMoveWorkout) {
+                NavigationStack {
+                    List(moveDestinations, id: \.self) { date in
+                        Button {
+                            moveDestination = date
+                        } label: {
+                            HStack {
+                                Text(date.formatted(.dateTime.weekday(.wide).month().day()))
+                                Spacer()
+                                if moveDestination == date { Image(systemName: "checkmark") }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .navigationTitle("Move workout")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .safeAreaInset(edge: .top) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(planState.prescription.title).font(.headline)
+                            Text("Originally \(selectedDate.formatted(.dateTime.weekday(.wide).month().day()))")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
+                        .background(.thinMaterial)
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Cancel") { showsMoveWorkout = false }
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Move") { moveSelectedWorkout() }
+                                .disabled(moveDestination == nil)
+                        }
+                    }
+                    .alert("Couldn't move the workout", isPresented: Binding(
+                        get: { moveError != nil }, set: { if !$0 { moveError = nil } }
+                    )) {
+                        Button("OK", role: .cancel) { moveError = nil }
+                    } message: { Text(moveError ?? "") }
+                }
             }
             .sheet(isPresented: $showsSettings) {
                 MoreView(profile: profile)
@@ -242,7 +303,11 @@ struct ReconTodayView: View {
                 ReconWeekPickerSheet(profile: profile, selectedDate: $selectedDate)
             }
             .fullScreenCover(isPresented: $showsTrainingCalendar) {
-                ReconTrainingCalendarView(profile: profile)
+                if let program, program.hasFixedDates {
+                    FixedDateTrainingCalendarView(profile: profile, program: program)
+                } else {
+                    ReconTrainingCalendarView(profile: profile)
+                }
             }
             .task(id: showsCompletionBanner) {
                 guard showsCompletionBanner else { return }
@@ -272,6 +337,17 @@ struct ReconTodayView: View {
 
                 if arguments.contains("-reconWorkout"), !didOpenDebugWorkout {
                     didOpenDebugWorkout = true
+                    // Use the normal Today presentation so Back always has a destination.
+                    if let index = arguments.firstIndex(of: "-reconWorkoutDate"),
+                       arguments.indices.contains(index + 1) {
+                        let formatter = DateFormatter()
+                        formatter.locale = Locale(identifier: "en_US_POSIX")
+                        formatter.timeZone = .current
+                        formatter.dateFormat = "yyyy-MM-dd"
+                        if let date = formatter.date(from: arguments[index + 1]) {
+                            selectedDate = date
+                        }
+                    }
                     await Task.yield()
                     openWorkout()
                 }
@@ -285,6 +361,65 @@ struct ReconTodayView: View {
 #endif
             }
         }
+    }
+
+    private var moveDestinations: [Date] {
+        guard let program else { return [] }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        return (0..<14).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }
+            .filter {
+                WorkoutProgramRecord.canMoveWorkout(from: selectedDate, to: $0, in: program,
+                    profile: profile.snapshot, sessions: workoutSessions, completions: completions)
+            }
+    }
+
+    private func moveSelectedWorkout() {
+        guard let target = moveDestination,
+              let record = programRecords.first(where: { $0.profileID == profile.id && $0.isActive }) else { return }
+        do {
+            try record.moveWorkout(from: selectedDate, to: target, profile: profile.snapshot,
+                                   sessions: workoutSessions, completions: completions)
+            try modelContext.save()
+            selectedDate = target
+            showsMoveWorkout = false
+        } catch {
+            modelContext.rollback()
+            moveError = error.localizedDescription
+        }
+    }
+
+    private func nextActions(_ state: ReconTodayPlanState) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let program, Calendar.current.startOfDay(for: .now) >= program.endDateExclusive {
+                Button(action: openPlan) {
+                    Label("Review your finished training block", systemImage: "flag.checkered")
+                }
+                .buttonStyle(.borderedProminent)
+            } else if !state.isRestDay && !state.isComplete && !moveDestinations.isEmpty {
+                Button {
+                    moveDestination = nil
+                    showsMoveWorkout = true
+                } label: {
+                    Label("Move this workout", systemImage: "calendar.badge.clock")
+                }
+                .buttonStyle(.bordered)
+            }
+
+            let reviewAvailable = reviews.contains { $0.decision == .pending }
+                || WeeklyReviewEngine.isDue(profile: profile.snapshot, reviews: reviews)
+            Button(action: openProgress) {
+                Label(reviewAvailable ? "Review your week" : "View progress and check-ins",
+                      systemImage: "chart.line.uptrend.xyaxis")
+            }
+            .buttonStyle(.bordered)
+
+            Button(action: openFood) {
+                Label("Log food", systemImage: "fork.knife")
+            }
+            .buttonStyle(.bordered)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var dismissedAnnouncementIDs: Set<String> {
@@ -463,6 +598,9 @@ struct ReconTodayView: View {
     }
 
     private func workoutDetail(_ planState: ReconTodayPlanState) -> String {
+        if WorkoutDayPlan(prescription: planState.prescription).kind == .conditioning {
+            return planState.prescription.focus
+        }
         guard !planState.strengthItems.isEmpty else { return "Next session is already scheduled" }
         return "\(planState.strengthItems.count) exercises"
     }
@@ -492,9 +630,9 @@ struct ReconTodayView: View {
     private func weekOverview(_ planState: ReconTodayPlanState) -> some View {
         let snapshot = profile.snapshot
         let days = ReconPlanCalendar.daysInWeek(containing: selectedDate)
-        let weekdays = WorkoutPlanner.resolvedTrainingWeekdays(profile: snapshot, program: program)
         let trainingDays = days.filter { day in
-            ReconPlanCalendar.isTrainingDay(day, weekdays: weekdays, startingOn: snapshot.planStartDate)
+            WorkoutPlanner.hasPlannedSession(on: day, profile: snapshot,
+                program: WorkoutProgramRecord.program(on: day, profileID: profile.id, records: programRecords))
         }
         let completedDays = trainingDays.filter { day in
             workoutSessions.contains {
@@ -540,8 +678,8 @@ struct ReconTodayView: View {
                     Spacer()
 
                     overviewMetric(
-                        label: "Exercises",
-                        value: "\(planState.completedCount)/\(planState.strengthItems.count)"
+                        label: planState.strengthItems.isEmpty ? "Activities" : "Exercises",
+                        value: "\(planState.completedCount)/\(planState.primaryItems.count)"
                     )
                 }
             }
@@ -613,7 +751,9 @@ struct ReconTodayView: View {
 
                 ReconRecoveryInsightCard(
                     title: "Session target",
-                    detail: "Complete all \(planState.strengthItems.count) exercises",
+                    detail: planState.strengthItems.isEmpty
+                        ? "Follow the Runna session"
+                        : "Complete all \(planState.strengthItems.count) exercises",
                     systemImage: "checkmark.circle"
                 )
             }
@@ -700,8 +840,12 @@ struct ReconTodayView: View {
         HStack(spacing: 10) {
             ReconHeartEyesIcon()
 
-            Text("Well done!")
-                .font(.system(size: 16, weight: .medium))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Workout complete").font(.headline)
+                if completedSetCount > 0 {
+                    Text("\(completedSetCount) sets logged").font(.caption)
+                }
+            }
 
             Spacer(minLength: 0)
         }
@@ -719,6 +863,15 @@ struct ReconTodayView: View {
         showsWorkout = true
     }
 
+    private var completedSetCount: Int {
+        let prescription = currentPlanState.prescription
+        let ids = Set(workoutSessions.filter {
+            $0.prescriptionID == prescription.id && Calendar.current.isDate($0.date, inSameDayAs: selectedDate)
+        }.map(\.id))
+        let exerciseIDs = Set(exerciseLogs.filter { ids.contains($0.sessionID) }.map(\.id))
+        return setLogs.count { exerciseIDs.contains($0.exerciseLogID) }
+    }
+
     private func handleWorkoutDismissal() {
         Task { @MainActor in
             await Task.yield()
@@ -732,11 +885,13 @@ struct ReconTodayView: View {
         }
     }
 
-    private var primaryAction: some View {
+    private func primaryAction(_ state: ReconTodayPlanState) -> some View {
         Button {
             openWorkout()
         } label: {
-            Label("Record workout", systemImage: "play.fill")
+            Label(state.isComplete || !WorkoutLoggingWindow.contains(selectedDate)
+                    ? "View workout" : state.completedCount > 0 ? "Resume workout" : "Start workout",
+                  systemImage: state.isComplete ? "checkmark.circle" : "play.fill")
                 .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(ReconMainChrome.canvas)
                 .frame(maxWidth: .infinity)
@@ -752,8 +907,13 @@ struct ReconTodayView: View {
 }
 
 struct ReconPlanView: View {
+    @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject private var auth: AuthSessionStore
+    @EnvironmentObject private var syncEngine: SyncEngine
     @Bindable var profile: UserProfile
     @Query(sort: \WorkoutCompletion.completedAt, order: .reverse) private var completions: [WorkoutCompletion]
+    @Query(sort: \WorkoutSessionLog.date, order: .reverse) private var workoutSessions: [WorkoutSessionLog]
+    @Query(sort: \TrainingPlanAdjustment.createdAt, order: .reverse) private var trainingAdjustments: [TrainingPlanAdjustment]
     @Query(sort: \WorkoutProgramRecord.effectiveDate, order: .reverse) private var programRecords: [WorkoutProgramRecord]
     @State private var workoutDate: Date?
     @State private var showsCalendar = false
@@ -762,23 +922,54 @@ struct ReconPlanView: View {
     @State private var didOpenDebugPlanOverview = false
     @State private var showsHealth = false
     @State private var showsManagePlan = false
+    @State private var adjustmentSaveError: String?
+    @State private var showsPlanImporter = false
+    @State private var confirmsPlanImport = false
+    @State private var pendingPlanImport: GeneratedWorkoutProgram?
+    @State private var planImportError: String?
 
     private var program: GeneratedWorkoutProgram? {
         programRecords.first { $0.profileID == profile.id && $0.isActive }?.program
     }
 
-    private var durationWeeks: Int { min(max(profile.snapshot.desiredTimelineWeeks ?? 8, 2), 52) }
-    private var planStart: Date { Calendar.current.startOfDay(for: profile.snapshot.planStartDate) }
+    private var durationWeeks: Int { program?.durationWeeks ?? min(max(profile.snapshot.desiredTimelineWeeks ?? 8, 2), 52) }
+    private var planStart: Date { Calendar.current.startOfDay(for: program?.effectiveDate ?? profile.snapshot.planStartDate) }
     private var planEnd: Date { Calendar.current.date(byAdding: .day, value: durationWeeks * 7 - 1, to: planStart) ?? planStart }
     private var currentWeek: Int { min(max(ReconPlanCalendar.weekNumber(for: .now, start: planStart), 1), durationWeeks) }
+    private var blockFinished: Bool {
+        guard let program else { return false }
+        return Calendar.current.startOfDay(for: .now) >= program.endDateExclusive
+    }
+
+    private var weeklyAdjustment: TrainingAdaptationProposal? {
+        if blockFinished || program?.hasFixedDates == true { return nil }
+        guard let proposal = TrainingAdaptationEngine.proposal(
+            profile: profile.snapshot,
+            sessions: workoutSessions,
+            completions: completions,
+            existingAdjustments: trainingAdjustments,
+            program: program
+        ) else { return nil }
+        if let program, let budget = proposal.proposedSessionMinutes,
+           shortenedSessionPreview(program: program, budget: budget).isEmpty { return nil }
+        return proposal
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
                     planHeader
-                    summaryCard
+                    if blockFinished, let program {
+                        blockRecap(program)
+                    } else {
+                        summaryCard
+                    }
                     quickActions
+                    datedPlanAction
+                    if let weeklyAdjustment {
+                        weeklyAdjustmentCard(weeklyAdjustment)
+                    }
                     Divider().overlay(ReconMainChrome.border)
                     weeks
                 }
@@ -794,7 +985,13 @@ struct ReconPlanView: View {
             )) {
                 WorkoutView(profile: profile, date: workoutDate ?? .now, showsCloseButton: true)
             }
-            .fullScreenCover(isPresented: $showsCalendar) { ReconTrainingCalendarView(profile: profile) }
+            .fullScreenCover(isPresented: $showsCalendar) {
+                if let program, program.hasFixedDates {
+                    FixedDateTrainingCalendarView(profile: profile, program: program)
+                } else {
+                    ReconTrainingCalendarView(profile: profile)
+                }
+            }
             .fullScreenCover(isPresented: $showsPlanOverview) {
                 ReconPlanOverviewView(
                     profile: profile.snapshot,
@@ -805,6 +1002,31 @@ struct ReconPlanView: View {
             }
             .sheet(isPresented: $showsHealth) { NavigationStack { AppleHealthConnectionScreen() } }
             .sheet(isPresented: $showsManagePlan) { SettingsView(profile: profile) }
+            .fileImporter(isPresented: $showsPlanImporter, allowedContentTypes: [.json]) { result in
+                preparePlanImport(result)
+            }
+            .confirmationDialog("Use this dated plan?", isPresented: $confirmsPlanImport, titleVisibility: .visible) {
+                Button("Use \(pendingPlanImport?.splitName ?? "plan")") { installPlanImport() }
+                Button("Cancel", role: .cancel) { pendingPlanImport = nil }
+            } message: {
+                Text("Its workouts and run references will appear on their fixed dates. Your current plan and completed workouts stay saved.")
+            }
+            .alert("Could not import the plan", isPresented: Binding(
+                get: { planImportError != nil },
+                set: { if !$0 { planImportError = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(planImportError ?? "Try again.")
+            }
+            .alert("Could not update your plan", isPresented: Binding(
+                get: { adjustmentSaveError != nil },
+                set: { if !$0 { adjustmentSaveError = nil } }
+            )) {
+                Button("OK", role: .cancel) { adjustmentSaveError = nil }
+            } message: {
+                Text(adjustmentSaveError ?? "Try again.")
+            }
             .task {
 #if DEBUG
                 if ProcessInfo.processInfo.arguments.contains("-reconCalendar"), !didOpenDebugCalendar {
@@ -888,16 +1110,199 @@ struct ReconPlanView: View {
         .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
     }
 
+    private func blockRecap(_ program: GeneratedWorkoutProgram) -> some View {
+        let completedDays = Set(workoutSessions.filter {
+            $0.completedAt != nil && $0.date >= planStart && $0.date < program.endDateExclusive
+                && WorkoutPlanner.hasPlannedSession(on: $0.date, profile: profile.snapshot, program: program)
+        }.map { PlanCalendarDay.string($0.date) })
+        return VStack(alignment: .leading, spacing: 10) {
+            Label("Training block finished", systemImage: "flag.checkered")
+                .font(.headline)
+            Text("\(completedDays.count) scheduled workout days logged across \(program.durationWeeks) weeks")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Button("Plan your next block") { showsManagePlan = true }
+                .buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 16))
+    }
+
     private var quickActions: some View {
         HStack(alignment: .top, spacing: 4) {
             PlanQuickAction(title: "Plan\nOverview", icon: "list.clipboard") { showsPlanOverview = true }
-            PlanQuickAction(title: "Rearrange\nWorkouts", icon: "calendar.badge.clock") { showsCalendar = true }
+            PlanQuickAction(title: program?.hasFixedDates == true ? "View\nCalendar" : "Rearrange\nWorkouts", icon: "calendar.badge.clock") { showsCalendar = true }
             PlanQuickAction(title: "Connected\nApps", icon: "square.grid.2x2") { showsHealth = true }
             PlanQuickAction(title: "Manage\nPlan", icon: "slider.horizontal.3") { showsManagePlan = true }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 14)
         .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+    }
+
+    private var datedPlanAction: some View {
+        Button { showsPlanImporter = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "calendar.badge.plus")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(ReconTheme.accentBright)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(program?.hasFixedDates == true ? "Update dated training plan" : "Add a dated training plan")
+                        .font(.system(size: 14, weight: .bold))
+                    Text("Put strength sessions beside fixed runs and other training.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(ReconMainChrome.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(ReconMainChrome.secondary)
+            }
+            .foregroundStyle(ReconMainChrome.primary)
+            .padding(15)
+            .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func preparePlanImport(_ result: Result<URL, Error>) {
+        do {
+            let url = try result.get()
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            let data = try Data(contentsOf: url)
+            let imported = try FixedDatePlanImporter.program(from: data, profileID: profile.id)
+            guard !programRecords.contains(where: { $0.id == imported.id && $0.isActive }) else {
+                planImportError = "This plan is already active."
+                return
+            }
+            pendingPlanImport = imported
+            confirmsPlanImport = true
+        } catch {
+            planImportError = error.localizedDescription
+        }
+    }
+
+    private func installPlanImport() {
+        guard let imported = pendingPlanImport else { return }
+        do {
+            try FixedDatePlanInstaller.install(imported, for: profile, records: programRecords, in: modelContext)
+            pendingPlanImport = nil
+            if case let .authenticated(userID, email) = auth.state, let client = auth.client {
+                Task { await syncEngine.sync(userID: userID, email: email, client: client, modelContext: modelContext) }
+            }
+        } catch {
+            modelContext.rollback()
+            planImportError = error.localizedDescription
+        }
+    }
+
+    private func shortenedSessionPreview(program: GeneratedWorkoutProgram, budget: Int) -> [String] {
+        let profile = profile.snapshot
+        return ReconPlanCalendar.daysInWeek(containing: nextWeekStart).compactMap { date in
+            guard let scheduled = WorkoutPlanner.scheduledProgramSession(for: date, program: program, profile: profile) else { return nil }
+            let currentBudget = program.blocks.first?.sessionBudgets?.last { $0.effectiveDay <= PlanCalendarDay.string(date) }
+            let original = currentBudget.map { WorkoutPlanner.exercises(scheduled.session.exercises, fitting: $0.minutes) }
+                ?? scheduled.session.exercises
+            let updated = WorkoutPlanner.exercises(scheduled.session.exercises, fitting: budget)
+            let removed = original.filter { exercise in !updated.contains { $0.slotID == exercise.slotID } }
+            let oldSets = original.reduce(0) { $0 + $1.prescribedSets }
+            let newSets = updated.reduce(0) { $0 + $1.prescribedSets }
+            guard newSets < oldSets else { return nil }
+            let details = removed.isEmpty
+                ? "\(oldSets) → \(newSets) working sets"
+                : "Remove \(removed.map(\.title).joined(separator: ", ")) · \(oldSets) → \(newSets) working sets"
+            return "\(scheduled.session.title) · \(details)"
+        }
+    }
+
+    private func weeklyAdjustmentCard(_ proposal: TrainingAdaptationProposal) -> some View {
+        VStack(alignment: .leading, spacing: 11) {
+            Label("Weekly adjustment", systemImage: "slider.horizontal.3")
+                .font(.system(size: 10, weight: .black))
+                .foregroundStyle(ReconTheme.accentBright)
+                .textCase(.uppercase)
+
+            Text(proposal.title)
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(ReconMainChrome.primary)
+            Text(proposal.evidence)
+                .font(.system(size: 12))
+                .foregroundStyle(ReconMainChrome.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(proposal.proposedChange)
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Effective \(nextWeekStart.formatted(.dateTime.weekday(.wide).month().day()))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if let program, let budget = proposal.proposedSessionMinutes {
+                ForEach(shortenedSessionPreview(program: program, budget: budget), id: \.self) { change in
+                    Text(change).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+
+            HStack(spacing: 10) {
+                Button("Not now") { decide(proposal, as: .dismissed) }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(ReconMainChrome.primary)
+                    .frame(maxWidth: .infinity, minHeight: 42)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 11, style: .continuous)
+                            .stroke(ReconMainChrome.border, lineWidth: 1)
+                    }
+
+                Button("Use this change") { decide(proposal, as: .accepted) }
+                    .accessibilityHint("Takes effect on \(nextWeekStart.formatted(.dateTime.weekday().month().day()))")
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(ReconMainChrome.canvas)
+                    .frame(maxWidth: .infinity, minHeight: 42)
+                    .background(ReconMainChrome.primary, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+            }
+        }
+        .padding(15)
+        .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 17, style: .continuous)
+                .stroke(ReconMainChrome.border.opacity(0.72), lineWidth: 1)
+        }
+    }
+
+    private func decide(_ proposal: TrainingAdaptationProposal, as decision: TrainingAdjustmentDecision) {
+        let effectiveDate = nextWeekStart
+        modelContext.insert(
+            TrainingPlanAdjustment(
+                signature: proposal.signature,
+                effectiveDate: effectiveDate,
+                kind: proposal.kind,
+                decision: decision,
+                title: proposal.title,
+                evidence: proposal.evidence,
+                proposedChange: proposal.proposedChange,
+                currentSessionMinutes: proposal.currentSessionMinutes,
+                proposedSessionMinutes: proposal.proposedSessionMinutes,
+                fromWeekday: proposal.fromWeekday,
+                toWeekday: proposal.toWeekday
+            )
+        )
+        do {
+            try modelContext.save()
+            UISelectionFeedbackGenerator().selectionChanged()
+        } catch {
+            adjustmentSaveError = "Your decision was not saved. Try again before leaving your plan."
+        }
+    }
+
+    private var nextWeekStart: Date {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let weekday = calendar.component(.weekday, from: today)
+        let daysUntilMonday = (9 - weekday) % 7
+        let offset = daysUntilMonday == 0 ? 7 : daysUntilMonday
+        return calendar.date(byAdding: .day, value: offset, to: today) ?? today
     }
 
     private var weeks: some View {
@@ -917,7 +1322,8 @@ struct ReconPlanView: View {
     }
 
     private var planTitle: String {
-        switch (profile.snapshot.goal, profile.snapshot.experience) {
+        if let program { return program.hasFixedDates ? program.splitName : program.programID.displayName }
+        return switch (profile.snapshot.goal, profile.snapshot.experience) {
         case (.cut, .advanced): "Lean Strength — Experienced"
         case (.cut, _): "Lean Strength Plan"
         case (.bulk, .advanced): "Controlled Bulk — Experienced"
@@ -925,7 +1331,7 @@ struct ReconPlanView: View {
         }
     }
 
-    private var shieldCode: String { profile.snapshot.goal == .cut ? "LS" : "CB" }
+    private var shieldCode: String { program?.programID.badgeCode ?? (profile.snapshot.goal == .cut ? "LS" : "CB") }
     private var profileInitial: String { "R" }
 }
 
@@ -1004,6 +1410,10 @@ private struct ReconPlanOverviewDetail: Identifiable {
 
 private struct ReconPlanOverviewView: View {
     @Environment(\.dismiss) private var dismiss
+    @Query private var workoutHistory: [WorkoutSessionLog]
+    @Query private var exerciseHistory: [ExercisePerformanceLog]
+    @Query private var setHistory: [WorkoutSetLog]
+    @AppStorage("recon.weightUnit") private var weightUnitRaw = "us"
     let profile: ProfileSnapshot
     let program: GeneratedWorkoutProgram?
     let planTitle: String
@@ -1104,9 +1514,72 @@ private struct ReconPlanOverviewView: View {
                     .font(.system(size: 15))
                     .foregroundStyle(ReconMainChrome.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                if let program {
+                    Text(program.hasFixedDates
+                         ? "\(program.splitName) keeps \(program.blocks.flatMap(\.sessions).count) gym sessions beside \(program.blocks.flatMap { $0.externalActivities ?? [] }.count) fixed outside activities. Tap a date to see its exact target."
+                         : "\(program.splitName) across \(program.trainingWeekdays.count) training days. Main lifts repeat so you can measure progress; supporting work and targets change between phases.")
+                        .font(.footnote)
+                        .foregroundStyle(ReconMainChrome.secondary)
+                }
             }
 
             Divider().overlay(ReconMainChrome.border)
+
+            if let program, !program.blocks.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Your \(program.durationWeeks)-week roadmap")
+                        .font(.system(size: 18, weight: .bold))
+                    Text(program.hasFixedDates
+                         ? "Each date has its own sets, reps and starting loads. Outside activities stay on their original dates; log your actual lifting and adjust only when a target feels too hard."
+                         : "Your weekly weights, sets and reps are planned from the start. Weights marked ‘planned’ follow your personalized progression forecast, including lighter recovery weeks. Completed workouts refine the targets as you go.")
+                        .font(.footnote)
+                        .foregroundStyle(ReconMainChrome.secondary)
+
+                    ForEach(program.blocks) { block in
+                        Button {
+                            selectedDetail = blockDetail(block)
+                        } label: {
+                            HStack(alignment: .top, spacing: 13) {
+                                Circle()
+                                    .fill(block.isRecovery ? ReconTheme.success : ReconTheme.accent)
+                                    .frame(width: 10, height: 10)
+                                    .padding(.top, 5)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(block.title)
+                                        .font(.system(size: 15, weight: .bold))
+                                        .foregroundStyle(ReconMainChrome.primary)
+                                    Text(weekRange(block))
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundStyle(ReconTheme.accentBright)
+                                    Text(block.doseSummary)
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(ReconMainChrome.primary)
+                                    Text(block.focus)
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(ReconMainChrome.secondary)
+                                        .multilineTextAlignment(.leading)
+                                        .lineLimit(2)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(ReconMainChrome.secondary)
+                                    .padding(.top, 5)
+                            }
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                    .stroke(ReconMainChrome.border.opacity(0.72), lineWidth: 1)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                Divider().overlay(ReconMainChrome.border)
+            }
 
             VStack(alignment: .leading, spacing: 14) {
                 Text("Your workout types")
@@ -1225,7 +1698,8 @@ private struct ReconPlanOverviewView: View {
     }
 
     private var sessionDetails: [ReconPlanOverviewDetail] {
-        let sessions = program?.sessions ?? []
+        let currentWeek = program?.weekNumber(on: .now) ?? 1
+        let sessions = program?.sessions(forWeek: currentWeek) ?? []
         guard !sessions.isEmpty else {
             let trainingPlan = WorkoutPlanner.trainingPlan(for: profile)
             let weekDays = ReconPlanCalendar.daysInWeek(containing: profile.planStartDate)
@@ -1243,9 +1717,7 @@ private struct ReconPlanOverviewView: View {
                     summary: "\(exercises.count) exercises",
                     bullets: exercises.map { exercise in
                         let sets = exercise.prescribedSets ?? 0
-                        let minimumReps = exercise.minimumReps ?? 0
-                        let maximumReps = exercise.maximumReps ?? minimumReps
-                        return "\(exercise.title) · \(sets) × \(minimumReps)–\(maximumReps)"
+                        return "\(exercise.title) · \(sets) × \(exercise.prescribedReps ?? 0) reps"
                     },
                     symbol: "dumbbell.fill"
                 )
@@ -1259,20 +1731,45 @@ private struct ReconPlanOverviewView: View {
                 title: session.title,
                 summary: "\(session.exercises.count) exercises",
                 bullets: session.exercises.map { exercise in
-                    "\(exercise.title) · \(exercise.prescribedSets) × \(exercise.minimumReps)–\(exercise.maximumReps)"
+                    let item = program?.hasFixedDates == true
+                        ? exercise.workoutItem
+                        : TrainingProgressionEngine.prescribedItem(exercise.workoutItem, sessions: workoutHistory,
+                                                                   exercises: exerciseHistory, sets: setHistory, on: .now)
+                    return "\(exercise.title) · \(item.prescriptionSummary(unit: WorkoutWeightUnit(rawValue: weightUnitRaw) ?? .pounds))"
                 },
                 symbol: "dumbbell.fill"
             )
         }
     }
 
+    private func weekRange(_ block: GeneratedProgramBlock) -> String {
+        block.weekStart == block.weekEnd
+            ? "Week \(block.weekStart)"
+            : "Weeks \(block.weekStart)–\(block.weekEnd)"
+    }
+
+    private func blockDetail(_ block: GeneratedProgramBlock) -> ReconPlanOverviewDetail {
+        ReconPlanOverviewDetail(
+            id: block.id,
+            title: block.title,
+            summary: "\(weekRange(block)) · \(block.isRecovery ? "Recovery" : "Progression")",
+            bullets: [block.focus] + block.sessions.map { session in
+                let setCount = session.exercises.reduce(0) { $0 + $1.prescribedSets }
+                return "\(session.title): \(session.exercises.count) exercises, \(setCount) working sets"
+            } + (block.externalActivities ?? []).map { "\($0.title): \($0.sourceName) reference on \($0.scheduledDay)" },
+            symbol: block.isRecovery ? "heart.text.square" : "chart.line.uptrend.xyaxis"
+        )
+    }
+
     private var methodologyDetails: [ReconPlanOverviewDetail] {
         [
             ReconPlanOverviewDetail(
                 id: "rearranging",
-                title: "Rearranging workouts",
-                summary: "Move training without losing the week",
-                bullets: ["Keep a recovery day between demanding sessions when possible", "Avoid stacking missed sessions back-to-back", "Use the training calendar to review the whole week"],
+                title: program?.hasFixedDates == true ? "Fixed schedule" : "Rearranging workouts",
+                summary: program?.hasFixedDates == true ? "Follow your dated training calendar" : "Move training without losing the week",
+                bullets: program?.hasFixedDates == true
+                    ? ["Outside activities keep their original dates", "Open each gym date for its exact sets, reps and load", "If you miss a gym session, continue with the next dated session"]
+                    : ["Keep a recovery day between demanding sessions when possible", "Avoid stacking missed sessions back-to-back", "Use the training calendar to review the whole week"],
                 symbol: "calendar"
             ),
             ReconPlanOverviewDetail(
@@ -1286,7 +1783,7 @@ private struct ReconPlanOverviewView: View {
                 id: "difficulty",
                 title: "Adjusting difficulty",
                 summary: "Let performance guide progression",
-                bullets: ["Complete the prescribed rep range with good form", "Keep the target reps in reserve", "Reduce load when technique or recovery drops"],
+                bullets: ["Complete the prescribed reps with good form", "Keep the target reps in reserve", "Reduce load when technique or recovery drops"],
                 symbol: "slider.horizontal.3"
             ),
             ReconPlanOverviewDetail(
@@ -1385,7 +1882,122 @@ private struct ReconPlanOverviewDetailSheet: View {
     }
 }
 
-private struct ReconTrainingCalendarView: View {
+private struct FixedDateTrainingCalendarView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Bindable var profile: UserProfile
+    let program: GeneratedWorkoutProgram
+    @Query(sort: \WorkoutCompletion.completedAt, order: .reverse) private var completions: [WorkoutCompletion]
+    @State private var workoutDate: Date?
+
+    private struct Entry: Identifiable {
+        var id: String
+        var day: String
+        var title: String
+        var detail: String
+        var isRun: Bool
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    ForEach(program.blocks) { block in
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(block.title)
+                                .font(.headline)
+                                .padding(.horizontal, 16)
+                                .padding(.top, 14)
+
+                            ForEach(entries(in: block)) { entry in
+                                if let date = PlanCalendarDay.date(entry.day, in: .current) {
+                                    Button { workoutDate = date } label: {
+                                        HStack(spacing: 12) {
+                                            Image(systemName: entry.isRun ? "figure.run" : "dumbbell.fill")
+                                                .foregroundStyle(entry.isRun ? ReconMainChrome.cardio : ReconTheme.accentBright)
+                                                .frame(width: 24)
+                                            VStack(alignment: .leading, spacing: 3) {
+                                                Text(entry.title)
+                                                    .font(.subheadline.weight(.semibold))
+                                                Text("\(date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())) · \(entry.detail)")
+                                                    .font(.caption)
+                                                    .foregroundStyle(ReconMainChrome.secondary)
+                                            }
+                                            Spacer()
+                                            if isCompleted(date) {
+                                                Image(systemName: "checkmark.circle.fill")
+                                                    .foregroundStyle(ReconMainChrome.success)
+                                            } else {
+                                                Image(systemName: "chevron.right")
+                                                    .foregroundStyle(ReconMainChrome.secondary)
+                                            }
+                                        }
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 8)
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                        .foregroundStyle(ReconMainChrome.primary)
+                        .padding(.bottom, 10)
+                        .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+                .padding(16)
+            }
+            .background(ReconMainChrome.canvas.ignoresSafeArea())
+            .navigationTitle(program.splitName)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Done") { dismiss() }
+                }
+            }
+            .fullScreenCover(isPresented: Binding(
+                get: { workoutDate != nil },
+                set: { if !$0 { workoutDate = nil } }
+            )) {
+                WorkoutView(profile: profile, date: workoutDate ?? .now, showsCloseButton: true)
+            }
+        }
+    }
+
+    private func entries(in block: GeneratedProgramBlock) -> [Entry] {
+        let activities = block.externalActivities ?? []
+        let activitiesByDay = Dictionary(activities.map { ($0.scheduledDay, $0) }, uniquingKeysWith: { first, _ in first })
+        let workouts = program.blocks.lazy.flatMap(\.sessions).compactMap { session -> Entry? in
+            guard let source = session.scheduledDay else { return nil }
+            let day = program.blocks.first?.movedWorkoutDays?[source] ?? source
+            guard let date = PlanCalendarDay.date(day, in: .current), block.contains(week: program.weekNumber(on: date)) else { return nil }
+            let outside = activitiesByDay[day]
+            return Entry(id: session.id, day: day,
+                         title: outside.map { "\(session.title) + \($0.title)" } ?? session.title,
+                         detail: outside.map { "\(session.exercises.count) exercises + \($0.sourceName)" }
+                            ?? "\(session.exercises.count) exercises", isRun: false)
+        }
+        let workoutDays = Set(workouts.map(\.day))
+        let runs = activities.filter { !workoutDays.contains($0.scheduledDay) }.map { activity in
+            Entry(id: activity.id, day: activity.scheduledDay, title: activity.title,
+                  detail: activity.distanceKilometers.map { distance in
+                      "\(distance.formatted(.number.precision(.fractionLength(0...1)))) km · \(activity.sourceName) reference"
+                  } ?? "\(activity.sourceName) reference", isRun: true)
+        }
+        return (Array(workouts) + runs).sorted { $0.day < $1.day }
+    }
+
+    private func isCompleted(_ date: Date) -> Bool {
+        let prescription = WorkoutPlanner.prescription(for: date, profile: profile.snapshot, program: program)
+        let items = WorkoutDayPlan(prescription: prescription).primaryItems
+        return !items.isEmpty && items.allSatisfy { item in
+            completions.contains {
+                $0.status == .done && $0.itemID == item.id && Calendar.current.isDate($0.date, inSameDayAs: date)
+            }
+        }
+    }
+}
+
+struct ReconTrainingCalendarView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Bindable var profile: UserProfile
@@ -1405,8 +2017,8 @@ private struct ReconTrainingCalendarView: View {
         programRecords.first { $0.profileID == profile.id && $0.isActive }
     }
 
-    private var planStart: Date { Calendar.current.startOfDay(for: profile.snapshot.planStartDate) }
-    private var durationWeeks: Int { min(max(profile.snapshot.desiredTimelineWeeks ?? 8, 2), 52) }
+    private var planStart: Date { Calendar.current.startOfDay(for: program?.effectiveDate ?? profile.snapshot.planStartDate) }
+    private var durationWeeks: Int { program?.durationWeeks ?? min(max(profile.snapshot.desiredTimelineWeeks ?? 8, 2), 52) }
     private var savedWeekdays: Set<Int> {
         WorkoutPlanner.resolvedTrainingWeekdays(profile: profile.snapshot, program: program)
     }
@@ -1545,8 +2157,11 @@ private struct ReconTrainingCalendarView: View {
     private func weekEditor(_ week: Int) -> some View {
         let start = Calendar.current.date(byAdding: .day, value: (week - 1) * 7, to: planStart) ?? planStart
         let days = ReconPlanCalendar.daysInWeek(containing: start)
-        let trainingDays = days.filter {
-            ReconPlanCalendar.isTrainingDay($0, weekdays: weekdays, startingOn: planStart)
+        let trainingDays = days.filter { day in
+            if hasScheduleChanges && day >= ReconPlanCalendar.nextWeekStart() {
+                return ReconPlanCalendar.isTrainingDay(day, weekdays: weekdays, startingOn: planStart)
+            }
+            return WorkoutPlanner.hasPlannedSession(on: day, profile: profile.snapshot, program: program)
         }
 
         return VStack(spacing: 0) {
@@ -1613,7 +2228,9 @@ private struct ReconTrainingCalendarView: View {
                     HStack(spacing: 0) {
                         Rectangle().fill(ReconTheme.accent).frame(width: 5)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(sessionTitle(sessionIndex, on: day))
+                            Text(hasScheduleChanges
+                                ? sessionTitle(sessionIndex, on: day)
+                                : WorkoutPlanner.prescription(for: day, profile: profile.snapshot, program: program).title)
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundStyle(ReconMainChrome.primary)
                                 .lineLimit(1)
@@ -1632,7 +2249,7 @@ private struct ReconTrainingCalendarView: View {
                     Button(role: .destructive) {
                         removeTrainingDay(day)
                     } label: {
-                        Label("Remove this training day", systemImage: "trash")
+                        Label("Remove recurring weekday", systemImage: "calendar.badge.minus")
                     }
                 }
             }
@@ -1653,7 +2270,7 @@ private struct ReconTrainingCalendarView: View {
                     Button(role: .destructive) {
                         removeTrainingDay(day)
                     } label: {
-                        Label("Remove this training day", systemImage: "trash")
+                        Label("Remove recurring weekday", systemImage: "calendar.badge.minus")
                     }
                 } label: {
                     Image(systemName: "ellipsis")
@@ -1729,15 +2346,19 @@ private struct ReconTrainingCalendarView: View {
         guard canSaveSchedule else { return }
 
         do {
+            if let record = activeProgramRecord {
+                try record.updateSchedule(draftWeekdays, baseline: originalWeekdays,
+                                          effectiveDate: ReconPlanCalendar.nextWeekStart())
+            }
             var snapshot = profile.snapshot
             snapshot.preferredTrainingWeekdays = draftWeekdays
             profile.apply(snapshot: snapshot)
-            try activeProgramRecord?.updateTrainingWeekdays(draftWeekdays)
             try modelContext.save()
             originalWeekdays = draftWeekdays
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             dismiss()
         } catch {
+            modelContext.rollback()
             saveError = error.localizedDescription
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         }
@@ -1764,6 +2385,8 @@ private extension Int {
 
 struct ReconActivitiesView: View {
     @Bindable var profile: UserProfile
+    var openReview: () -> Void
+    @Query private var programs: [WorkoutProgramRecord]
     @Query(sort: \WorkoutSessionLog.date, order: .reverse) private var sessions: [WorkoutSessionLog]
     @Query(sort: \HealthWorkoutRecord.startDate, order: .reverse) private var healthWorkouts: [HealthWorkoutRecord]
     @Query(sort: \WorkoutCompletion.completedAt, order: .reverse) private var completions: [WorkoutCompletion]
@@ -1779,6 +2402,12 @@ struct ReconActivitiesView: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     activitiesHeader
 
+                    Button(action: openReview) {
+                        Label("Weekly review and check-ins", systemImage: "chart.line.uptrend.xyaxis")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.borderedProminent)
+
                     Button {
                         selectedActivityDetail = .training
                     } label: {
@@ -1787,8 +2416,8 @@ struct ReconActivitiesView: View {
                             subtitle: "Your last 20 weeks",
                             dailyActivity: dailyActivity,
                             accentColor: ReconTheme.accentBright,
-                            highlightText: "\(currentStreak) day streak",
-                            highlightIcon: "flame.fill",
+                            highlightText: weeklyPlanSummary,
+                            highlightIcon: "calendar.badge.checkmark",
                             primaryValue: "\(trainingActiveDays)",
                             primaryLabel: "ACTIVE DAYS",
                             secondaryValue: "\(trainingCount)",
@@ -1874,12 +2503,6 @@ struct ReconActivitiesView: View {
     private var activitiesHeader: some View {
         ZStack {
             HStack(spacing: 5) {
-                Image(systemName: "person.crop.circle")
-                    .font(.system(size: 20, weight: .medium))
-                    .frame(width: 40, height: 40)
-                Image(systemName: "bell")
-                    .font(.system(size: 20, weight: .medium))
-                    .frame(width: 40, height: 40)
                 Spacer()
                 Button { showsWorkout = true } label: {
                     Image(systemName: "plus")
@@ -1889,8 +2512,8 @@ struct ReconActivitiesView: View {
                 .buttonStyle(.plain)
             }
 
-            Text("Activities")
-                .font(.system(size: 16, weight: .bold))
+            Text("Progress")
+                .font(.headline)
         }
         .foregroundStyle(ReconMainChrome.primary)
     }
@@ -2036,20 +2659,17 @@ struct ReconActivitiesView: View {
         return String(format: "%.1fK avg", Double(average) / 1_000)
     }
 
-    private var currentStreak: Int {
+    private var weeklyPlanSummary: String {
         let calendar = Calendar.current
-        let active = Set(dailyActivity.filter { $0.value > 0 }.map { calendar.startOfDay(for: $0.key) })
-        var cursor = calendar.startOfDay(for: .now)
-        if !active.contains(cursor), let yesterday = calendar.date(byAdding: .day, value: -1, to: cursor) {
-            cursor = yesterday
+        let dates = ReconPlanCalendar.daysInWeek(containing: .now)
+        let planned = dates.filter { date in
+            WorkoutPlanner.hasPlannedSession(on: date, profile: profile.snapshot,
+                program: WorkoutProgramRecord.program(on: date, profileID: profile.id, records: programs))
         }
-        var streak = 0
-        while active.contains(cursor) {
-            streak += 1
-            guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else { break }
-            cursor = previous
-        }
-        return streak
+        let completed = planned.filter { date in
+            sessions.contains { $0.completedAt != nil && calendar.isDate($0.date, inSameDayAs: date) }
+        }.count
+        return planned.isEmpty ? "No sessions planned" : "\(completed) of \(planned.count) planned this week"
     }
 
     private var recentActivities: [ActivityHistoryItem] {
@@ -2189,7 +2809,7 @@ private struct ActivityDetailSheet: View {
     private var explanationText: String {
         switch destination {
         case .training:
-            "Completed Recon and Apple Health workouts appear here. Steps support your plan, but never count as a workout or training streak."
+            "Completed Recon and Apple Health workouts appear here. Weekly adherence counts completed sessions on your Recon schedule."
         case .steps:
             "A day appears after \(minimumTrackedSteps.formatted()) steps. The red deepens as you approach your \(dailyStepTarget.formatted())-step goal. Steps stay separate from training credit."
         }
@@ -2522,14 +3142,16 @@ private struct ReconWeekHeader: View {
     var openWeekPicker: () -> Void
     var openCalendar: () -> Void
     @State private var weekAnchorDate: Date
-    @State private var visibleWeekOffset: Int?
+    @State private var visibleWeekOffset: Int
     @State private var isMonthExpanded: Bool
     @State private var displayedMonthStart: Date
     @State private var cachedMonthWeeks: [[Date]]
+    private let profileSnapshot: ProfileSnapshot
     private let planStartDate: Date
     private let totalWeeks: Int
     private let trainingWeekdays: Set<Int>
     private let workoutIntensities: [Int: Double]
+    private let program: GeneratedWorkoutProgram?
 
     private var isShowingToday: Bool { Calendar.current.isDateInToday(selectedDate) }
     private let collapsedCalendarHeight: CGFloat = 88
@@ -2552,10 +3174,12 @@ private struct ReconWeekHeader: View {
         self.openCalendar = openCalendar
 
         let snapshot = profile.snapshot
+        self.profileSnapshot = snapshot
         let trainingWeekdays = WorkoutPlanner.resolvedTrainingWeekdays(profile: snapshot, program: program)
-        self.planStartDate = snapshot.planStartDate
-        self.totalWeeks = min(max(snapshot.desiredTimelineWeeks ?? 8, 2), 52)
+        self.planStartDate = program?.effectiveDate ?? snapshot.planStartDate
+        self.totalWeeks = program?.durationWeeks ?? min(max(snapshot.desiredTimelineWeeks ?? 8, 2), 52)
         self.trainingWeekdays = trainingWeekdays
+        self.program = program
         self.workoutIntensities = Self.makeWorkoutIntensities(
             program: program,
             trainingWeekdays: trainingWeekdays
@@ -2658,18 +3282,12 @@ private struct ReconWeekHeader: View {
                 .accessibilityLabel("Week \(weekNumber) of \(totalWeeks)")
             }
 
-            ZStack(alignment: .top) {
-                compactWeekCalendar
-                    .opacity(isMonthExpanded ? 0 : 1)
-                    .allowsHitTesting(!isMonthExpanded)
-                    .accessibilityHidden(isMonthExpanded)
-                    .animation(nil, value: isMonthExpanded)
-
-                fullMonthCalendar
-                    .opacity(isMonthExpanded ? 1 : 0)
-                    .allowsHitTesting(isMonthExpanded)
-                    .accessibilityHidden(!isMonthExpanded)
-                    .animation(nil, value: isMonthExpanded)
+            Group {
+                if isMonthExpanded {
+                    fullMonthCalendar
+                } else {
+                    compactWeekCalendar
+                }
             }
             .frame(maxWidth: .infinity)
             .frame(height: currentCalendarHeight, alignment: .top)
@@ -2734,7 +3352,7 @@ private struct ReconWeekHeader: View {
         .onTapGesture {
             setMonthExpanded(!isMonthExpanded)
         }
-        .simultaneousGesture(calendarPullGesture)
+        .gesture(calendarPullGesture)
         .accessibilityElement()
         .accessibilityLabel(isMonthExpanded ? "Collapse month calendar" : "Expand month calendar")
         .accessibilityHint("Tap or drag vertically")
@@ -2758,7 +3376,7 @@ private struct ReconWeekHeader: View {
 
     private func setMonthExpanded(_ expanded: Bool) {
         guard expanded != isMonthExpanded else { return }
-        withAnimation(.easeInOut(duration: 0.22)) {
+        withAnimation(.easeOut(duration: 0.18)) {
             isMonthExpanded = expanded
         }
         UISelectionFeedbackGenerator().selectionChanged()
@@ -2789,22 +3407,24 @@ private struct ReconWeekHeader: View {
     }
 
     private var weekPager: some View {
-        ScrollView(.horizontal) {
-            LazyHStack(spacing: 0) {
-                ForEach(-26...26, id: \.self) { offset in
-                    weekDateRow(for: offset)
-                        .containerRelativeFrame(.horizontal, count: 1, spacing: 0)
-                        .id(offset)
+        TabView(selection: $visibleWeekOffset) {
+            ForEach(-26...26, id: \.self) { offset in
+                // Keep paging identities stable, but only calculate/render the visible
+                // week and its neighbours rather than 371 date cells on every drag.
+                Group {
+                    if abs(offset - visibleWeekOffset) <= 1 {
+                        weekDateRow(for: offset)
+                    } else {
+                        Color.clear
+                    }
                 }
+                .tag(offset)
             }
-            .scrollTargetLayout()
         }
-        .scrollIndicators(.hidden)
-        .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $visibleWeekOffset)
+        .tabViewStyle(.page(indexDisplayMode: .never))
         .frame(height: 52)
         .onChange(of: visibleWeekOffset) { oldValue, newValue in
-            guard oldValue != newValue, newValue != nil else { return }
+            guard oldValue != newValue else { return }
             commitVisibleWeek()
             UISelectionFeedbackGenerator().selectionChanged()
         }
@@ -2889,11 +3509,7 @@ private struct ReconWeekHeader: View {
         let isSelected = Calendar.current.isDate(day, inSameDayAs: selectedDate)
         let isToday = Calendar.current.isDateInToday(day)
         let isCurrentMonth = Calendar.current.isDate(day, equalTo: displayedMonthStart, toGranularity: .month)
-        let hasWorkout = ReconPlanCalendar.isTrainingDay(
-            day,
-            weekdays: trainingWeekdays,
-            startingOn: planStartDate
-        )
+        let hasWorkout = workoutIntensity(for: day) != nil
 
         return Button {
             selectedDate = Calendar.current.startOfDay(for: day)
@@ -2992,7 +3608,6 @@ private struct ReconWeekHeader: View {
     }
 
     private func commitVisibleWeek() {
-        guard let visibleWeekOffset else { return }
         selectMatchingDay(inWeekAt: visibleWeekOffset)
     }
 
@@ -3012,12 +3627,19 @@ private struct ReconWeekHeader: View {
     /// Scores the generated session directly. This stays accurate to the plan without rebuilding
     /// an entire workout prescription for every off-screen calendar cell during a drag.
     private func workoutIntensity(for day: Date) -> Double? {
+        if let program {
+            if let scheduled = WorkoutPlanner.scheduledProgramSession(for: day, program: program, profile: profileSnapshot) {
+                return Self.workoutIntensity(for: scheduled.session.exercises)
+            }
+            return program.externalActivity(on: PlanCalendarDay.string(day)) == nil ? nil : 0.4
+        }
         let weekday = Calendar.current.component(.weekday, from: day)
-        return ReconPlanCalendar.isTrainingDay(
+        guard ReconPlanCalendar.isTrainingDay(
             day,
             weekdays: trainingWeekdays,
             startingOn: planStartDate
-        ) ? workoutIntensities[weekday] ?? 0.46 : nil
+        ) else { return nil }
+        return workoutIntensities[weekday] ?? 0.46
     }
 
     private static func makeWorkoutIntensities(
@@ -3027,7 +3649,7 @@ private struct ReconWeekHeader: View {
         guard let program, !program.sessions.isEmpty else {
             return Dictionary(uniqueKeysWithValues: trainingWeekdays.map { ($0, 0.46) })
         }
-        let orderedWeekdays = program.trainingWeekdays.sorted { lhs, rhs in
+        let orderedWeekdays = trainingWeekdays.sorted { lhs, rhs in
             (lhs == 1 ? 7 : lhs - 1) < (rhs == 1 ? 7 : rhs - 1)
         }
 
@@ -3279,11 +3901,18 @@ private struct PlanWeekCard: View {
 
     private var endDate: Date { Calendar.current.date(byAdding: .day, value: 6, to: startDate) ?? startDate }
     private var trainingDates: [Date] {
-        let weekdays = WorkoutPlanner.resolvedTrainingWeekdays(profile: profile, program: program)
-        return ReconPlanCalendar.daysInWeek(containing: startDate).filter {
-            ReconPlanCalendar.isTrainingDay($0, weekdays: weekdays, startingOn: profile.planStartDate)
+        if let program, program.hasFixedDates {
+            return (0..<7).compactMap { Calendar.current.date(byAdding: .day, value: $0, to: startDate) }
+                .filter { day in
+                    let key = PlanCalendarDay.string(day)
+                    return program.fixedSession(on: key) != nil || program.externalActivity(on: key) != nil
+                }
         }
+        return (0..<7).compactMap { Calendar.current.date(byAdding: .day, value: $0, to: startDate) }
+            .filter { WorkoutPlanner.hasPlannedSession(on: $0, profile: profile, program: program) }
     }
+
+    private var block: GeneratedProgramBlock? { program?.block(forWeek: week) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -3291,8 +3920,16 @@ private struct PlanWeekCard: View {
                 .font(.system(size: 10, weight: .black))
                 .foregroundStyle(ReconMainChrome.secondary)
                 .textCase(.uppercase)
-            Text("Week \(week)")
-                .font(.system(size: 21, weight: .bold))
+            HStack(alignment: .firstTextBaseline) {
+                Text("Week \(week)")
+                    .font(.system(size: 21, weight: .bold))
+                Spacer()
+                if let block {
+                    Text(block.title.uppercased())
+                        .font(.system(size: 9, weight: .black))
+                        .foregroundStyle(block.isRecovery ? ReconTheme.success : ReconTheme.accentBright)
+                }
+            }
 
             HStack(spacing: 8) {
                 ForEach(trainingDates, id: \.self) { date in
@@ -3302,15 +3939,22 @@ private struct PlanWeekCard: View {
                 }
             }
 
-            Text("Total Workouts: \(trainingDates.count)")
+            Text(program?.hasFixedDates == true ? "Planned sessions: \(trainingDates.count)" : "Total Workouts: \(trainingDates.count)")
                 .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(ReconMainChrome.secondary)
+
+            if let block {
+                Text(block.doseSummary)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(ReconMainChrome.secondary)
+            }
 
             ForEach(Array(trainingDates.enumerated()), id: \.offset) { index, date in
                 Button { openWorkout(date) } label: {
                     HStack(spacing: 12) {
                         RoundedRectangle(cornerRadius: 4)
-                            .fill(ReconTheme.accent)
+                            .fill(program?.externalActivity(on: PlanCalendarDay.string(date)) == nil
+                                  ? ReconTheme.accent : ReconMainChrome.cardio)
                             .frame(width: 16, height: 16)
                         Text(date.formatted(.dateTime.weekday(.abbreviated)))
                             .foregroundStyle(ReconMainChrome.secondary)
@@ -3338,9 +3982,20 @@ private struct PlanWeekCard: View {
     }
 
     private func sessionTitle(_ index: Int, on date: Date) -> String {
-        guard let sessions = program?.sessions, !sessions.isEmpty else {
+        guard let program else {
             return WorkoutPlanner.prescription(for: date, profile: profile).title
         }
+        if program.hasFixedDates {
+            let key = PlanCalendarDay.string(date)
+            let gym = program.fixedSession(on: key)?.title
+            let outside = program.externalActivity(on: key)?.title
+            if let gym, let outside { return "\(gym) + \(outside)" }
+            return gym ?? outside ?? "Rest"
+        }
+        // Titles do not depend on projected loads; don't calculate a whole training
+        // week for each label while the plan list scrolls.
+        let sessions = program.block(forWeek: week)?.sessions ?? program.sessions
+        guard !sessions.isEmpty else { return WorkoutPlanner.prescription(for: date, profile: profile).title }
         return sessions[index % sessions.count].title
     }
 
@@ -3385,6 +4040,11 @@ private enum ReconPlanCalendar {
         let daysFromMonday = (weekday + 5) % 7
         let monday = calendar.date(byAdding: .day, value: -daysFromMonday, to: calendar.startOfDay(for: date)) ?? date
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: monday) }
+    }
+
+    static func nextWeekStart(from date: Date = .now) -> Date {
+        let monday = daysInWeek(containing: date).first ?? date
+        return Calendar.current.date(byAdding: .day, value: 7, to: monday) ?? date
     }
 
     static func weekNumber(for date: Date, start: Date) -> Int {

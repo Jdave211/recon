@@ -1,0 +1,60 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 3000,
+      "carbsGrams" : 439,
+      "fatGrams" : 75,
+      "proteinGrams" : 142
+    },
+    "bmrCalories" : 1756,
+    "effectiveWeeks" : 18,
+    "guidance" : [
+      "Aim for 142g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 75g fat and 439g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 3000 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "This is an intensified timeline. Keep sleep, steps, and weigh-ins consistent before cutting calories further.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 2722,
+    "restDay" : {
+      "calories" : 2625,
+      "carbsGrams" : 352,
+      "fatGrams" : 72,
+      "proteinGrams" : 142
+    },
+    "safetyStatus" : "intensified",
+    "summary" : "Starting estimate: about 18 weeks at the prescribed calories. Reassess after 14 days of reliable logs. +278 kcal from estimated maintenance, about 0.6 lb\/week of scale gain.",
+    "trainingDay" : {
+      "calories" : 3150,
+      "carbsGrams" : 476,
+      "fatGrams" : 75,
+      "proteinGrams" : 142
+    },
+    "weeklyWeightChangePounds" : 0.55600000000000005
+  },
+  "sample" : {
+    "age" : 28,
+    "equipment" : [
+      "fullGym"
+    ],
+    "equipmentDescription" : "Full gym",
+    "experience" : "intermediate",
+    "focus" : {
+      "arms" : "prioritize",
+      "chest" : "highPriority"
+    },
+    "goal" : "bulk",
+    "heightInches" : 72,
+    "minutesPerSession" : 45,
+    "reportedRecency" : "currentlyLifting",
+    "requestedWeeks" : 18,
+    "resolvedWeeks" : 18,
+    "sex" : "male",
+    "targetPounds" : 175,
+    "title" : "Bulk · 5 days · Intermediate",
+    "trainingDays" : 5,
+    "weightPounds" : 165,
+    "withLoggedHistory" : false
+  }
+}

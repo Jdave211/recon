@@ -2,6 +2,32 @@ import XCTest
 @testable import Recon
 
 final class WorkoutPlannerTests: XCTestCase {
+    func testWorkoutSequenceAlternatesSetsAndRestWithoutATrailingRest() {
+        let item = WorkoutItem(id: "press", title: "Press", detail: "", category: "Strength", estimatedMinutes: 5,
+            prescribedSets: 2, minimumReps: 8, maximumReps: 8, restSeconds: 90)
+        var second = item
+        second.id = "row"
+        second.prescribedSets = 1
+        let sequence = WorkoutSessionSequence.steps(for: [item, second])
+        XCTAssertEqual(sequence.map(\.kind), [.set(0), .rest(90), .set(1), .rest(90), .set(0)])
+        XCTAssertEqual(sequence.map(\.itemID), ["press", "press", "press", "press", "row"])
+        XCTAssertEqual(Set(sequence.map(\.id)).count, sequence.count)
+        XCTAssertTrue(WorkoutSessionSequence.steps(for: []).isEmpty)
+    }
+
+    func testRestCheckpointUsesWallClockAndCanPauseAndResume() throws {
+        let start = Date(timeIntervalSince1970: 1_000)
+        var rest = WorkoutRestCheckpoint(afterStepID: "press-set-0", endsAt: start.addingTimeInterval(90))
+        XCTAssertEqual(rest.remaining(at: start.addingTimeInterval(35)), 55)
+        rest.togglePause(at: start.addingTimeInterval(35))
+        XCTAssertEqual(rest.remaining(at: start.addingTimeInterval(200)), 55)
+        let reloaded = try JSONDecoder().decode(WorkoutRestCheckpoint.self, from: JSONEncoder().encode(rest))
+        XCTAssertEqual(reloaded, rest)
+        rest.togglePause(at: start.addingTimeInterval(200))
+        XCTAssertEqual(rest.remaining(at: start.addingTimeInterval(220)), 35)
+        XCTAssertEqual(rest.remaining(at: start.addingTimeInterval(300)), 0)
+    }
+
     func testDifficultyChangesDemandWithoutDeclaringExperience() {
         XCTAssertEqual(GoalPaceDifficulty.easy.trainingDemand.recommendedStrengthDays, 2)
         XCTAssertEqual(GoalPaceDifficulty.medium.trainingDemand.recommendedStrengthDays, 3)
@@ -13,7 +39,7 @@ final class WorkoutPlannerTests: XCTestCase {
         )
     }
 
-    func testDifficultyChangesGeneratedTrainingDemand() {
+    func testDietDifficultyDoesNotIncreaseTrainingCapacity() {
         var profile = ProfileSnapshot.preview
         profile.experience = .intermediate
         profile.preferredTrainingWeekdays = []
@@ -24,11 +50,9 @@ final class WorkoutPlannerTests: XCTestCase {
         profile.paceDifficulty = .elite
         let intense = WorkoutPlanner.recommendedTrainingPlan(for: profile)
 
-        XCTAssertEqual(easy.gymWeekdays.count, 2)
-        XCTAssertEqual(easy.sessionMinutes, 45)
-        XCTAssertEqual(intense.gymWeekdays.count, 4)
-        XCTAssertEqual(intense.sessionMinutes, 60)
-        XCTAssertGreaterThan(intense.targetWeeklySetsPerMuscle, easy.targetWeeklySetsPerMuscle)
+        XCTAssertEqual(easy.gymWeekdays, intense.gymWeekdays)
+        XCTAssertEqual(easy.sessionMinutes, intense.sessionMinutes)
+        XCTAssertLessThanOrEqual(intense.targetWeeklySetsPerMuscle, easy.targetWeeklySetsPerMuscle)
     }
 
     func testTrainingDemandAdaptsToFocusAndPreferredMovement() {
@@ -129,7 +153,7 @@ final class WorkoutPlannerTests: XCTestCase {
         let prescription = WorkoutPlanner.prescription(profile: profile)
 
         XCTAssertTrue(prescription.focus.contains("Week"))
-        XCTAssertGreaterThanOrEqual(prescription.dailyStepTarget, 8_500)
+        XCTAssertLessThanOrEqual(prescription.dailyStepTarget, 8_000)
         XCTAssertTrue(prescription.items.contains { $0.id == "steps" })
     }
 
@@ -168,7 +192,7 @@ final class WorkoutPlannerTests: XCTestCase {
 
         let recommendation = WorkoutPlanner.recommendedTrainingPlan(for: profile)
 
-        XCTAssertEqual(recommendation.gymWeekdays.count, 3)
+        XCTAssertEqual(recommendation.gymWeekdays.count, 2)
         XCTAssertEqual(recommendation.sessionMinutes, 45)
     }
 
@@ -403,7 +427,8 @@ final class WorkoutPlannerTests: XCTestCase {
         profile.preferredTrainingWeekdays = [DateHelpers.weekday(for: .now)]
         let original = WorkoutPlanner.prescription(profile: profile)
         let item = try XCTUnwrap(original.items.first(where: \.supportsSetLogging))
-        let replacement = try XCTUnwrap(ExerciseCatalogService.substitutions(for: item, profile: profile).first)
+        let replacement = try XCTUnwrap(WorkoutSubstitutionEngine.alternatives(for: item, in: original.items,
+            profile: profile, equipment: .gym).first?.exercise)
 
         let updated = WorkoutPlanner.prescription(
             profile: profile,
@@ -412,6 +437,65 @@ final class WorkoutPlannerTests: XCTestCase {
 
         XCTAssertTrue(updated.items.contains { $0.id == replacement.id })
         XCTAssertFalse(updated.items.contains { $0.id == item.id })
+    }
+
+    @MainActor
+    func testFixedDatePlanKeepsGymLoadsAndExternalRunOnExactDays() throws {
+        let json = #"""
+        {
+          "schemaVersion": 1,
+          "title": "Run and lift",
+          "startDate": "2026-10-25",
+          "endDate": "2026-10-31",
+          "timeZone": "America/Regina",
+          "sessionMinutes": 50,
+          "workouts": [{
+            "date": "2026-10-25", "title": "Chest day",
+            "exercises": [{
+              "catalogExerciseID": "Dumbbell_Bench_Press", "title": "Flat press",
+              "sets": 2, "reps": 10, "loadPounds": 20,
+              "loadBasis": "perHand", "loadDescription": "20 lb per hand"
+            }]
+          }],
+          "runs": [{
+            "date": "2026-10-26", "title": "4 km easy run",
+            "distanceKm": 4, "readOnly": true
+          }]
+        }
+        """#
+        let program = try FixedDatePlanImporter.program(from: Data(json.utf8), profileID: UUID())
+        XCTAssertTrue(program.hasFixedDates)
+        XCTAssertEqual(program.sessions(forWeek: 1).first?.exercises.first?.startingLoadsPounds?["Dumbbell_Bench_Press"], 20)
+
+        let zone = try XCTUnwrap(TimeZone(identifier: "America/Regina"))
+        let gymDay = try XCTUnwrap(PlanCalendarDay.date("2026-10-25", in: zone))
+        let runDay = try XCTUnwrap(PlanCalendarDay.date("2026-10-26", in: zone))
+        let restDay = try XCTUnwrap(PlanCalendarDay.date("2026-10-27", in: zone))
+        let profile = ProfileSnapshot.preview
+        let gym = WorkoutPlanner.prescription(for: gymDay, profile: profile, program: program)
+        let run = WorkoutPlanner.prescription(for: runDay, profile: profile, program: program)
+        let rest = WorkoutPlanner.prescription(for: restDay, profile: profile, program: program)
+
+        XCTAssertEqual(gym.title, "Chest day")
+        XCTAssertEqual(gym.items.filter(\.supportsSetLogging).count, 1)
+        XCTAssertEqual(gym.plannedSessionMinutes, 50)
+        XCTAssertEqual(run.title, "4 km easy run")
+        XCTAssertTrue(run.items.contains { $0.category == "Cardio" })
+        XCTAssertFalse(rest.items.contains { $0.supportsSetLogging })
+        XCTAssertFalse(rest.items.contains { $0.category == "Cardio" })
+
+        let reloadedBlocks = try JSONDecoder().decode(
+            [GeneratedProgramBlock].self,
+            from: JSONEncoder().encode(program.blocks)
+        )
+        XCTAssertEqual(reloadedBlocks, program.blocks)
+
+        let sameDayJSON = json.replacingOccurrences(of: "\"date\": \"2026-10-26\"", with: "\"date\": \"2026-10-25\"")
+        let combinedProgram = try FixedDatePlanImporter.program(from: Data(sameDayJSON.utf8), profileID: UUID())
+        let combined = WorkoutPlanner.prescription(for: gymDay, profile: profile, program: combinedProgram)
+        XCTAssertEqual(combined.items.filter(\.supportsSetLogging).count, 1)
+        XCTAssertEqual(combined.items.filter { $0.category == "Cardio" }.count, 1)
+        XCTAssertEqual(combined.plannedSessionMinutes, 95)
     }
 
     private func date(weekday: Int) -> Date {

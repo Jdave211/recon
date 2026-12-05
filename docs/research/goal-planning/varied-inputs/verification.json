@@ -1,0 +1,8 @@
+{
+  "supportedLiveSamples": 6,
+  "prescriptionsAudited": 1651,
+  "nutritionAndFrequencyTestsPassed": 37,
+  "galleryEveryWeekRegressionPassed": true,
+  "sixDayBoundary": "unsupported; generated 3 rather than 6; excluded from pass count",
+  "gallerySHA256": "6d405dbf51fa0e65cb59d071935ee60f1418f81d5bd88341f1f3a000d4f74742"
+}

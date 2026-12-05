@@ -1,0 +1,2428 @@
+{
+  "blocks" : [
+    {
+      "focus" : "Accumulate balanced muscle-building work with deliberate variation. Start with clean reps and room to recover.",
+      "id" : "hypertrophyBuilder-block-1",
+      "isRecovery" : false,
+      "kind" : "onRamp",
+      "sessionMinutes" : 30,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Pushups",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Pushups" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 31
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors a stable, repeatable press that permits eight clean reps and straightforward progression.",
+              "slotID" : "hypertrophyBuilder-upper-0-bench",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0,
+                "Pushups" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Pushups"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors adjustable difficulty, full back involvement and reliable technique within a short work period.",
+              "slotID" : "hypertrophyBuilder-upper-1-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Inverted Row"
+            },
+            {
+              "catalogExerciseID" : "Push-Ups_With_Feet_Elevated",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Clock_Push-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 20
+                },
+                "Decline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 24
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Push-Ups_With_Feet_Elevated" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.2,
+                  "maximumGainPercent" : 23
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "An elevated pressing angle and stable execution best increase shoulder involvement without excessive complexity.",
+              "slotID" : "hypertrophyBuilder-upper-2-ohp",
+              "startingLoadsPounds" : {
+                "Clock_Push-Up" : 0,
+                "Decline_Push-Up" : 0,
+                "Push-Up_Wide" : 0,
+                "Push-Ups_With_Feet_Elevated" : 0
+              },
+              "substitutionIDs" : [
+                "Decline_Push-Up",
+                "Push-Up_Wide",
+                "Clock_Push-Up"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Push-Ups With Feet Elevated"
+            },
+            {
+              "catalogExerciseID" : "Band_Assisted_Pull-Up",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Band_Assisted_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 27
+                },
+                "Chin-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.8,
+                  "maximumGainPercent" : 18
+                },
+                "Pullups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.7,
+                  "maximumGainPercent" : 17
+                },
+                "Scapular_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 22
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten controlled reps require scalable assistance while preserving meaningful lat and elbow-flexor work.",
+              "slotID" : "hypertrophyBuilder-upper-3-pulldown",
+              "startingLoadsPounds" : {
+                "Band_Assisted_Pull-Up" : 0,
+                "Chin-Up" : 0,
+                "Pullups" : 0,
+                "Scapular_Pull-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Scapular_Pull-Up",
+                "Chin-Up",
+                "Pullups"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Band Assisted Pull-Up"
+            }
+          ],
+          "id" : "hypertrophyBuilder-upper",
+          "title" : "Upper"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Bodyweight_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 35
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A simple squat pattern supports safe practice, balanced leg development and glute-focused progression.",
+              "slotID" : "hypertrophyBuilder-lower-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Bodyweight Squat"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The hinge slot needs controlled unilateral hip extension that directly trains glutes and hamstrings.",
+              "slotID" : "hypertrophyBuilder-lower-1-rdl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Walking_Lunge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 6,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Walking_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "This slot rewards stable single-leg work with strong quadriceps and glute overlap at ten reps.",
+              "slotID" : "hypertrophyBuilder-lower-2-bulgarian",
+              "startingLoadsPounds" : {
+                "Bodyweight_Walking_Lunge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Bodyweight Walking Lunge"
+            },
+            {
+              "catalogExerciseID" : "Seated_Band_Hamstring_Curl",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Seated_Band_Hamstring_Curl" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 14,
+              "minimumReps" : 14,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "support",
+              "selectionReason" : "Direct knee flexion complements the hip-dominant work and provides focused hamstring training.",
+              "slotID" : "hypertrophyBuilder-lower-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Seated_Band_Hamstring_Curl" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Seated Band Hamstring Curl"
+            }
+          ],
+          "id" : "hypertrophyBuilder-lower",
+          "title" : "Lower"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating the simple hinge pattern improves novice practice while reinforcing weekly glute and hamstring work.",
+              "slotID" : "hypertrophyBuilder-full-0-hinge",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Step-up_with_Knee_Raise",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 6,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Step-up_with_Knee_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A glute-biased single-leg pattern adds useful weekly variation while retaining quadriceps involvement.",
+              "slotID" : "hypertrophyBuilder-full-1-leg-press",
+              "startingLoadsPounds" : {
+                "Step-up_with_Knee_Raise" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Step-up with Knee Raise"
+            },
+            {
+              "catalogExerciseID" : "Incline_Push-Up_Medium",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Medium" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A scalable press best suits ten reps, shoulder emphasis and recovery after the earlier upper-body session.",
+              "slotID" : "hypertrophyBuilder-full-2-incline-db",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Medium" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Incline Push-Up Medium"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controllable body angle supports ten clean pulling reps and balanced weekly middle-back and lat work.",
+              "slotID" : "hypertrophyBuilder-full-3-cable-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Inverted Row"
+            }
+          ],
+          "id" : "hypertrophyBuilder-full",
+          "title" : "Full Body"
+        }
+      ],
+      "title" : "Establish",
+      "weekEnd" : 3,
+      "weekStart" : 1
+    },
+    {
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "hypertrophyBuilder-block-2",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "sessionMinutes" : 30,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Pushups",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Pushups" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 31
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors a stable, repeatable press that permits eight clean reps and straightforward progression.",
+              "slotID" : "hypertrophyBuilder-upper-0-bench",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0,
+                "Pushups" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Pushups"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors adjustable difficulty, full back involvement and reliable technique within a short work period.",
+              "slotID" : "hypertrophyBuilder-upper-1-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Inverted Row"
+            },
+            {
+              "catalogExerciseID" : "Push-Ups_With_Feet_Elevated",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Clock_Push-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 20
+                },
+                "Decline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 24
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Push-Ups_With_Feet_Elevated" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.2,
+                  "maximumGainPercent" : 23
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "An elevated pressing angle and stable execution best increase shoulder involvement without excessive complexity.",
+              "slotID" : "hypertrophyBuilder-upper-2-ohp",
+              "startingLoadsPounds" : {
+                "Clock_Push-Up" : 0,
+                "Decline_Push-Up" : 0,
+                "Push-Up_Wide" : 0,
+                "Push-Ups_With_Feet_Elevated" : 0
+              },
+              "substitutionIDs" : [
+                "Decline_Push-Up",
+                "Push-Up_Wide",
+                "Clock_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Push-Ups With Feet Elevated"
+            },
+            {
+              "catalogExerciseID" : "Scapular_Pull-Up",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Band_Assisted_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 27
+                },
+                "Chin-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.8,
+                  "maximumGainPercent" : 18
+                },
+                "Pullups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.7,
+                  "maximumGainPercent" : 17
+                },
+                "Scapular_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 22
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten controlled reps require scalable assistance while preserving meaningful lat and elbow-flexor work.",
+              "slotID" : "hypertrophyBuilder-upper-3-pulldown",
+              "startingLoadsPounds" : {
+                "Band_Assisted_Pull-Up" : 0,
+                "Chin-Up" : 0,
+                "Pullups" : 0,
+                "Scapular_Pull-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Band_Assisted_Pull-Up",
+                "Chin-Up",
+                "Pullups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Scapular Pull-Up"
+            }
+          ],
+          "id" : "hypertrophyBuilder-upper",
+          "title" : "Upper"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Bodyweight_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 35
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A simple squat pattern supports safe practice, balanced leg development and glute-focused progression.",
+              "slotID" : "hypertrophyBuilder-lower-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Squat"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The hinge slot needs controlled unilateral hip extension that directly trains glutes and hamstrings.",
+              "slotID" : "hypertrophyBuilder-lower-1-rdl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Walking_Lunge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Walking_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "This slot rewards stable single-leg work with strong quadriceps and glute overlap at ten reps.",
+              "slotID" : "hypertrophyBuilder-lower-2-bulgarian",
+              "startingLoadsPounds" : {
+                "Bodyweight_Walking_Lunge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Walking Lunge"
+            },
+            {
+              "catalogExerciseID" : "Seated_Band_Hamstring_Curl",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Seated_Band_Hamstring_Curl" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "support",
+              "selectionReason" : "Direct knee flexion complements the hip-dominant work and provides focused hamstring training.",
+              "slotID" : "hypertrophyBuilder-lower-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Seated_Band_Hamstring_Curl" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Seated Band Hamstring Curl"
+            }
+          ],
+          "id" : "hypertrophyBuilder-lower",
+          "title" : "Lower"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating the simple hinge pattern improves novice practice while reinforcing weekly glute and hamstring work.",
+              "slotID" : "hypertrophyBuilder-full-0-hinge",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Step-up_with_Knee_Raise",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Step-up_with_Knee_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A glute-biased single-leg pattern adds useful weekly variation while retaining quadriceps involvement.",
+              "slotID" : "hypertrophyBuilder-full-1-leg-press",
+              "startingLoadsPounds" : {
+                "Step-up_with_Knee_Raise" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Step-up with Knee Raise"
+            },
+            {
+              "catalogExerciseID" : "Incline_Push-Up",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Medium" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A scalable press best suits ten reps, shoulder emphasis and recovery after the earlier upper-body session.",
+              "slotID" : "hypertrophyBuilder-full-2-incline-db",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Medium" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up_Medium",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Incline Push-Up"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Mid_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controllable body angle supports ten clean pulling reps and balanced weekly middle-back and lat work.",
+              "slotID" : "hypertrophyBuilder-full-3-cable-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Inverted_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Mid Row"
+            }
+          ],
+          "id" : "hypertrophyBuilder-full",
+          "title" : "Full Body"
+        }
+      ],
+      "title" : "Build",
+      "weekEnd" : 7,
+      "weekStart" : 4
+    },
+    {
+      "focus" : "Apply the foundation with harder targets and purposeful support variation.",
+      "id" : "hypertrophyBuilder-block-3",
+      "isRecovery" : false,
+      "kind" : "realization",
+      "sessionMinutes" : 30,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Pushups",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Pushups" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 31
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors a stable, repeatable press that permits eight clean reps and straightforward progression.",
+              "slotID" : "hypertrophyBuilder-upper-0-bench",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0,
+                "Pushups" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Pushups"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors adjustable difficulty, full back involvement and reliable technique within a short work period.",
+              "slotID" : "hypertrophyBuilder-upper-1-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Inverted Row"
+            },
+            {
+              "catalogExerciseID" : "Push-Ups_With_Feet_Elevated",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Clock_Push-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 20
+                },
+                "Decline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 24
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Push-Ups_With_Feet_Elevated" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.2,
+                  "maximumGainPercent" : 23
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "An elevated pressing angle and stable execution best increase shoulder involvement without excessive complexity.",
+              "slotID" : "hypertrophyBuilder-upper-2-ohp",
+              "startingLoadsPounds" : {
+                "Clock_Push-Up" : 0,
+                "Decline_Push-Up" : 0,
+                "Push-Up_Wide" : 0,
+                "Push-Ups_With_Feet_Elevated" : 0
+              },
+              "substitutionIDs" : [
+                "Decline_Push-Up",
+                "Push-Up_Wide",
+                "Clock_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Push-Ups With Feet Elevated"
+            },
+            {
+              "catalogExerciseID" : "Chin-Up",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Band_Assisted_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 27
+                },
+                "Chin-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.8,
+                  "maximumGainPercent" : 18
+                },
+                "Pullups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.7,
+                  "maximumGainPercent" : 17
+                },
+                "Scapular_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 22
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten controlled reps require scalable assistance while preserving meaningful lat and elbow-flexor work.",
+              "slotID" : "hypertrophyBuilder-upper-3-pulldown",
+              "startingLoadsPounds" : {
+                "Band_Assisted_Pull-Up" : 0,
+                "Chin-Up" : 0,
+                "Pullups" : 0,
+                "Scapular_Pull-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Band_Assisted_Pull-Up",
+                "Scapular_Pull-Up",
+                "Pullups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Chin-Up"
+            }
+          ],
+          "id" : "hypertrophyBuilder-upper",
+          "title" : "Upper"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Bodyweight_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 35
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A simple squat pattern supports safe practice, balanced leg development and glute-focused progression.",
+              "slotID" : "hypertrophyBuilder-lower-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Squat"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The hinge slot needs controlled unilateral hip extension that directly trains glutes and hamstrings.",
+              "slotID" : "hypertrophyBuilder-lower-1-rdl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Walking_Lunge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Walking_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "This slot rewards stable single-leg work with strong quadriceps and glute overlap at ten reps.",
+              "slotID" : "hypertrophyBuilder-lower-2-bulgarian",
+              "startingLoadsPounds" : {
+                "Bodyweight_Walking_Lunge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Walking Lunge"
+            },
+            {
+              "catalogExerciseID" : "Seated_Band_Hamstring_Curl",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Seated_Band_Hamstring_Curl" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "support",
+              "selectionReason" : "Direct knee flexion complements the hip-dominant work and provides focused hamstring training.",
+              "slotID" : "hypertrophyBuilder-lower-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Seated_Band_Hamstring_Curl" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Seated Band Hamstring Curl"
+            }
+          ],
+          "id" : "hypertrophyBuilder-lower",
+          "title" : "Lower"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating the simple hinge pattern improves novice practice while reinforcing weekly glute and hamstring work.",
+              "slotID" : "hypertrophyBuilder-full-0-hinge",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Step-up_with_Knee_Raise",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Step-up_with_Knee_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A glute-biased single-leg pattern adds useful weekly variation while retaining quadriceps involvement.",
+              "slotID" : "hypertrophyBuilder-full-1-leg-press",
+              "startingLoadsPounds" : {
+                "Step-up_with_Knee_Raise" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Step-up with Knee Raise"
+            },
+            {
+              "catalogExerciseID" : "Incline_Push-Up_Wide",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Medium" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A scalable press best suits ten reps, shoulder emphasis and recovery after the earlier upper-body session.",
+              "slotID" : "hypertrophyBuilder-full-2-incline-db",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Medium" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up_Medium",
+                "Incline_Push-Up",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Incline Push-Up Wide"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Mid_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 9 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 9,
+              "minimumReps" : 9,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controllable body angle supports ten clean pulling reps and balanced weekly middle-back and lat work.",
+              "slotID" : "hypertrophyBuilder-full-3-cable-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Inverted_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Mid Row"
+            }
+          ],
+          "id" : "hypertrophyBuilder-full",
+          "title" : "Full Body"
+        }
+      ],
+      "title" : "Progress",
+      "weekEnd" : 11,
+      "weekStart" : 8
+    },
+    {
+      "focus" : "Make the current workload repeatable before the next progression.",
+      "id" : "hypertrophyBuilder-block-4",
+      "isRecovery" : false,
+      "kind" : "foundation",
+      "sessionMinutes" : 30,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Pushups",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Pushups" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 31
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors a stable, repeatable press that permits eight clean reps and straightforward progression.",
+              "slotID" : "hypertrophyBuilder-upper-0-bench",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0,
+                "Pushups" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Pushups"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "The anchor favors adjustable difficulty, full back involvement and reliable technique within a short work period.",
+              "slotID" : "hypertrophyBuilder-upper-1-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Inverted Row"
+            },
+            {
+              "catalogExerciseID" : "Push-Ups_With_Feet_Elevated",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Clock_Push-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 20
+                },
+                "Decline_Push-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 24
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                },
+                "Push-Ups_With_Feet_Elevated" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.2,
+                  "maximumGainPercent" : 23
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "An elevated pressing angle and stable execution best increase shoulder involvement without excessive complexity.",
+              "slotID" : "hypertrophyBuilder-upper-2-ohp",
+              "startingLoadsPounds" : {
+                "Clock_Push-Up" : 0,
+                "Decline_Push-Up" : 0,
+                "Push-Up_Wide" : 0,
+                "Push-Ups_With_Feet_Elevated" : 0
+              },
+              "substitutionIDs" : [
+                "Decline_Push-Up",
+                "Push-Up_Wide",
+                "Clock_Push-Up"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Push-Ups With Feet Elevated"
+            },
+            {
+              "catalogExerciseID" : "Band_Assisted_Pull-Up",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Band_Assisted_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 27
+                },
+                "Chin-Up" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.8,
+                  "maximumGainPercent" : 18
+                },
+                "Pullups" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.7,
+                  "maximumGainPercent" : 17
+                },
+                "Scapular_Pull-Up" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.3,
+                  "maximumGainPercent" : 22
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Ten controlled reps require scalable assistance while preserving meaningful lat and elbow-flexor work.",
+              "slotID" : "hypertrophyBuilder-upper-3-pulldown",
+              "startingLoadsPounds" : {
+                "Band_Assisted_Pull-Up" : 0,
+                "Chin-Up" : 0,
+                "Pullups" : 0,
+                "Scapular_Pull-Up" : 0
+              },
+              "substitutionIDs" : [
+                "Scapular_Pull-Up",
+                "Chin-Up",
+                "Pullups"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Band Assisted Pull-Up"
+            }
+          ],
+          "id" : "hypertrophyBuilder-upper",
+          "title" : "Upper"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Bodyweight_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Squat" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 2,
+                  "maximumGainPercent" : 35
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A simple squat pattern supports safe practice, balanced leg development and glute-focused progression.",
+              "slotID" : "hypertrophyBuilder-lower-0-squat",
+              "startingLoadsPounds" : {
+                "Bodyweight_Squat" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Squat"
+            },
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "The hinge slot needs controlled unilateral hip extension that directly trains glutes and hamstrings.",
+              "slotID" : "hypertrophyBuilder-lower-1-rdl",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Bodyweight_Walking_Lunge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Walking_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 29
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "This slot rewards stable single-leg work with strong quadriceps and glute overlap at ten reps.",
+              "slotID" : "hypertrophyBuilder-lower-2-bulgarian",
+              "startingLoadsPounds" : {
+                "Bodyweight_Walking_Lunge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Bodyweight Walking Lunge"
+            },
+            {
+              "catalogExerciseID" : "Seated_Band_Hamstring_Curl",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Seated_Band_Hamstring_Curl" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 32
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 90,
+              "role" : "support",
+              "selectionReason" : "Direct knee flexion complements the hip-dominant work and provides focused hamstring training.",
+              "slotID" : "hypertrophyBuilder-lower-3-hamstring-curl",
+              "startingLoadsPounds" : {
+                "Seated_Band_Hamstring_Curl" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Seated Band Hamstring Curl"
+            }
+          ],
+          "id" : "hypertrophyBuilder-lower",
+          "title" : "Lower"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 8 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Single_Leg_Glute_Bridge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 30
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Repeating the simple hinge pattern improves novice practice while reinforcing weekly glute and hamstring work.",
+              "slotID" : "hypertrophyBuilder-full-0-hinge",
+              "startingLoadsPounds" : {
+                "Single_Leg_Glute_Bridge" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Single Leg Glute Bridge"
+            },
+            {
+              "catalogExerciseID" : "Step-up_with_Knee_Raise",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Step-up_with_Knee_Raise" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A glute-biased single-leg pattern adds useful weekly variation while retaining quadriceps involvement.",
+              "slotID" : "hypertrophyBuilder-full-1-leg-press",
+              "startingLoadsPounds" : {
+                "Step-up_with_Knee_Raise" : 0
+              },
+              "substitutionIDs" : [
+
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Step-up with Knee Raise"
+            },
+            {
+              "catalogExerciseID" : "Incline_Push-Up_Medium",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Incline_Push-Up" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.7,
+                  "maximumGainPercent" : 29
+                },
+                "Incline_Push-Up_Medium" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 1.8,
+                  "maximumGainPercent" : 30
+                },
+                "Incline_Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.5,
+                  "maximumGainPercent" : 26
+                },
+                "Push-Up_Wide" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.4,
+                  "maximumGainPercent" : 25
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A scalable press best suits ten reps, shoulder emphasis and recovery after the earlier upper-body session.",
+              "slotID" : "hypertrophyBuilder-full-2-incline-db",
+              "startingLoadsPounds" : {
+                "Incline_Push-Up" : 0,
+                "Incline_Push-Up_Medium" : 0,
+                "Incline_Push-Up_Wide" : 0,
+                "Push-Up_Wide" : 0
+              },
+              "substitutionIDs" : [
+                "Incline_Push-Up",
+                "Incline_Push-Up_Wide",
+                "Push-Up_Wide"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Incline Push-Up Medium"
+            },
+            {
+              "catalogExerciseID" : "Inverted_Row",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "bodyweight",
+              "loadForecasts" : {
+                "Bodyweight_Mid_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 1,
+                  "maximumGainPercent" : 21
+                },
+                "Inverted_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 1.6,
+                  "maximumGainPercent" : 28
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 0,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "A controllable body angle supports ten clean pulling reps and balanced weekly middle-back and lat work.",
+              "slotID" : "hypertrophyBuilder-full-3-cable-row",
+              "startingLoadsPounds" : {
+                "Bodyweight_Mid_Row" : 0,
+                "Inverted_Row" : 0
+              },
+              "substitutionIDs" : [
+                "Bodyweight_Mid_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Inverted Row"
+            }
+          ],
+          "id" : "hypertrophyBuilder-full",
+          "title" : "Full Body"
+        }
+      ],
+      "title" : "Consolidate",
+      "weekEnd" : 12,
+      "weekStart" : 12
+    }
+  ],
+  "catalogVersion" : "2026.08.15-plan-v1",
+  "createdAt" : "2026-09-10T04:37:45Z",
+  "durationWeeks" : 12,
+  "effectiveDate" : "2026-09-14T12:00:00Z",
+  "id" : "80C8D2E4-3CC0-446C-B3C2-827A57121FE4",
+  "model" : "gpt-5.6-sol",
+  "policyVersion" : 10,
+  "profileID" : "786FC890-60B0-42D3-8B02-06A167A614B6",
+  "programID" : "hypertrophyBuilder",
+  "providerRequestID" : "req_46b0338c785949a88d4533a332acc5b0",
+  "rationale" : "Build from repeatable work and logged performance. Upper \/ Lower \/ Full fits your 3 training days and 30-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 6, back 6, quads 6, hamstrings 7, glutes 8, shoulders 6. Compound assistance counts fractionally; opening and recovery weeks use less work.\n\nUpper, lower and full-body sessions provide balanced coverage, useful practice frequency and extra glute and shoulder emphasis. Novice bodyweight progress starts conservatively, then advances reps at exercise-specific rates under a modest surplus.",
+  "requestHash" : "fictional-audit",
+  "sessions" : [
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Pushups",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Incline_Push-Up" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 29
+            },
+            "Incline_Push-Up_Wide" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.5,
+              "maximumGainPercent" : 26
+            },
+            "Push-Up_Wide" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.4,
+              "maximumGainPercent" : 25
+            },
+            "Pushups" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 31
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "The anchor favors a stable, repeatable press that permits eight clean reps and straightforward progression.",
+          "slotID" : "hypertrophyBuilder-upper-0-bench",
+          "startingLoadsPounds" : {
+            "Incline_Push-Up" : 0,
+            "Incline_Push-Up_Wide" : 0,
+            "Push-Up_Wide" : 0,
+            "Pushups" : 0
+          },
+          "substitutionIDs" : [
+            "Incline_Push-Up",
+            "Incline_Push-Up_Wide",
+            "Push-Up_Wide"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Pushups"
+        },
+        {
+          "catalogExerciseID" : "Inverted_Row",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Bodyweight_Mid_Row" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1,
+              "maximumGainPercent" : 21
+            },
+            "Inverted_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 28
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "The anchor favors adjustable difficulty, full back involvement and reliable technique within a short work period.",
+          "slotID" : "hypertrophyBuilder-upper-1-row",
+          "startingLoadsPounds" : {
+            "Bodyweight_Mid_Row" : 0,
+            "Inverted_Row" : 0
+          },
+          "substitutionIDs" : [
+            "Bodyweight_Mid_Row"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Inverted Row"
+        },
+        {
+          "catalogExerciseID" : "Push-Ups_With_Feet_Elevated",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Clock_Push-Up" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1,
+              "maximumGainPercent" : 20
+            },
+            "Decline_Push-Up" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.3,
+              "maximumGainPercent" : 24
+            },
+            "Push-Up_Wide" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.4,
+              "maximumGainPercent" : 25
+            },
+            "Push-Ups_With_Feet_Elevated" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.2,
+              "maximumGainPercent" : 23
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "An elevated pressing angle and stable execution best increase shoulder involvement without excessive complexity.",
+          "slotID" : "hypertrophyBuilder-upper-2-ohp",
+          "startingLoadsPounds" : {
+            "Clock_Push-Up" : 0,
+            "Decline_Push-Up" : 0,
+            "Push-Up_Wide" : 0,
+            "Push-Ups_With_Feet_Elevated" : 0
+          },
+          "substitutionIDs" : [
+            "Decline_Push-Up",
+            "Push-Up_Wide",
+            "Clock_Push-Up"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Push-Ups With Feet Elevated"
+        },
+        {
+          "catalogExerciseID" : "Band_Assisted_Pull-Up",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Band_Assisted_Pull-Up" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.5,
+              "maximumGainPercent" : 27
+            },
+            "Chin-Up" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.8,
+              "maximumGainPercent" : 18
+            },
+            "Pullups" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.7,
+              "maximumGainPercent" : 17
+            },
+            "Scapular_Pull-Up" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.3,
+              "maximumGainPercent" : 22
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Ten controlled reps require scalable assistance while preserving meaningful lat and elbow-flexor work.",
+          "slotID" : "hypertrophyBuilder-upper-3-pulldown",
+          "startingLoadsPounds" : {
+            "Band_Assisted_Pull-Up" : 0,
+            "Chin-Up" : 0,
+            "Pullups" : 0,
+            "Scapular_Pull-Up" : 0
+          },
+          "substitutionIDs" : [
+            "Scapular_Pull-Up",
+            "Chin-Up",
+            "Pullups"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Band Assisted Pull-Up"
+        }
+      ],
+      "id" : "hypertrophyBuilder-upper",
+      "title" : "Upper"
+    },
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Bodyweight_Squat",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Bodyweight_Squat" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 2,
+              "maximumGainPercent" : 35
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "A simple squat pattern supports safe practice, balanced leg development and glute-focused progression.",
+          "slotID" : "hypertrophyBuilder-lower-0-squat",
+          "startingLoadsPounds" : {
+            "Bodyweight_Squat" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Bodyweight Squat"
+        },
+        {
+          "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Single_Leg_Glute_Bridge" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 30
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "The hinge slot needs controlled unilateral hip extension that directly trains glutes and hamstrings.",
+          "slotID" : "hypertrophyBuilder-lower-1-rdl",
+          "startingLoadsPounds" : {
+            "Single_Leg_Glute_Bridge" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Single Leg Glute Bridge"
+        },
+        {
+          "catalogExerciseID" : "Bodyweight_Walking_Lunge",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 6,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Bodyweight_Walking_Lunge" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 29
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "This slot rewards stable single-leg work with strong quadriceps and glute overlap at ten reps.",
+          "slotID" : "hypertrophyBuilder-lower-2-bulgarian",
+          "startingLoadsPounds" : {
+            "Bodyweight_Walking_Lunge" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Bodyweight Walking Lunge"
+        },
+        {
+          "catalogExerciseID" : "Seated_Band_Hamstring_Curl",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 14 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Seated_Band_Hamstring_Curl" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 32
+            }
+          },
+          "maximumReps" : 14,
+          "minimumReps" : 14,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 90,
+          "role" : "support",
+          "selectionReason" : "Direct knee flexion complements the hip-dominant work and provides focused hamstring training.",
+          "slotID" : "hypertrophyBuilder-lower-3-hamstring-curl",
+          "startingLoadsPounds" : {
+            "Seated_Band_Hamstring_Curl" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Seated Band Hamstring Curl"
+        }
+      ],
+      "id" : "hypertrophyBuilder-lower",
+      "title" : "Lower"
+    },
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Single_Leg_Glute_Bridge",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 10 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Single_Leg_Glute_Bridge" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 30
+            }
+          },
+          "maximumReps" : 10,
+          "minimumReps" : 10,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "Repeating the simple hinge pattern improves novice practice while reinforcing weekly glute and hamstring work.",
+          "slotID" : "hypertrophyBuilder-full-0-hinge",
+          "startingLoadsPounds" : {
+            "Single_Leg_Glute_Bridge" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Single Leg Glute Bridge"
+        },
+        {
+          "catalogExerciseID" : "Step-up_with_Knee_Raise",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 6,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Step-up_with_Knee_Raise" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.5,
+              "maximumGainPercent" : 28
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A glute-biased single-leg pattern adds useful weekly variation while retaining quadriceps involvement.",
+          "slotID" : "hypertrophyBuilder-full-1-leg-press",
+          "startingLoadsPounds" : {
+            "Step-up_with_Knee_Raise" : 0
+          },
+          "substitutionIDs" : [
+
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Step-up with Knee Raise"
+        },
+        {
+          "catalogExerciseID" : "Incline_Push-Up_Medium",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Incline_Push-Up" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.7,
+              "maximumGainPercent" : 29
+            },
+            "Incline_Push-Up_Medium" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 1.8,
+              "maximumGainPercent" : 30
+            },
+            "Incline_Push-Up_Wide" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.5,
+              "maximumGainPercent" : 26
+            },
+            "Push-Up_Wide" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.4,
+              "maximumGainPercent" : 25
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A scalable press best suits ten reps, shoulder emphasis and recovery after the earlier upper-body session.",
+          "slotID" : "hypertrophyBuilder-full-2-incline-db",
+          "startingLoadsPounds" : {
+            "Incline_Push-Up" : 0,
+            "Incline_Push-Up_Medium" : 0,
+            "Incline_Push-Up_Wide" : 0,
+            "Push-Up_Wide" : 0
+          },
+          "substitutionIDs" : [
+            "Incline_Push-Up",
+            "Incline_Push-Up_Wide",
+            "Push-Up_Wide"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Incline Push-Up Medium"
+        },
+        {
+          "catalogExerciseID" : "Inverted_Row",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 12 reps · stop with 4 reps in reserve",
+          "estimatedMinutes" : 5,
+          "loadBasis" : "bodyweight",
+          "loadForecasts" : {
+            "Bodyweight_Mid_Row" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 1,
+              "maximumGainPercent" : 21
+            },
+            "Inverted_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 1.6,
+              "maximumGainPercent" : 28
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 0,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "A controllable body angle supports ten clean pulling reps and balanced weekly middle-back and lat work.",
+          "slotID" : "hypertrophyBuilder-full-3-cable-row",
+          "startingLoadsPounds" : {
+            "Bodyweight_Mid_Row" : 0,
+            "Inverted_Row" : 0
+          },
+          "substitutionIDs" : [
+            "Bodyweight_Mid_Row"
+          ],
+          "targetRepsInReserve" : 4,
+          "title" : "Inverted Row"
+        }
+      ],
+      "id" : "hypertrophyBuilder-full",
+      "title" : "Full Body"
+    }
+  ],
+  "sourceIDs" : [
+    "acsm_resistance_2026",
+    "acsm_resistance_progression",
+    "issn_protein_exercise"
+  ],
+  "splitID" : "hypertrophyBuilder-upper-lower-full",
+  "splitName" : "Upper \/ Lower \/ Full",
+  "trainingWeekdays" : [
+    2,
+    4,
+    6
+  ]
+}

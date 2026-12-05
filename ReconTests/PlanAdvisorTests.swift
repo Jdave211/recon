@@ -929,6 +929,33 @@ final class ProgressEngineTests: XCTestCase {
         XCTAssertEqual(review?.proposedCalorieDelta, 0)
     }
 
+    func testMaintenanceReviewHoldsSteadyWeightAndCorrectsDriftInBothDirections() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.trainingGoalIntent = .liftHeavier
+        profile.planStartDate = date(-20)
+        for (observed, expected) in [(0.1, 0), (1.0, -100), (-1.0, 100)] {
+            let review = WeeklyReviewEngine.reviewIfDue(
+                snapshot: reviewSnapshot(observed: observed, target: 0, activity: 1),
+                profile: profile, reviews: [], today: today, calendar: calendar)
+            XCTAssertEqual(review?.proposedCalorieDelta, expected)
+        }
+    }
+
+    func testStrengthGoalDoesNotCompleteBecauseBodyWeightIsSteady() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.trainingGoalIntent = .liftHeavier
+        profile.planStartDate = date(-20)
+        profile.startingWeightPounds = 180
+        profile.currentWeightPounds = 180
+        profile.targetWeightPounds = 180
+        let logs = (-14...0).map { WeightLog(date: date($0), weightPounds: 180) }
+        let progress = ProgressEngine.snapshot(profile: profile, weightLogs: logs, today: today, calendar: calendar)
+        XCTAssertFalse(progress.isGoalComplete)
+        XCTAssertEqual(progress.state, .onPace)
+    }
+
     func testTooFastCutReviewAddsCaloriesConservatively() {
         var profile = ProfileSnapshot.preview
         profile.goal = .cut
@@ -1016,6 +1043,80 @@ final class ProgressEngineTests: XCTestCase {
 }
 
 final class TrainingProgressionEngineTests: XCTestCase {
+    func testOneMissedFirstWorkoutReducesTheStartingEstimate() {
+        let history = performanceHistory(reps: 3, load: 100)
+        let result = TrainingProgressionEngine.suggestion(for: testItem, sessions: Array(history.sessions.prefix(1)),
+                                                          exercises: history.exercises, sets: history.sets)
+        XCTAssertEqual(result.kind, .deload)
+        XCTAssertLessThan(result.suggestedLoadPounds ?? 100, 100)
+    }
+
+    func testWeightedZeroLogsCannotBecomeAPersonalizedBaseline() {
+        let history = performanceHistory(reps: 6, load: 0)
+        var item = testItem
+        item.startingLoadPounds = 35
+        let result = TrainingProgressionEngine.suggestion(for: item, sessions: history.sessions, exercises: history.exercises, sets: history.sets)
+        XCTAssertEqual(result.kind, .establishBaseline)
+        XCTAssertEqual(result.suggestedLoadPounds, 35)
+    }
+
+    func testHigherRepBlockReducesLoadInsteadOfReusingTheHeavyDay() {
+        let history = performanceHistory(reps: 6, load: 100)
+        var item = testItem
+        item.minimumReps = 12
+        item.maximumReps = 12
+        let result = TrainingProgressionEngine.suggestion(for: item, sessions: history.sessions, exercises: history.exercises, sets: history.sets)
+        XCTAssertEqual(result.suggestedReps, 12)
+        XCTAssertLessThan(result.suggestedLoadPounds ?? 100, 100)
+    }
+
+    func testStrengthAndVolumeDaysUseSeparateComparableHistories() {
+        let history = performanceHistory(reps: 6, load: 100)
+        var volumeItem = testItem
+        volumeItem.minimumReps = 10
+        volumeItem.maximumReps = 10
+        let volumeSession = WorkoutSessionLog(date: .distantFuture, prescriptionID: "volume", title: "Volume", completedAt: .now)
+        let volume = ExercisePerformanceLog(sessionID: volumeSession.id, item: volumeItem, itemOrder: 0)
+        volume.reportedRepsInReserve = 3
+        let volumeSets = (0..<3).map { WorkoutSetLog(exerciseLogID: volume.id, setIndex: $0, reps: 10, loadPounds: 80) }
+        let suggestion = TrainingProgressionEngine.suggestion(for: testItem, sessions: history.sessions + [volumeSession], exercises: history.exercises + [volume], sets: history.sets + volumeSets)
+        XCTAssertEqual(suggestion.kind, .addLoad)
+        XCTAssertEqual(suggestion.suggestedLoadPounds, 105)
+    }
+
+    func testPartialSetsCannotTriggerProgression() {
+        let history = performanceHistory(reps: 6, load: 100)
+        let partial = history.sets.filter { $0.setIndex == 0 }
+        XCTAssertEqual(TrainingProgressionEngine.suggestion(for: testItem, sessions: history.sessions, exercises: history.exercises, sets: partial).kind, .repeatLoad)
+    }
+
+    func testUnknownEffortDoesNotTriggerProgression() {
+        let history = performanceHistory(reps: 6, load: 100)
+        history.exercises.forEach { $0.reportedRepsInReserve = nil }
+        XCTAssertEqual(TrainingProgressionEngine.suggestion(for: testItem, sessions: history.sessions, exercises: history.exercises, sets: history.sets).kind, .repeatLoad)
+    }
+
+    func testFailureEffortDoesNotTriggerProgression() {
+        let history = performanceHistory(reps: 6, load: 100)
+        history.exercises.forEach { $0.reportedRepsInReserve = 0 }
+        XCTAssertEqual(TrainingProgressionEngine.suggestion(for: testItem, sessions: history.sessions, exercises: history.exercises, sets: history.sets).kind, .repeatLoad)
+    }
+
+    func testNewBlockCannotBorrowSuccessFromAnEasierPrescription() {
+        let history = performanceHistory(reps: 6, load: 100)
+        var nextBlock = testItem
+        nextBlock.minimumReps = 6
+        nextBlock.maximumReps = 6
+        nextBlock.prescribedSets = 4
+        XCTAssertEqual(TrainingProgressionEngine.suggestion(for: nextBlock, sessions: history.sessions, exercises: history.exercises, sets: history.sets).kind, .repeatLoad)
+    }
+
+    func testIncompleteSessionsDoNotCountAsPerformanceHistory() {
+        let history = performanceHistory(reps: 6, load: 100)
+        history.sessions.forEach { $0.completedAt = nil }
+        XCTAssertEqual(TrainingProgressionEngine.suggestion(for: testItem, sessions: history.sessions, exercises: history.exercises, sets: history.sets).kind, .establishBaseline)
+    }
+
     func testTwoTopRangeSessionsSuggestConfiguredLoadIncrease() {
         let item = testItem
         let history = performanceHistory(reps: 6, load: 100)
@@ -1069,6 +1170,8 @@ final class TrainingProgressionEngineTests: XCTestCase {
         let secondSession = WorkoutSessionLog(date: Date(timeIntervalSince1970: 1_799_600_000), prescriptionID: "upper", title: "Upper", completedAt: .now)
         let firstExercise = ExercisePerformanceLog(sessionID: firstSession.id, item: testItem, itemOrder: 0)
         let secondExercise = ExercisePerformanceLog(sessionID: secondSession.id, item: testItem, itemOrder: 0)
+        firstExercise.reportedRepsInReserve = 3
+        secondExercise.reportedRepsInReserve = 3
         let sets = [firstExercise, secondExercise].flatMap { exercise in
             (0..<3).map {
                 WorkoutSetLog(exerciseLogID: exercise.id, setIndex: $0, reps: reps, loadPounds: load)

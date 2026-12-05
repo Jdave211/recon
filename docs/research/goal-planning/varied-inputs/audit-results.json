@@ -1,0 +1,71 @@
+{
+  "passed": 6,
+  "results": [
+    {
+      "sample": "cut-two-days",
+      "weeks": 16,
+      "prescriptionsChecked": 128,
+      "maxEstimatedSessionMinutes": 30,
+      "budgetMinutes": 30,
+      "calories": 1447,
+      "proteinGrams": 144,
+      "changingSlots": 8,
+      "totalSlots": 8
+    },
+    {
+      "sample": "cut-five-days-corrected",
+      "weeks": 17,
+      "prescriptionsChecked": 425,
+      "maxEstimatedSessionMinutes": 38,
+      "budgetMinutes": 45,
+      "calories": 2340,
+      "proteinGrams": 179,
+      "changingSlots": 25,
+      "totalSlots": 25
+    },
+    {
+      "sample": "bulk-five-days",
+      "weeks": 18,
+      "prescriptionsChecked": 450,
+      "maxEstimatedSessionMinutes": 45,
+      "budgetMinutes": 45,
+      "calories": 3000,
+      "proteinGrams": 142,
+      "changingSlots": 25,
+      "totalSlots": 25
+    },
+    {
+      "sample": "muscle-two-days",
+      "weeks": 12,
+      "prescriptionsChecked": 120,
+      "maxEstimatedSessionMinutes": 45,
+      "budgetMinutes": 45,
+      "calories": 1903,
+      "proteinGrams": 125,
+      "changingSlots": 10,
+      "totalSlots": 10
+    },
+    {
+      "sample": "muscle-four-days-inferred",
+      "weeks": 12,
+      "prescriptionsChecked": 240,
+      "maxEstimatedSessionMinutes": 45,
+      "budgetMinutes": 45,
+      "calories": 2131,
+      "proteinGrams": 125,
+      "changingSlots": 20,
+      "totalSlots": 20
+    },
+    {
+      "sample": "strength-five-days",
+      "weeks": 12,
+      "prescriptionsChecked": 288,
+      "maxEstimatedSessionMinutes": 45,
+      "budgetMinutes": 60,
+      "calories": 3318,
+      "proteinGrams": 177,
+      "changingSlots": 24,
+      "totalSlots": 24
+    }
+  ]
+}

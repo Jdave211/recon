@@ -643,10 +643,11 @@ struct PlanOverviewCard: View {
                     "\(abs(plan.weeklyWeightChangePounds), specifier: "%.1f") lb/week target",
                     systemImage: plan.goal == .cut ? "arrow.down.forward.circle" : "arrow.up.forward.circle"
                 )
-                Label(
-                    "\(plan.timeline.targetWeightPounds, specifier: "%.1f") lb target by \(plan.timeline.estimatedCompletionDate, style: .date)",
-                    systemImage: "flag.checkered"
-                )
+                if plan.timeline.hasWeightChangeProjection {
+                    Label("Estimated target: \(plan.timeline.estimatedCompletionDate, style: .date)", systemImage: "flag.checkered")
+                } else {
+                    Label("Maintain intake and review training progress", systemImage: "flag.checkered")
+                }
                 Label("Review after \(plan.adjustmentWindowDays) days of weight and macro data", systemImage: "calendar.badge.clock")
                 if plan.timeline.safetyStatus != .recommended {
                     Label(plan.timeline.safetyNote, systemImage: plan.timeline.safetyStatus == .unsafe ? "xmark.octagon" : "exclamationmark.triangle")

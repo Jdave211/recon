@@ -55,7 +55,7 @@ struct WelcomeView: View {
                     Spacer(minLength: 32)
 
                     VStack(spacing: 12) {
-                        Button(action: {}) {
+                        Button { showsTour = true } label: {
                             Text("Take a quick tour")
                                 .font(.headline.weight(.semibold))
                                 .foregroundStyle(Color.black.opacity(0.72))
@@ -64,8 +64,6 @@ struct WelcomeView: View {
                                 .background(Color.white.opacity(0.76), in: Capsule())
                         }
                         .buttonStyle(.plain)
-                        .disabled(true)
-                        .accessibilityHint("Coming soon")
 
                         appleAccessButton
                     }
@@ -234,22 +232,22 @@ private struct QuickTourView: View {
         TourPage(
             scene: .plan,
             eyebrow: "PLAN",
-            title: "Cut or bulk, built around you.",
-            detail: "Your goal, target, preferred movement, and availability become one realistic plan.",
+            title: "A lifting plan that fits your week",
+            detail: "Pick your training goal, equipment, and the days you can lift.",
             actionTitle: "See today"
         ),
         TourPage(
             scene: .execute,
             eyebrow: "EXECUTE",
-            title: "Know what matters today.",
-            detail: "Strength, calories, protein, and activity stay connected in one clear path.",
+            title: "Show up and lift",
+            detail: "Open Today for the next workout. Log your sets and swap exercises if the equipment is busy.",
             actionTitle: "See progress"
         ),
         TourPage(
             scene: .adapt,
             eyebrow: "ADAPT",
-            title: "Progress changes the plan.",
-            detail: "Recon reviews what changed, what you completed, and what should happen next.",
+            title: "See how training is going",
+            detail: "Review your sessions and check-ins, then adjust your plan when your schedule changes.",
             actionTitle: "Build my plan"
         )
     ]
@@ -776,6 +774,8 @@ enum OnboardingDraftStore {
 }
 
 struct OnboardingView: View {
+    @Query(sort: \DailyActivitySummary.date) private var activitySummaries: [DailyActivitySummary]
+    private let onComplete: (() -> Void)?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var authSession: AuthSessionStore
@@ -788,7 +788,7 @@ struct OnboardingView: View {
     @State private var birthDate = Calendar.current.date(byAdding: .year, value: -28, to: .now) ?? .now
     @State private var hasSelectedBirthDate = false
     @State private var showsBirthDatePicker = false
-    @State private var liftingHistory: ConsistentLiftingHistory?
+    @State private var exerciseHabit: ExerciseHabit?
     @State private var measurementSystem: OnboardingMeasurementSystem = .us
     @State private var feet = 5
     @State private var inches = 10
@@ -796,7 +796,7 @@ struct OnboardingView: View {
     @State private var targetWeight = 195.0
     @State private var hasCustomizedTargetWeight = false
     @State private var equipment: Set<EquipmentAccess> = [.fullGym]
-    @State private var gymSessionMinutes = 60
+    @State private var gymSessionMinutes: Int?
     @State private var requestedTrainingDayCount: Int?
     @State private var availableDays = Set(1...7)
     @State private var anatomyPriorities: [MuscleRegion: AnatomyPriority] = [:]
@@ -821,6 +821,8 @@ struct OnboardingView: View {
     @State private var planGenerationInputHash: String?
     @State private var generatedProgram: GeneratedWorkoutProgram?
     @State private var generationState: LiftingPlanBuildState = .idle
+    @State private var generationTask: Task<Void, Never>?
+    @State private var showsOptionalPlanDetails = false
 
     private static let programEncoder: JSONEncoder = {
         let encoder = JSONEncoder()
@@ -834,7 +836,12 @@ struct OnboardingView: View {
         return decoder
     }()
 
-    init() {
+    init(onComplete: (() -> Void)? = nil) {
+        self.onComplete = onComplete
+        if let storedID = UserDefaults.standard.string(forKey: "recon.restartProfileID"),
+           let existingID = UUID(uuidString: storedID) {
+            _profileID = State(initialValue: existingID)
+        }
 #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         let requestedStep = arguments.firstIndex(of: "-reconOnboardingStep")
@@ -864,6 +871,13 @@ struct OnboardingView: View {
 
             if generationState.isBuilding {
                 ReconPlanGenerationLoader(preset: resolvedPreset)
+                    .safeAreaInset(edge: .bottom) {
+                        if generationTask != nil {
+                            Button("Back to plan preview") { generationTask?.cancel() }
+                                .buttonStyle(.bordered)
+                                .padding()
+                        }
+                    }
                     .transition(.opacity)
                     .zIndex(10)
             }
@@ -873,6 +887,9 @@ struct OnboardingView: View {
         .sensoryFeedback(.selection, trigger: interactionFeedback)
         .onAppear {
             restoreLiftingDraftIfNeeded()
+#if DEBUG
+            UserDefaults.standard.set("onboarding", forKey: "recon.lastPresentedRoute")
+#endif
             if let requestedDebugLiftingStep {
                 step = requestedDebugLiftingStep
             }
@@ -880,6 +897,15 @@ struct OnboardingView: View {
         .onChange(of: liftingDraft) { _, draft in
             guard hasRestoredDraft, !hasCompletedOnboarding else { return }
             LiftingOnboardingDraftStore.save(draft)
+        }
+        .task {
+#if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-reconVerifyOnboardingPlan") {
+                restoreLiftingDraftIfNeeded()
+                step = .summary
+                await buildLiftingPlan()
+            }
+#endif
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase != .active else { return }
@@ -1020,8 +1046,9 @@ struct OnboardingView: View {
     private var footerTitle: String {
         guard step == .summary else { return "Continue" }
         if generatedProgram?.requestHash == currentPlanRequestHash { return "Start my plan" }
-        if case .failed = generationState { return "Try again" }
-        return generationState.isBuilding ? "Building your plan…" : "Generate my plan"
+        if case .failed = generationState { return "Resume plan setup" }
+        if generationState.isBuilding { return "Building your plan…" }
+        return planGenerationRequestID == nil ? "Generate my plan" : "Resume plan setup"
     }
 
     @ViewBuilder
@@ -1038,7 +1065,8 @@ struct OnboardingView: View {
         case .weight: liftingWeightStep
         case .target: liftingTargetStep
         case .equipment: liftingEquipmentStep
-        case .sessionLength: liftingSessionLengthStep
+        case .activityLevel: liftingFrequencyStep
+        case .sessionLength: liftingFrequencyStep
         case .frequency: liftingFrequencyStep
         case .availability: liftingAvailabilityStep
         case .muscleFocus: liftingMuscleFocusStep
@@ -1127,7 +1155,7 @@ struct OnboardingView: View {
         .alert("Why these plans?", isPresented: $showsRecommendationInfo) {
             Button("Got it", role: .cancel) {}
         } message: {
-            Text("Recon ranks these plans using your goal, current and target weight, lifting recency, consistent training history, and coaching fit. Your training days, availability, and muscle focus refine the plan after you choose one.")
+            Text("Recon checks your equipment, session time and weekly schedule before comparing goals and training history. Your time away controls the opening ramp. Muscle and strength goals also receive different nutrition targets from a bulk.")
         }
     }
 
@@ -1141,7 +1169,7 @@ struct OnboardingView: View {
                     LiftingChoiceRow(title: option.title, isSelected: lastLifted == option) {
                         lastLifted = option
                         if option == .neverLifted {
-                            liftingHistory = .notConsistent
+                            exerciseHabit = .rarely
                         }
                         interactionFeedback += 1
                     }
@@ -1237,13 +1265,19 @@ struct OnboardingView: View {
 
     private var liftingHistoryStep: some View {
         LiftingStepLayout(
-            title: "How long have you trained consistently?",
-            subtitle: "This sets the right training track within your plan."
+            title: "How often do you lift?",
+            subtitle: "Use your recent normal, not your best-ever month. We'll start with a workload you can recover from."
         ) {
             VStack(spacing: 12) {
-                ForEach(ConsistentLiftingHistory.allCases) { option in
-                    LiftingChoiceRow(title: option.title, isSelected: liftingHistory == option) {
-                        liftingHistory = option
+                ForEach(ExerciseHabit.allCases) { option in
+                    LiftingChoiceRow(title: option.title, isSelected: exerciseHabit == option) {
+                        if exerciseHabit != option {
+                            selectedPreset = nil
+                            selectedRecommendationIndex = 0
+                            generatedProgram = nil
+                            generationState = .idle
+                        }
+                        exerciseHabit = option
                         interactionFeedback += 1
                     }
                 }
@@ -1258,7 +1292,7 @@ struct OnboardingView: View {
         ) {
             VStack(spacing: 12) {
                 LiftingChoiceRow(
-                    title: "Optimized for Pounds",
+                    title: "Pounds",
                     detail: "Example: Bench press 135 lb",
                     isSelected: measurementSystem == .us
                 ) {
@@ -1266,7 +1300,7 @@ struct OnboardingView: View {
                     interactionFeedback += 1
                 }
                 LiftingChoiceRow(
-                    title: "Optimized for Kilograms",
+                    title: "Kilograms",
                     detail: "Example: Bench press 60 kg",
                     isSelected: measurementSystem == .metric
                 ) {
@@ -1366,26 +1400,6 @@ struct OnboardingView: View {
         }
     }
 
-    private var liftingSessionLengthStep: some View {
-        LiftingStepLayout(
-            title: "How much time can you usually train?",
-            subtitle: "Choose the time you can protect most weeks. Recon will trim redundancy, not the important work."
-        ) {
-            VStack(spacing: 12) {
-                ForEach([30, 45, 60, 75], id: \.self) { minutes in
-                    LiftingChoiceRow(
-                        title: "\(minutes) Minutes",
-                        detail: sessionLengthDetail(minutes),
-                        isSelected: gymSessionMinutes == minutes
-                    ) {
-                        gymSessionMinutes = minutes
-                        interactionFeedback += 1
-                    }
-                }
-            }
-        }
-    }
-
     private var liftingFrequencyStep: some View {
         LiftingStepLayout(
             title: "How many days per week would you like to lift?",
@@ -1394,6 +1408,12 @@ struct OnboardingView: View {
             VStack(spacing: 12) {
                 ForEach(2...5, id: \.self) { count in
                     LiftingChoiceRow(title: "\(count) Days", isSelected: requestedTrainingDayCount == count) {
+                        if requestedTrainingDayCount != count {
+                            planLengthWeeks = nil
+                            showsCustomPlanLength = false
+                            generatedProgram = nil
+                            generationState = .idle
+                        }
                         requestedTrainingDayCount = count
                         if availableDays.count < count {
                             availableDays = defaultAvailableDays(for: count)
@@ -1418,11 +1438,32 @@ struct OnboardingView: View {
                 LiftingWeekdayList(selection: $availableDays) {
                     interactionFeedback += 1
                 }
+                if canAdvance {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Label("First week preview", systemImage: "calendar")
+                            .font(.headline)
+                        Text(firstWeekPreview)
+                            .font(.subheadline)
+                        Text("Exercises and starting loads are set when you build your plan.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .background(LiftingOnboardingStyle.surface, in: RoundedRectangle(cornerRadius: 14))
+                }
             }
         }
         .onAppear {
             if availableDays.isEmpty { availableDays = Set(1...7) }
         }
+    }
+
+    private var firstWeekPreview: String {
+        let calendar = Calendar.current
+        let days = (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: startDate) }
+            .filter { plannedTrainingDays.contains(calendar.component(.weekday, from: $0)) }
+        return days.map { $0.formatted(.dateTime.weekday(.wide)) }.joined(separator: " · ")
     }
 
     private var liftingMuscleFocusStep: some View {
@@ -1539,7 +1580,7 @@ struct OnboardingView: View {
                     .accessibilityLabel("About plan length")
                 }
 
-                Text("Choose how long you would like your plan to be.")
+                Text("Choose how many weeks you want to train.")
                     .font(.system(size: 15))
                     .lineSpacing(3)
                     .foregroundStyle(LiftingOnboardingStyle.secondaryText)
@@ -1563,6 +1604,9 @@ struct OnboardingView: View {
                             Text("\(weeks) Weeks")
                                 .font(.system(size: 21))
                                 .foregroundStyle(LiftingOnboardingStyle.primaryText)
+                            Text("\(plannedTrainingDays.count) workouts/week · \(weeks * plannedTrainingDays.count) planned sessions")
+                                .font(.system(size: 13))
+                                .foregroundStyle(LiftingOnboardingStyle.secondaryText)
                             if isSelected {
                                 Text(lengthOptionDescription(weeks: weeks))
                                     .font(.system(size: 15))
@@ -1650,13 +1694,13 @@ struct OnboardingView: View {
             }
         }
         .onAppear {
-            if planLengthWeeks == nil { planLengthWeeks = recommendedLength }
+            if planLengthWeeks == nil || !customPlanLengthRange.contains(planLengthWeeks ?? 0) { planLengthWeeks = recommendedLength }
             showsCustomPlanLength = planLengthWeeks.map { !lengthOptions.contains($0) } ?? false
         }
         .alert("About plan length", isPresented: $showsPlanLengthInfo) {
             Button("Got it", role: .cancel) {}
         } message: {
-            Text("Recon recommends a training block long enough to make measurable progress without pretending your finish date is fixed. You can change it later, and custom lengths stay inside the safe range for your goal.")
+            Text("Recon recommends a training block long enough to make measurable progress without pretending your finish date is fixed. Custom lengths stay between the shortest and longest options shown, and you can change the length later.")
         }
     }
 
@@ -1696,8 +1740,25 @@ struct OnboardingView: View {
                     LiftingSummaryBullet(text: anatomySummary)
                 }
 
+                DisclosureGroup("Start date, length, and muscle focus", isExpanded: $showsOptionalPlanDetails) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        DatePicker("Start date", selection: $startDate,
+                                   in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                        Stepper("\(resolvedPlanLength) weeks", value: customPlanLength,
+                                in: customPlanLengthRange)
+                        LiftingMuscleFocusGrid(priorities: $anatomyPriorities)
+                    }
+                    .padding(.top, 10)
+                }
+
+                if let generatedProgram,
+                   generatedProgram.requestHash == currentPlanRequestHash,
+                   !generatedProgram.blocks.isEmpty {
+                    LiftingProgramRoadmap(program: generatedProgram)
+                }
+
                 if case .failed(let failure) = generationState {
-                    Text(failure.localizedDescription)
+                    Text(failure.localizedDescription + " Your setup is saved on this device.")
                         .font(.subheadline)
                         .foregroundStyle(LiftingOnboardingStyle.secondaryText)
                 }
@@ -1772,10 +1833,11 @@ struct OnboardingView: View {
             sex: sex,
             birthDate: birthDate,
             hasSelectedBirthDate: hasSelectedBirthDate,
-            liftingHistory: liftingHistory,
-            exerciseHabit: nil,
+            liftingHistory: nil,
+            exerciseHabit: exerciseHabit,
             equipment: equipment,
             gymSessionMinutes: gymSessionMinutes,
+            baselineActivityLevel: nil,
             measurementSystemRaw: measurementSystem.rawValue,
             feet: feet,
             inches: inches,
@@ -1791,7 +1853,8 @@ struct OnboardingView: View {
             profileID: profileID,
             planGenerationRequestID: planGenerationRequestID,
             planGenerationInputHash: planGenerationInputHash,
-            generatedProgramData: generatedProgram.flatMap { try? Self.programEncoder.encode($0) }
+            generatedProgramData: generatedProgram.flatMap { try? Self.programEncoder.encode($0) },
+            sessionLengthIsExplicit: gymSessionMinutes != nil
         )
     }
 
@@ -1801,9 +1864,12 @@ struct OnboardingView: View {
         guard let draft = LiftingOnboardingDraftStore.load() else { return }
 
         let draftStep = LiftingOnboardingStep(rawValue: draft.stepRaw) ?? .dateOfBirth
-        let normalizedDraftStep: LiftingOnboardingStep = [.equipment, .sessionLength].contains(draftStep)
-            ? .frequency
-            : draftStep
+        let normalizedDraftStep: LiftingOnboardingStep
+        switch draftStep {
+        case .sessionLength, .activityLevel: normalizedDraftStep = .frequency
+        case .health, .muscleFocus, .startDate, .length: normalizedDraftStep = .summary
+        default: normalizedDraftStep = draftStep
+        }
         let restoredStep = requestedDebugLiftingStep ?? normalizedDraftStep
         let restoredIntent = draft.intent.flatMap { LiftingGoalIntent.onboardingChoices.contains($0) ? $0 : nil }
         step = restoredIntent == nil && restoredStep.rawValue > LiftingOnboardingStep.goal.rawValue
@@ -1815,15 +1881,17 @@ struct OnboardingView: View {
         sex = draft.sex
         birthDate = min(max(draft.birthDate, allowedBirthDates.lowerBound), allowedBirthDates.upperBound)
         hasSelectedBirthDate = draft.hasSelectedBirthDate
-        liftingHistory = draft.liftingHistory ?? draft.exerciseHabit?.liftingHistoryFallback
+        exerciseHabit = draft.exerciseHabit ?? draft.liftingHistory?.exerciseHabitFallback
         if lastLifted == .neverLifted {
-            liftingHistory = .notConsistent
-            if step == .trainingHistory { step = .recommendation }
+            exerciseHabit = .rarely
+            if step == .trainingHistory { step = .equipment }
         }
         equipment = draft.equipment.flatMap { $0.isEmpty ? nil : $0 } ?? [.fullGym]
-        gymSessionMinutes = [30, 45, 60, 75].contains(draft.gymSessionMinutes ?? 60)
-            ? draft.gymSessionMinutes ?? 60
-            : 60
+        // Older drafts wrote 60 even when the user never answered the retired question.
+        let hasExplicitLength = draft.sessionLengthIsExplicit ?? (draft.gymSessionMinutes != nil && draft.gymSessionMinutes != 60)
+        gymSessionMinutes = hasExplicitLength
+            ? draft.gymSessionMinutes.flatMap { [30, 45, 60, 75].contains($0) ? $0 : nil }
+            : nil
         measurementSystem = OnboardingMeasurementSystem(rawValue: draft.measurementSystemRaw) ?? .us
         feet = min(max(draft.feet, 4), 7)
         inches = min(max(draft.inches, 0), 11)
@@ -1877,10 +1945,11 @@ struct OnboardingView: View {
         case .recommendation: selectedPreset != nil
         case .lastLifted: lastLifted != nil
         case .gender: sex != nil
-        case .trainingHistory: liftingHistory != nil
+        case .trainingHistory: exerciseHabit != nil
         case .target: targetWeightBounds.contains(targetWeight)
         case .equipment: !equipment.isEmpty
-        case .sessionLength: [30, 45, 60, 75].contains(gymSessionMinutes)
+        case .activityLevel: requestedTrainingDayCount != nil
+        case .sessionLength: requestedTrainingDayCount != nil
         case .frequency: requestedTrainingDayCount != nil
         case .availability: availableDays.count >= (requestedTrainingDayCount ?? 1)
         case .muscleFocus: true
@@ -1896,7 +1965,11 @@ struct OnboardingView: View {
             if generatedProgram?.requestHash == currentPlanRequestHash {
                 saveLiftingProfile()
             } else {
-                Task { await buildLiftingPlan() }
+                guard generationTask == nil else { return }
+                generationTask = Task {
+                    await buildLiftingPlan()
+                    generationTask = nil
+                }
             }
             return
         }
@@ -1967,9 +2040,9 @@ struct OnboardingView: View {
         lastLifted = nil
         sex = nil
         hasSelectedBirthDate = false
-        liftingHistory = nil
+        exerciseHabit = nil
         equipment = [.fullGym]
-        gymSessionMinutes = 60
+        gymSessionMinutes = nil
         requestedTrainingDayCount = nil
         availableDays = Set(1...7)
         anatomyPriorities = [:]
@@ -1983,182 +2056,14 @@ struct OnboardingView: View {
     }
 
     private var recommendedPresets: [LiftingPlanPreset] {
-        let ranked = LiftingPlanPreset.allCases.compactMap { preset -> (preset: LiftingPlanPreset, score: Int)? in
-            guard let score = recommendationScore(for: preset) else { return nil }
-            return (preset, score)
-        }
-        .sorted { lhs, rhs in
-            if lhs.score == rhs.score {
-                return lhs.preset.title < rhs.preset.title
-            }
-            return lhs.score > rhs.score
-        }
-
-        guard let best = ranked.first else {
-            return [intent?.recommendedPresets.first ?? .foundations]
-        }
-
-        // Only show plans close enough to the best match to be credible alternatives.
-        // This naturally produces between one and three cards instead of padding the carousel.
-        let qualifyingScore = max(70, best.score - 22)
-        let matches = ranked
-            .filter { $0.score >= qualifyingScore }
-            .prefix(3)
-            .map { $0.preset }
-        return matches.isEmpty ? [best.preset] : matches
-    }
-
-    private func recommendationScore(for preset: LiftingPlanPreset) -> Int? {
-        if lastLifted == .neverLifted {
-            return switch preset {
-            case .foundations: 130
-            case .consistency: 102
-            case .machineConfidence: 90
-            default: nil
-            }
-        }
-
-        var score = max(goalFitScore(for: preset), baselineFitScore(for: preset))
-        score += bodyGoalAdjustment(for: preset)
-
-        switch lastLifted {
-        case .currentlyLifting, nil:
-            break
-        case .lessThanOneMonth:
-            if preset == .returnToLifting { score = max(score, 98) }
-            if preset == .consistency { score = max(score, 88) }
-            if preset.isAdvancedSpecialty { score -= 10 }
-        case .oneToThreeMonths:
-            if preset == .returnToLifting { score = max(score, 115) }
-            else if preset == .consistency { score = max(score, 98) }
-            else if preset == .foundations { score = max(score, 90) }
-            else { score -= 5 }
-        case .threeMonthsOrLonger:
-            if preset == .returnToLifting { score = max(score, 125) }
-            else if preset == .consistency { score = max(score, 108) }
-            else if preset == .foundations { score = max(score, 96) }
-            else { score -= 15 }
-        case .neverLifted:
-            break
-        }
-
-        switch liftingHistory {
-        case .threePlusYears:
-            if preset.isAdvancedSpecialty { score += 8 }
-            if preset == .highVolumeHypertrophy || preset == .powerbuilding { score += 6 }
-        case .oneToThreeYears:
-            if preset.isAdvancedSpecialty { score += 3 }
-            if preset == .highVolumeHypertrophy || preset == .powerbuilding { score += 2 }
-        case .lessThanOneYear:
-            if preset == .foundations { score = max(score, 88) }
-            if preset == .consistency { score = max(score, 82) }
-            if preset.isAdvancedSpecialty { score -= 12 }
-        case .notConsistent:
-            if lastLifted != .currentlyLifting, preset == .returnToLifting { score = max(score, 128) }
-            else if preset == .consistency { score = max(score, 110) }
-            else if preset == .foundations { score = max(score, 98) }
-            else { score -= 20 }
-        case nil:
-            break
-        }
-
-        return score >= 55 ? score : nil
-    }
-
-    private func goalFitScore(for preset: LiftingPlanPreset) -> Int {
-        switch intent {
-        case .cut:
-            return switch preset {
-            case .leanStrength: 100
-            case .bodyRecomp: 90
-            case .strengthBase: 72
-            case .consistency: 70
-            case .express30: 62
-            default: 0
-            }
-        case .bulk:
-            return switch preset {
-            case .controlledBuild: 100
-            case .hypertrophyBuilder: 92
-            case .highVolumeHypertrophy: 86
-            case .powerbuilding: 80
-            case .bodyRecomp: 74
-            default: 0
-            }
-        case .buildMuscle:
-            return switch preset {
-            case .hypertrophyBuilder: 100
-            case .highVolumeHypertrophy: 88
-            case .controlledBuild: 84
-            case .powerbuilding: 75
-            case .bodyRecomp: 78
-            case .lowerBodyGlutes, .upperBodyBuilder, .backWidth, .chestShouldersArms: 70
-            default: 0
-            }
-        case .liftHeavier:
-            return switch preset {
-            case .strengthBase: 100
-            case .powerbuilding: 92
-            case .squatBuilder, .benchBuilder, .deadliftBuilder: 84
-            case .pullUpProject: 76
-            case .athleticStrengthPower: 74
-            default: 0
-            }
-        case .returnToGym:
-            return switch preset {
-            case .returnToLifting: 100
-            case .consistency: 90
-            case .foundations: 80
-            case .express30: 75
-            case .machineConfidence: 70
-            default: 0
-            }
-        case .generalStrength:
-            return switch preset {
-            case .strengthBase: 100
-            case .consistency: 90
-            case .bodyRecomp: 85
-            case .strongForLife: 80
-            case .weekendStrength: 75
-            default: 0
-            }
-        case nil:
-            return switch preset {
-            case .strengthBase: 80
-            case .hypertrophyBuilder: 75
-            case .consistency: 70
-            default: 0
-            }
-        }
-    }
-
-    private func baselineFitScore(for preset: LiftingPlanPreset) -> Int {
-        switch preset {
-        case .consistency: 58
-        case .express30: 45
-        case .foundations: 42
-        case .machineConfidence: 40
-        case .returnToLifting: 38
-        case .strongForLife: 35
-        default: 0
-        }
-    }
-
-    private func bodyGoalAdjustment(for preset: LiftingPlanPreset) -> Int {
-        guard weight > 0, intent?.usesExplicitWeightTarget == true else { return 0 }
-        let changeFraction = abs(targetWeight - weight) / weight
-
-        switch intent {
-        case .cut:
-            if changeFraction < 0.04, preset == .bodyRecomp { return 8 }
-            if changeFraction >= 0.08, preset == .leanStrength { return 6 }
-        case .bulk:
-            if changeFraction < 0.04, preset == .bodyRecomp { return 6 }
-            if changeFraction >= 0.08, preset == .controlledBuild { return 6 }
-        case .buildMuscle, .liftHeavier, .returnToGym, .generalStrength, nil:
-            break
-        }
-        return 0
+        OnboardingPlanRecommendationRules.recommendations(
+            intent: intent, lastLifted: lastLifted, experience: resolvedExperience,
+            liftingHabit: exerciseHabit, weight: weight, targetWeight: targetWeight,
+            equipment: equipment,
+            sessionMinutes: gymSessionMinutes ?? OnboardingPlanRecommendationRules.suggestedSessionMinutes(
+                experience: resolvedExperience, equipment: equipment, trainingDays: requestedTrainingDayCount),
+            trainingDays: requestedTrainingDayCount
+        )
     }
 
     private var recommendationPhotoStems: [String] {
@@ -2180,46 +2085,33 @@ struct OnboardingView: View {
     private var resolvedSex: BiologicalSex { sex ?? .preferNotToSay }
 
     private var resolvedExperience: TrainingExperience {
-        switch liftingHistory {
-        case .notConsistent, .lessThanOneYear, nil:
-            return .beginner
-        case .oneToThreeYears:
-            return .intermediate
-        case .threePlusYears:
-            return .advanced
-        }
+        OnboardingPlanRecommendationRules.startingExperience(lastLifted: lastLifted, liftingHabit: exerciseHabit)
     }
 
     private var resolvedActivityLevel: ActivityLevel {
-        switch requestedTrainingDayCount {
-        case 5: .active
-        case 3, 4: .moderate
-        case 2: .light
-        default: .moderate
-        }
+        OnboardingPlanRecommendationRules.inferredActivityLevel(
+            trainingDays: plannedTrainingDays.count, sessionMinutes: resolvedGymSessionMinutes,
+            recentAverageSteps: WorkoutPlanner.adaptationContext(from: activitySummaries, on: .now).recentAverageSteps)
     }
 
     /// Plan length replaces the legacy intensity choice. Keeping this nil makes
     /// NutritionCalculator honor the user's selected `desiredTimelineWeeks`.
     private var resolvedPaceDifficulty: GoalPaceDifficulty? { nil }
 
-    private var resolvedGymSessionMinutes: Int { gymSessionMinutes }
+    private var suggestedGymSessionMinutes: Int {
+        OnboardingPlanRecommendationRules.suggestedSessionMinutes(
+            experience: resolvedExperience, equipment: equipment,
+            trainingDays: requestedTrainingDayCount, preset: selectedPreset)
+    }
+
+    private var resolvedGymSessionMinutes: Int { gymSessionMinutes ?? suggestedGymSessionMinutes }
 
     private func equipmentDetail(for option: EquipmentAccess) -> String {
         switch option {
         case .fullGym: "Barbells, machines, cables, and dumbbells"
-        case .dumbbells: "Dumbbells with a bench or floor space"
-        case .bodyweight: "Bodyweight, bands, or very limited equipment"
+        case .dumbbells: "Dumbbells and an adjustable bench"
+        case .bodyweight: "Pull-up/row bar, resistance bands, bench and floor space"
         case .cardio: "Cardio equipment"
-        }
-    }
-
-    private func sessionLengthDetail(_ minutes: Int) -> String {
-        switch minutes {
-        case 30: "Focused essentials with efficient pairings"
-        case 45: "A complete session with limited accessories"
-        case 60: "Full training with room for priority work"
-        default: "More volume, practice, and longer rest periods"
         }
     }
 
@@ -2260,7 +2152,8 @@ struct OnboardingView: View {
             gymSessionMinutes: resolvedGymSessionMinutes,
             preferredConditioning: [],
             preferredSports: [],
-            openToConditioningSuggestions: false
+            openToConditioningSuggestions: false,
+            trainingGoalIntent: intent
         )
     }
 
@@ -2276,8 +2169,24 @@ struct OnboardingView: View {
         PlanBlueprintBuilder.make(
             for: previewProfile,
             on: startDate,
-            archetype: resolvedPreset.trainingArchetype
+            programID: resolvedPreset,
+            archetype: resolvedPreset.trainingArchetype,
+            openingRampWeeks: onboardingRampWeeks,
+            liftingRecency: lastLifted?.rawValue,
+            recentLifts: StartingLoadPolicy.references(
+                sessions: (try? modelContext.fetch(FetchDescriptor<WorkoutSessionLog>())) ?? [],
+                exercises: (try? modelContext.fetch(FetchDescriptor<ExercisePerformanceLog>())) ?? [],
+                sets: (try? modelContext.fetch(FetchDescriptor<WorkoutSetLog>())) ?? [])
         )
+    }
+
+    private var onboardingRampWeeks: Int {
+        switch lastLifted {
+        case .currentlyLifting, .lessThanOneMonth: 1
+        case .oneToThreeMonths: 2
+        case .threeMonthsOrLonger, .neverLifted: 3
+        case nil: 2
+        }
     }
 
     private var currentPlanRequestHash: String? {
@@ -2296,12 +2205,12 @@ struct OnboardingView: View {
             return
         }
         switch intent {
-        case .cut, .bulk, .buildMuscle:
+        case .cut, .bulk:
             targetWeight = bounds.suggestedPounds
-        case .liftHeavier:
-            targetWeight = bounds.clamped(weight * 1.025)
-        case .returnToGym, .generalStrength, nil:
-            targetWeight = bounds.clamped(weight * 1.01)
+        case .buildMuscle:
+            targetWeight = weight * 1.025
+        case .liftHeavier, .returnToGym, .generalStrength, nil:
+            targetWeight = weight
         }
     }
 
@@ -2340,34 +2249,10 @@ struct OnboardingView: View {
                 recommendedLength + 2,
                 NutritionCalculator.timelineWeeks(for: .easy, profile: timelinePlanningProfile)
             )
-            var values = Set([faster, recommendedLength, gradual])
-            if values.count < 3 {
-                for fallback in customPlanLengthRange where fallback >= recommendedLength {
-                    values.insert(fallback)
-                    if values.count == 3 { break }
-                }
-            }
-            return values.sorted()
+            return Set([faster, recommendedLength, gradual]).sorted()
         }
 
-        switch resolvedPreset {
-        case .foundations:
-            return [6, 8, 10]
-        case .returnToLifting:
-            return [4, 6, 8]
-        case .express30:
-            return [4, 6, 8]
-        case .strengthBase, .powerbuilding, .athleticStrengthPower:
-            return [8, 12, 16]
-        case .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject,
-             .consistency, .weekendStrength, .dumbbellOnly, .homeStrength,
-             .machineConfidence, .travelStrength, .strongForLife:
-            return [6, 8, 12]
-        case .leanStrength, .controlledBuild, .hypertrophyBuilder, .bodyRecomp,
-             .highVolumeHypertrophy, .lowerBodyGlutes, .upperBodyBuilder,
-             .backWidth, .chestShouldersArms:
-            return [8, 12, 16]
-        }
+        return OnboardingPlanLengthRules.trainingOptions(preset: resolvedPreset, trainingDays: plannedTrainingDays.count)
     }
 
     private var recommendedLength: Int {
@@ -2378,21 +2263,13 @@ struct OnboardingView: View {
             )
         }
 
-        return switch resolvedPreset {
-        case .foundations: 8
-        case .returnToLifting: 6
-        case .express30: 6
-        case .strengthBase, .powerbuilding, .athleticStrengthPower: 12
-        case .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject,
-             .consistency, .weekendStrength, .dumbbellOnly, .homeStrength,
-             .machineConfidence, .travelStrength, .strongForLife: 8
-        case .controlledBuild, .hypertrophyBuilder, .leanStrength, .bodyRecomp,
-             .highVolumeHypertrophy, .lowerBodyGlutes, .upperBodyBuilder,
-             .backWidth, .chestShouldersArms: 12
-        }
+        return OnboardingPlanLengthRules.recommendedTrainingWeeks(preset: resolvedPreset, trainingDays: plannedTrainingDays.count)
     }
 
-    private var resolvedPlanLength: Int { planLengthWeeks ?? recommendedLength }
+    private var resolvedPlanLength: Int {
+        let requested = planLengthWeeks ?? recommendedLength
+        return NutritionCalculator.programWeeks(for: liftingProfile(desiredTimelineWeeks: requested, paceDifficulty: nil), requested: requested)
+    }
 
     private var minimumCustomPlanLength: Int {
         guard intent?.usesExplicitWeightTarget == true else { return 4 }
@@ -2403,28 +2280,10 @@ struct OnboardingView: View {
     }
 
     private var customPlanLengthRange: ClosedRange<Int> {
-        guard intent?.usesExplicitWeightTarget == true else {
-            return switch resolvedPreset {
-            case .foundations: 6...12
-            case .returnToLifting: 4...10
-            case .express30: 4...10
-            case .strengthBase, .powerbuilding, .athleticStrengthPower,
-                 .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject:
-                6...20
-            case .consistency, .weekendStrength, .dumbbellOnly, .homeStrength,
-                 .machineConfidence, .travelStrength, .strongForLife:
-                6...16
-            case .hypertrophyBuilder, .bodyRecomp, .highVolumeHypertrophy,
-                 .lowerBodyGlutes, .upperBodyBuilder, .backWidth, .chestShouldersArms:
-                8...24
-            case .leanStrength, .controlledBuild: 6...24
-            }
-        }
-        let upper = min(
-            max(recommendedLength + 24, 52),
-            PlanningPolicy.current.maximumRequestedTimelineWeeks
+        OnboardingPlanLengthRules.customRange(
+            options: lengthOptions,
+            recommendedLength: recommendedLength
         )
-        return minimumCustomPlanLength...max(upper, minimumCustomPlanLength)
     }
 
     private var customPlanLength: Binding<Int> {
@@ -2452,7 +2311,7 @@ struct OnboardingView: View {
         }
 
         if weeks == recommendedLength {
-            return "Recommended for your goal, recent training, and weekly availability."
+            return "Recommended for your \(plannedTrainingDays.count)-day schedule, with time to practise and review your progress."
         }
         return weeks < recommendedLength
             ? "A shorter focused training block."
@@ -2563,7 +2422,10 @@ struct OnboardingView: View {
 
     @MainActor
     private func buildLiftingPlan() async {
-        guard let hash = currentPlanRequestHash else {
+        recordPlanBuildDiagnostic("building_blueprint")
+        let blueprint = planBlueprint
+        guard let hash = try? PlanBlueprintBuilder.requestHash(profileID: profileID, blueprint: blueprint) else {
+            recordPlanBuildDiagnostic("failed", detail: "missing_request_hash")
             generationState = .failed(.invalidResult("missing request hash"))
             return
         }
@@ -2579,41 +2441,70 @@ struct OnboardingView: View {
         guard let requestID = planGenerationRequestID else { return }
 
         generationState = .building
+        persistLiftingDraft()
         do {
             let request = PlanGenerationRequest(
                 requestID: requestID,
                 profileID: profileID,
                 requestHash: hash,
-                blueprint: planBlueprint,
+                blueprint: blueprint,
                 useFallbackModel: false
             )
-            let selection = try await AIPlanServiceFactory.make(client: authSession.client).generatePlan(for: request)
+            recordPlanBuildDiagnostic("requesting", detail: hash)
+            let selection = try await AIPlanServiceFactory.make(client: authSession.client).generatePlanWithRetry(for: request)
+            try Task.checkCancellation()
+            recordPlanBuildDiagnostic("validating", detail: hash)
             let program = try WorkoutProgramValidator.materialize(
                 selection: selection,
-                blueprint: planBlueprint,
+                blueprint: blueprint,
                 profileID: profileID,
                 requestHash: hash,
                 catalog: ExerciseCatalogService.loadCatalog(),
                 effectiveDate: startDate
             )
-            try WorkoutProgramValidator.validate(program, blueprint: planBlueprint, catalog: ExerciseCatalogService.loadCatalog())
+            try WorkoutProgramValidator.validate(program, blueprint: blueprint, catalog: ExerciseCatalogService.loadCatalog())
+            guard currentPlanRequestHash == hash else {
+                recordPlanBuildDiagnostic("inputs_changed", detail: hash)
+                generationState = .idle
+                return
+            }
             generatedProgram = program
             generationState = .ready
+            recordPlanBuildDiagnostic("ready", detail: hash)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             persistLiftingDraft()
+        } catch is CancellationError {
+            recordPlanBuildDiagnostic("cancelled")
+            generationState = .idle
         } catch let failure as PlanGenerationFailure {
+            recordPlanBuildDiagnostic("failed", detail: String(describing: failure))
             generationState = .failed(failure)
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         } catch let validation as WorkoutProgramValidationError {
+            recordPlanBuildDiagnostic("validation_failed", detail: String(describing: validation))
             generationState = .failed(.invalidResult(validation.localizedDescription))
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         } catch {
+            recordPlanBuildDiagnostic("unexpected_failure", detail: String(describing: type(of: error)))
             generationState = .failed(.unknown)
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         }
     }
 
+    private func recordPlanBuildDiagnostic(_ stage: String, detail: String = "") {
+#if DEBUG
+        // Local, bounded diagnostic only: no tokens, profile attributes, or provider payloads.
+        UserDefaults.standard.set([
+            "stage": stage,
+            "detail": detail,
+            "time": ISO8601DateFormatter().string(from: .now)
+        ], forKey: "recon.lastOnboardingPlanDiagnostic")
+#endif
+    }
+
     private func saveLiftingProfile() {
+        guard !hasCompletedOnboarding else { return }
+        UserDefaults.standard.set(measurementSystem.rawValue, forKey: "recon.weightUnit")
         guard let generatedProgram,
               generatedProgram.requestHash == currentPlanRequestHash,
               generatedProgram.profileID == profileID else {
@@ -2642,7 +2533,8 @@ struct OnboardingView: View {
             gymSessionMinutes: resolvedGymSessionMinutes,
             preferredConditioning: [],
             preferredSports: [],
-            openToConditioningSuggestions: false
+            openToConditioningSuggestions: false,
+            trainingGoalIntent: intent
         )
         modelContext.insert(profile)
 
@@ -2651,8 +2543,10 @@ struct OnboardingView: View {
             modelContext.insert(WeightLog(date: startDate, weightPounds: weight))
             try modelContext.save()
             hasCompletedOnboarding = true
+            UserDefaults.standard.removeObject(forKey: "recon.restartProfileID")
             LiftingOnboardingDraftStore.clear()
             OnboardingDraftStore.clear()
+            onComplete?()
         } catch {
             modelContext.rollback()
             saveErrorMessage = error.localizedDescription
@@ -3477,7 +3371,7 @@ private struct LegacyOnboardingView: View {
                     .foregroundStyle(ReconTheme.accentBright)
                 Text(measurementSystem.formattedWeight(pounds: targetWeight))
                 Spacer()
-                Text(timelinePreview.estimatedCompletionDate.formatted(.dateTime.month(.abbreviated).day()))
+                Text(timelinePreview.hasWeightChangeProjection ? timelinePreview.estimatedCompletionDate.formatted(.dateTime.month(.abbreviated).day()) : "Review after 14 days")
                     .foregroundStyle(ReconTheme.accentBright)
             }
             .font(.title3.weight(.bold))
@@ -4116,7 +4010,8 @@ private struct LegacyOnboardingView: View {
                     blueprint: blueprint,
                     profileID: profileID,
                     requestHash: hash,
-                    catalog: ExerciseCatalogService.loadCatalog()
+                    catalog: ExerciseCatalogService.loadCatalog(),
+                    effectiveDate: previewProfile.planStartDate
                 )
                 try WorkoutProgramValidator.validate(
                     program,
@@ -4145,6 +4040,7 @@ private struct LegacyOnboardingView: View {
     }
 
     private func saveProfile() {
+        UserDefaults.standard.set(measurementSystem.rawValue, forKey: "recon.weightUnit")
         guard
             let goal,
             let sex,
@@ -5226,7 +5122,7 @@ private struct OnboardingFocusTile: View {
             }
             .background {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isSelected ? Color(red: 0.38, green: 0.025, blue: 0.045) : Color.white.opacity(0.1))
+                    .fill(isSelected ? ReconTheme.accentSoft : Color.white.opacity(0.1))
                     .offset(y: 4)
             }
         }
@@ -6445,7 +6341,7 @@ private enum LiftingOnboardingStyle {
     static let surface = Color(red: 0.15, green: 0.175, blue: 0.215)
     static let pill = Color(red: 0.22, green: 0.25, blue: 0.30)
     static let progressTrack = Color(red: 0.25, green: 0.29, blue: 0.35)
-    static let accent = Color(red: 0.90, green: 0.20, blue: 0.27)
+    static let accent = ReconTheme.accentBright
     static let primaryText = Color(red: 0.91, green: 0.93, blue: 0.97)
     static let secondaryText = Color(red: 0.80, green: 0.82, blue: 0.86)
     static let tertiaryText = Color(red: 0.49, green: 0.56, blue: 0.66)
@@ -6474,6 +6370,7 @@ private enum LiftingOnboardingStep: Int, CaseIterable, Codable {
     // Appended to preserve raw values stored by existing onboarding drafts.
     case equipment
     case sessionLength
+    case activityLevel
 
     static let journey: [Self] = [
         .dateOfBirth,
@@ -6485,13 +6382,10 @@ private enum LiftingOnboardingStep: Int, CaseIterable, Codable {
         .lastLifted,
         .gender,
         .trainingHistory,
-        .recommendation,
+        .equipment,
         .frequency,
         .availability,
-        .muscleFocus,
-        .health,
-        .startDate,
-        .length,
+        .recommendation,
         .summary
     ]
 
@@ -6502,83 +6396,7 @@ private enum LiftingOnboardingStep: Int, CaseIterable, Codable {
     }
 }
 
-private enum LiftingGoalIntent: String, CaseIterable, Identifiable, Codable {
-    case cut
-    case bulk
-    case buildMuscle
-    case liftHeavier
-    case returnToGym
-    case generalStrength
-
-    var id: String { rawValue }
-
-    static let onboardingChoices: [Self] = [
-        .cut,
-        .bulk,
-        .buildMuscle,
-        .liftHeavier
-    ]
-
-    var title: String {
-        switch self {
-        case .cut: "Cut"
-        case .bulk: "Bulk"
-        case .buildMuscle: "Build muscle"
-        case .liftHeavier: "Lift heavier"
-        case .returnToGym: "Get back in the gym"
-        case .generalStrength: "General strength"
-        }
-    }
-
-    var detail: String? {
-        switch self {
-        case .cut: "Lose fat while protecting strength"
-        case .bulk: "Gain weight at a controlled pace"
-        case .buildMuscle, .liftHeavier, .returnToGym, .generalStrength: nil
-        }
-    }
-
-    var emoji: String {
-        switch self {
-        case .cut: "✂️"
-        case .bulk: "📈"
-        case .buildMuscle: "💪"
-        case .liftHeavier: "⚡️"
-        case .returnToGym: "🔁"
-        case .generalStrength: "🫀"
-        }
-    }
-
-    var nutritionGoal: GoalType {
-        switch self {
-        case .cut: .cut
-        case .bulk, .buildMuscle, .liftHeavier, .returnToGym, .generalStrength: .bulk
-        }
-    }
-
-    var usesExplicitWeightTarget: Bool {
-        self == .cut || self == .bulk
-    }
-
-    var recommendedPresets: [LiftingPlanPreset] {
-        switch self {
-        case .cut:
-            [.leanStrength, .bodyRecomp, .strengthBase, .consistency, .express30]
-        case .bulk:
-            [.controlledBuild, .hypertrophyBuilder, .highVolumeHypertrophy, .powerbuilding, .bodyRecomp]
-        case .buildMuscle:
-            [.hypertrophyBuilder, .highVolumeHypertrophy, .lowerBodyGlutes, .upperBodyBuilder, .controlledBuild]
-        case .liftHeavier:
-            [.strengthBase, .powerbuilding, .squatBuilder, .benchBuilder, .deadliftBuilder]
-        case .returnToGym:
-            [.returnToLifting, .consistency, .foundations, .express30, .machineConfidence]
-        case .generalStrength:
-            [.consistency, .strengthBase, .bodyRecomp, .strongForLife, .weekendStrength]
-        }
-    }
-}
-
-private enum LiftingRecency: String, CaseIterable, Identifiable, Codable {
+enum LiftingRecency: String, CaseIterable, Identifiable, Codable {
     case currentlyLifting
     case lessThanOneMonth
     case oneToThreeMonths
@@ -6598,69 +6416,449 @@ private enum LiftingRecency: String, CaseIterable, Identifiable, Codable {
     }
 }
 
-private enum ConsistentLiftingHistory: String, CaseIterable, Identifiable, Codable {
+private enum ConsistentLiftingHistory: String, Codable {
     case notConsistent
     case lessThanOneYear
     case oneToThreeYears
     case threePlusYears
 
-    var id: String { rawValue }
-
-    var title: String {
+    var exerciseHabitFallback: ExerciseHabit {
         switch self {
-        case .notConsistent: "I haven't trained consistently"
-        case .lessThanOneYear: "Less than 1 year"
-        case .oneToThreeYears: "1–3 years"
-        case .threePlusYears: "3+ years"
+        case .notConsistent: .rarely
+        case .lessThanOneYear: .monthly
+        case .oneToThreeYears, .threePlusYears: .weekly
         }
     }
 }
 
-/// Retained only to migrate unfinished onboarding drafts saved before training age was collected.
-private enum ExerciseHabit: String, Codable {
+enum OnboardingPlanRecommendationRules {
+    static let cardCount = 3
+
+    static func inferredActivityLevel(trainingDays: Int, sessionMinutes: Int, recentAverageSteps: Int?) -> ActivityLevel {
+        // Unknown occupation is never treated as a highly active job. Refine the
+        // initial estimate from observed movement when Health data is available.
+        let weeklyMinutes = max(trainingDays, 0) * max(sessionMinutes, 0)
+        if let steps = recentAverageSteps {
+            if steps >= 10_000 { return .active }
+            if steps >= 7_000 || weeklyMinutes >= 180 { return .moderate }
+            return steps >= 3_000 || weeklyMinutes > 0 ? .light : .sedentary
+        }
+        return weeklyMinutes >= 180 ? .moderate : .light
+    }
+
+    /// Suggested training time is independent of a weight-change deadline.
+    static func suggestedSessionMinutes(
+        experience: TrainingExperience,
+        equipment: Set<EquipmentAccess>,
+        trainingDays: Int?,
+        preset: TrainingProgramID? = nil
+    ) -> Int {
+        if preset == .express30 { return 30 }
+        if experience == .beginner { return 45 }
+        if preset == .highVolumeHypertrophy { return 75 }
+        if let preset, [.powerbuilding, .benchBuilder, .squatBuilder, .deadliftBuilder].contains(preset) { return 60 }
+        if !equipment.contains(.fullGym) || (trainingDays ?? 3) >= 4 { return 45 }
+        return 60
+    }
+
+    static func startingExperience(lastLifted: LiftingRecency?, liftingHabit: ExerciseHabit?) -> TrainingExperience {
+        if lastLifted == .neverLifted { return .beginner }
+        switch liftingHabit {
+        case .weekly, .monthly: return .intermediate
+        case .rarely, .restarting, nil: return .beginner
+        }
+    }
+
+    static func recommendations(
+        intent: LiftingGoalIntent?,
+        lastLifted: LiftingRecency?,
+        experience: TrainingExperience,
+        liftingHabit: ExerciseHabit?,
+        weight: Double = 0,
+        targetWeight: Double = 0,
+        equipment: Set<EquipmentAccess> = [.fullGym],
+        sessionMinutes: Int = 60,
+        trainingDays: Int? = nil
+    ) -> [TrainingProgramID] {
+        let eligible = TrainingProgramID.allCases.filter { preset in
+            if !equipment.contains(.fullGym), [.machineConfidence, .squatBuilder, .benchBuilder, .deadliftBuilder, .powerbuilding].contains(preset) { return false }
+            if !equipment.contains(.fullGym), !equipment.contains(.dumbbells), preset == .dumbbellOnly { return false }
+            if experience == .beginner || sessionMinutes < 60 || (trainingDays ?? 4) < 4 {
+                if preset == .highVolumeHypertrophy { return false }
+            }
+            return true
+        }
+        let candidates: [(preset: TrainingProgramID, score: Int)] = eligible.map { preset in
+            let fit = score(
+                preset: preset,
+                goalFitScore: goalFitScore(for: preset, intent: intent),
+                baselineFitScore: baselineFitScore(for: preset),
+                bodyGoalAdjustment: bodyGoalAdjustment(for: preset, intent: intent, weight: weight, targetWeight: targetWeight),
+                lastLifted: lastLifted, experience: experience, liftingHabit: liftingHabit
+            )
+            var constraintFit = 0
+            if sessionMinutes <= 30, preset == .express30 { constraintFit += 24 }
+            if equipment == [.dumbbells], preset == .dumbbellOnly { constraintFit += 24 }
+            if !equipment.contains(.fullGym), preset == .homeStrength { constraintFit += 18 }
+            if trainingDays == 2, preset == .weekendStrength { constraintFit += 12 }
+            return (preset: preset, score: fit + constraintFit)
+        }
+        let ranked = candidates.sorted { lhs, rhs in
+            lhs.score == rhs.score ? lhs.preset.rawValue < rhs.preset.rawValue : lhs.score > rhs.score
+        }
+        return Array(ranked.prefix(cardCount).map(\.preset))
+    }
+
+    static func goalFitScore(for preset: TrainingProgramID, intent: LiftingGoalIntent?) -> Int {
+        switch intent {
+        case .cut:
+            return switch preset {
+            case .leanStrength: 100
+            case .bodyRecomp: 90
+            case .strengthBase: 72
+            case .consistency: 70
+            case .express30: 62
+            default: 0
+            }
+        case .bulk:
+            return switch preset {
+            case .controlledBuild: 100
+            case .hypertrophyBuilder: 92
+            case .highVolumeHypertrophy: 86
+            case .powerbuilding: 80
+            case .bodyRecomp: 74
+            default: 0
+            }
+        case .buildMuscle:
+            return switch preset {
+            case .hypertrophyBuilder: 100
+            case .highVolumeHypertrophy: 88
+            case .controlledBuild: 84
+            case .powerbuilding: 75
+            case .bodyRecomp: 78
+            case .lowerBodyGlutes, .upperBodyBuilder, .backWidth, .chestShouldersArms: 70
+            default: 0
+            }
+        case .liftHeavier:
+            return switch preset {
+            case .strengthBase: 100
+            case .powerbuilding: 92
+            case .squatBuilder, .benchBuilder, .deadliftBuilder: 84
+            case .pullUpProject: 76
+            case .athleticStrengthPower: 74
+            default: 0
+            }
+        case .returnToGym:
+            return switch preset {
+            case .returnToLifting: 100
+            case .consistency: 90
+            case .foundations: 80
+            case .express30: 75
+            case .machineConfidence: 70
+            default: 0
+            }
+        case .generalStrength:
+            return switch preset {
+            case .strengthBase: 100
+            case .consistency: 90
+            case .bodyRecomp: 85
+            case .strongForLife: 80
+            case .weekendStrength: 75
+            default: 0
+            }
+        case nil:
+            return switch preset {
+            case .strengthBase: 80
+            case .hypertrophyBuilder: 75
+            case .consistency: 70
+            default: 0
+            }
+        }
+    }
+
+    static func baselineFitScore(for preset: TrainingProgramID) -> Int {
+        switch preset {
+        case .consistency: 58
+        case .express30: 45
+        case .foundations: 42
+        case .machineConfidence: 40
+        case .returnToLifting: 38
+        case .strongForLife: 35
+        default: 0
+        }
+    }
+
+    static func bodyGoalAdjustment(for preset: TrainingProgramID, intent: LiftingGoalIntent?, weight: Double, targetWeight: Double) -> Int {
+        guard weight > 0, intent?.usesExplicitWeightTarget == true else { return 0 }
+        let changeFraction = abs(targetWeight - weight) / weight
+
+        switch intent {
+        case .cut:
+            if changeFraction < 0.04, preset == .bodyRecomp { return 8 }
+            if changeFraction >= 0.08, preset == .leanStrength { return 6 }
+        case .bulk:
+            if changeFraction < 0.04, preset == .bodyRecomp { return 6 }
+            if changeFraction >= 0.08, preset == .controlledBuild { return 6 }
+        case .buildMuscle, .liftHeavier, .returnToGym, .generalStrength, nil:
+            break
+        }
+        return 0
+    }
+
+    private static let goalWeight = 0.55
+    private static let experienceWeight = 0.04
+    private static let reentryWeight = 0.14
+    private static let noviceSupportWeight = 0.06
+    private static let habitWeight = 0.21
+
+    static func score(
+        preset: TrainingProgramID,
+        goalFitScore: Int,
+        baselineFitScore: Int,
+        bodyGoalAdjustment: Int,
+        lastLifted: LiftingRecency?,
+        experience: TrainingExperience,
+        liftingHabit: ExerciseHabit?
+    ) -> Int {
+        let user = OnboardingRecommendationVector(
+            experience: experience.recommendationValue,
+            reentryNeed: reentryNeed(lastLifted: lastLifted, liftingHabit: liftingHabit),
+            noviceSupportNeed: noviceSupportNeed(lastLifted: lastLifted, liftingHabit: liftingHabit),
+            habitStability: liftingHabit.stability
+        )
+        let plan = preset.recommendationProfile
+        let explicitGoalAffinity = min(max(Double(goalFitScore) / 100.0, 0.0), 1.0)
+        let goalAffinity = max(explicitGoalAffinity, plan.crossGoalAffinity)
+        let similarity = goalAffinity * goalWeight
+            + closeness(user.experience, plan.idealExperience) * experienceWeight
+            + closeness(user.reentryNeed, plan.reentryOrientation) * reentryWeight
+            + closeness(user.noviceSupportNeed, plan.noviceSupport) * noviceSupportWeight
+            + closeness(user.habitStability, plan.idealHabitStability) * habitWeight
+        let prior = Double(baselineFitScore) * 0.08
+
+        return Int((similarity * 100.0 + prior + Double(bodyGoalAdjustment)).rounded())
+    }
+
+    private static func closeness(_ userValue: Double, _ planValue: Double) -> Double {
+        1.0 - min(abs(userValue - planValue), 1.0)
+    }
+
+    private static func reentryNeed(lastLifted: LiftingRecency?, liftingHabit: ExerciseHabit?) -> Double {
+        // Recent attendance does not imply a stable routine. Someone can have
+        // lifted last week while still rebuilding their training habit.
+        guard lastLifted != .neverLifted else { return 0 }
+        let habitNeed: Double = switch liftingHabit {
+        case .restarting: 0.85
+        case .rarely: 0.45
+        default: 0
+        }
+        return max(lastLifted.reentryNeed, habitNeed)
+    }
+
+    private static func noviceSupportNeed(
+        lastLifted: LiftingRecency?,
+        liftingHabit: ExerciseHabit?
+    ) -> Double {
+        if lastLifted == .neverLifted { return 1.0 }
+        return switch liftingHabit {
+        case .weekly: 0.10
+        case .monthly: 0.35
+        case .rarely: 0.65
+        case .restarting: 0.35
+        case nil: 0.40
+        }
+    }
+}
+
+struct OnboardingRecommendationVector {
+    var experience: Double
+    var reentryNeed: Double
+    var noviceSupportNeed: Double
+    var habitStability: Double
+}
+
+struct PlanRecommendationProfile {
+    var idealExperience: Double
+    var reentryOrientation: Double
+    var noviceSupport: Double
+    var idealHabitStability: Double
+    var crossGoalAffinity: Double
+}
+
+private extension TrainingExperience {
+    var recommendationValue: Double {
+        switch self {
+        case .beginner: 0.0
+        case .intermediate: 0.5
+        case .advanced: 1.0
+        }
+    }
+}
+
+private extension Optional where Wrapped == LiftingRecency {
+    var reentryNeed: Double {
+        switch self {
+        case .currentlyLifting, nil: 0.0
+        case .lessThanOneMonth: 0.20
+        case .oneToThreeMonths: 0.65
+        case .threeMonthsOrLonger: 1.0
+        case .neverLifted: 0.0
+        }
+    }
+}
+
+private extension Optional where Wrapped == ExerciseHabit {
+    var stability: Double {
+        switch self {
+        case .weekly: 1.0
+        case .monthly: 0.65
+        case .rarely: 0.25
+        case .restarting: 0.0
+        case nil: 0.50
+        }
+    }
+}
+
+extension TrainingProgramID {
+    var recommendationProfile: PlanRecommendationProfile {
+        switch self {
+        case .foundations, .machineConfidence:
+            PlanRecommendationProfile(
+                idealExperience: 0.0,
+                reentryOrientation: 0.25,
+                noviceSupport: 1.0,
+                idealHabitStability: 0.15,
+                crossGoalAffinity: 0.65
+            )
+        case .returnToLifting:
+            PlanRecommendationProfile(
+                idealExperience: 0.5,
+                reentryOrientation: 1.0,
+                noviceSupport: 0.2,
+                idealHabitStability: 0.2,
+                crossGoalAffinity: 0.75
+            )
+        case .consistency:
+            PlanRecommendationProfile(
+                idealExperience: 0.5,
+                reentryOrientation: 0.45,
+                noviceSupport: 0.5,
+                idealHabitStability: 0.4,
+                crossGoalAffinity: 0.75
+            )
+        case .express30, .weekendStrength, .dumbbellOnly,
+             .homeStrength, .travelStrength, .strongForLife:
+            PlanRecommendationProfile(
+                idealExperience: 0.5,
+                reentryOrientation: 0.45,
+                noviceSupport: 0.5,
+                idealHabitStability: 0.25,
+                crossGoalAffinity: 0.40
+            )
+        case .powerbuilding, .highVolumeHypertrophy, .squatBuilder, .benchBuilder,
+             .deadliftBuilder, .pullUpProject, .athleticStrengthPower:
+            PlanRecommendationProfile(
+                idealExperience: 1.0,
+                reentryOrientation: 0.10,
+                noviceSupport: 0.0,
+                idealHabitStability: 1.0,
+                crossGoalAffinity: 0.05
+            )
+        case .leanStrength, .controlledBuild, .hypertrophyBuilder, .strengthBase,
+             .bodyRecomp, .lowerBodyGlutes, .upperBodyBuilder, .backWidth,
+             .chestShouldersArms:
+            PlanRecommendationProfile(
+                idealExperience: 0.5,
+                reentryOrientation: 0.10,
+                noviceSupport: 0.15,
+                idealHabitStability: recommendationHabitDemand,
+                crossGoalAffinity: 0.10
+            )
+        }
+    }
+
+    private var recommendationHabitDemand: Double {
+        switch self {
+        case .bodyRecomp: 0.35
+        case .leanStrength: 0.50
+        case .hypertrophyBuilder: 0.60
+        case .controlledBuild: 0.75
+        case .strengthBase: 0.70
+        case .lowerBodyGlutes, .upperBodyBuilder, .backWidth, .chestShouldersArms: 0.85
+        default: 0.50
+        }
+    }
+}
+
+enum OnboardingPlanLengthRules {
+    /// A product review cadence, not a prediction of how fast muscle grows.
+    static func trainingOptions(preset: TrainingProgramID, trainingDays: Int) -> [Int] {
+        let base: [Int]
+        switch preset {
+        case .foundations: base = [6, 8, 10]
+        case .returnToLifting, .express30: base = [4, 6, 8]
+        case .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject,
+             .consistency, .weekendStrength, .dumbbellOnly, .homeStrength,
+             .machineConfidence, .travelStrength, .strongForLife: base = [6, 8, 12]
+        default: base = [8, 12, 16]
+        }
+        var options = Set(base.map { adjustedWeeks($0, trainingDays: trainingDays) })
+        if options.count < 3 {
+            let earlier = max(recommendedTrainingWeeks(preset: preset, trainingDays: trainingDays) - 2, 4)
+            options.insert(earlier)
+        }
+        if options.count < 3 { options.insert((options.max() ?? 6) + 2) }
+        return options.sorted()
+    }
+
+    static func recommendedTrainingWeeks(preset: TrainingProgramID, trainingDays: Int) -> Int {
+        let base: Int
+        switch preset {
+        case .foundations: base = 8
+        case .returnToLifting, .express30: base = 6
+        case .squatBuilder, .benchBuilder, .deadliftBuilder, .pullUpProject,
+             .consistency, .weekendStrength, .dumbbellOnly, .homeStrength,
+             .machineConfidence, .travelStrength, .strongForLife: base = 8
+        default: base = 12
+        }
+        return adjustedWeeks(base, trainingDays: trainingDays)
+    }
+
+    private static func adjustedWeeks(_ base: Int, trainingDays: Int) -> Int {
+        let days = Double(min(max(trainingDays, 2), 5))
+        let scale = min(max(sqrt(3 / days), 0.8), 1.25)
+        return min(max(Int((Double(base) * scale / 2).rounded()) * 2, 4), 52)
+    }
+
+    static func customRange(options: [Int], recommendedLength: Int) -> ClosedRange<Int> {
+        let lower = options.min() ?? recommendedLength
+        let upper = options.max() ?? recommendedLength
+        return min(lower, upper)...max(lower, upper)
+    }
+}
+
+enum ExerciseHabit: String, CaseIterable, Identifiable, Codable {
     case weekly
     case monthly
     case rarely
     case restarting
 
-    var liftingHistoryFallback: ConsistentLiftingHistory {
+    var id: String { rawValue }
+
+    var title: String {
         switch self {
-        case .weekly: .oneToThreeYears
-        case .monthly: .lessThanOneYear
-        case .rarely, .restarting: .notConsistent
+        case .weekly: "3 or more times a week"
+        case .monthly: "1–2 times a week"
+        case .rarely: "A few times a month or less"
+        case .restarting: "I'm not currently lifting"
         }
     }
+
 }
 
-private enum LiftingPlanPreset: String, CaseIterable, Identifiable, Codable {
-    case foundations
-    case leanStrength
-    case controlledBuild
-    case hypertrophyBuilder
-    case strengthBase
-    case returnToLifting
-    case bodyRecomp
-    case consistency
-    case powerbuilding
-    case highVolumeHypertrophy
-    case squatBuilder
-    case benchBuilder
-    case deadliftBuilder
-    case pullUpProject
-    case express30
-    case weekendStrength
-    case dumbbellOnly
-    case homeStrength
-    case machineConfidence
-    case travelStrength
-    case lowerBodyGlutes
-    case upperBodyBuilder
-    case backWidth
-    case chestShouldersArms
-    case athleticStrengthPower
-    case strongForLife
+private typealias LiftingPlanPreset = TrainingProgramID
 
-    var id: String { rawValue }
+private extension LiftingPlanPreset {
 
     var trainingArchetype: TrainingProgramArchetype {
         switch self {
@@ -6724,7 +6922,7 @@ private enum LiftingPlanPreset: String, CaseIterable, Identifiable, Codable {
         case .strengthBase: "Progress the main movement patterns with repeatable sessions."
         case .returnToLifting: "Rebuild technique, work capacity, and confidence after time away."
         case .bodyRecomp: "Build strength and muscle while tightening daily habits."
-        case .consistency: "A flexible full-body structure designed to make training stick."
+        case .consistency: "A flexible weekly structure designed to make training stick."
         case .powerbuilding: "Build the big lifts without giving up the muscle-building work."
         case .highVolumeHypertrophy: "Use higher weekly volume for experienced, recovery-ready lifters."
         case .squatBuilder: "Practice and progress your squat while keeping the rest of your body moving."
@@ -6763,37 +6961,6 @@ private enum LiftingPlanPreset: String, CaseIterable, Identifiable, Codable {
         case .weekendStrength, .dumbbellOnly, .lowerBodyGlutes, .upperBodyBuilder: "8–12 weeks"
         case .travelStrength: "2–6 weeks"
         case .strongForLife: "12-week blocks"
-        }
-    }
-
-    var badgeCode: String {
-        switch self {
-        case .foundations: "LF"
-        case .leanStrength: "LS"
-        case .controlledBuild: "CB"
-        case .hypertrophyBuilder: "MB"
-        case .strengthBase: "SB"
-        case .returnToLifting: "RTL"
-        case .bodyRecomp: "BR"
-        case .consistency: "CO"
-        case .powerbuilding: "PB"
-        case .highVolumeHypertrophy: "HVH"
-        case .squatBuilder: "SQ"
-        case .benchBuilder: "BP"
-        case .deadliftBuilder: "DL"
-        case .pullUpProject: "PU"
-        case .express30: "E30"
-        case .weekendStrength: "WS"
-        case .dumbbellOnly: "DB"
-        case .homeStrength: "HS"
-        case .machineConfidence: "MC"
-        case .travelStrength: "TS"
-        case .lowerBodyGlutes: "LG"
-        case .upperBodyBuilder: "UB"
-        case .backWidth: "BW"
-        case .chestShouldersArms: "CSA"
-        case .athleticStrengthPower: "ASP"
-        case .strongForLife: "SFL"
         }
     }
 
@@ -7051,6 +7218,7 @@ private struct LiftingOnboardingDraft: Codable, Equatable {
     // Optional for backward-compatible decoding of existing v3 drafts.
     var equipment: Set<EquipmentAccess>?
     var gymSessionMinutes: Int?
+    var baselineActivityLevel: ActivityLevel?
     var measurementSystemRaw: String
     var feet: Int
     var inches: Int
@@ -7067,6 +7235,7 @@ private struct LiftingOnboardingDraft: Codable, Equatable {
     var planGenerationRequestID: UUID?
     var planGenerationInputHash: String?
     var generatedProgramData: Data?
+    var sessionLengthIsExplicit: Bool?
 }
 
 private enum LiftingOnboardingDraftStore {
@@ -7674,5 +7843,48 @@ private struct LiftingSummaryBullet: View {
         }
         .font(.system(size: 17))
         .foregroundStyle(LiftingOnboardingStyle.secondaryText)
+    }
+}
+
+private struct LiftingProgramRoadmap: View {
+    let program: GeneratedWorkoutProgram
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("YOUR PROGRAM ROADMAP")
+                .font(.system(size: 11, weight: .black))
+                .foregroundStyle(LiftingOnboardingStyle.tertiaryText)
+
+            ForEach(program.blocks) { block in
+                HStack(alignment: .top, spacing: 12) {
+                    Circle()
+                        .fill(block.isRecovery ? Color.green : LiftingOnboardingStyle.accent)
+                        .frame(width: 9, height: 9)
+                        .padding(.top, 5)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack {
+                            Text(block.title)
+                                .font(.system(size: 15, weight: .bold))
+                            Spacer()
+                            Text(weekRange(block))
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(LiftingOnboardingStyle.tertiaryText)
+                        }
+                        Text(block.focus)
+                            .font(.system(size: 13))
+                            .foregroundStyle(LiftingOnboardingStyle.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+        .padding(16)
+        .background(LiftingOnboardingStyle.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func weekRange(_ block: GeneratedProgramBlock) -> String {
+        block.weekStart == block.weekEnd
+            ? "Week \(block.weekStart)"
+            : "Weeks \(block.weekStart)–\(block.weekEnd)"
     }
 }

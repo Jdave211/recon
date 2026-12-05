@@ -17,3 +17,9 @@ supabase/.temp/
 
 # Local Codex work logs
 .learnings/
+
+# Local credentials and backend environment overrides
+.env
+.env.*
+!.env.example
+*.xcconfig.local

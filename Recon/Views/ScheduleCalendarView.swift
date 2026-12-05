@@ -52,7 +52,7 @@ struct WorkoutDayPlan {
 
     var primaryItems: [WorkoutItem] {
         switch kind {
-        case .strength: strengthItems
+        case .strength: strengthItems + conditioningItems.filter { $0.id.hasPrefix("external-") }
         case .conditioning: conditioningItems
         case .rest: []
         }

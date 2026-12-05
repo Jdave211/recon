@@ -1,0 +1,8 @@
+PASS: server arm direction, static exclusions, empty substitutions, cross-day repeats, same-session duplicate rejection, one-candidate availability
+PASS: required AI forecasts, envelope bounds and legacy cached-plan invalidation
+PASS: complete explanation sentences, revised experience limits and no age-only novice reset
+PASS: load schema compatibility, required estimates, duplicates, finite values, bounds, unit-step fixtures and stale cached output rejection
+PASS: 600 schema-valid decision variants; 100 optimal-assignment comparisons; exact failed blueprint, preferences, narrow pools, fixed coverage, loads and legacy compatibility
+PASS: actual handler, exact failed request, cache hit/rebuild, preflight failure, rate limit and retained diagnostic
+(node:60827) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

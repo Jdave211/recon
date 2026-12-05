@@ -1,0 +1,2637 @@
+{
+  "blocks" : [
+    {
+      "focus" : "Turn repeatable technique into heavier, lower-rep strength work. Start with clean reps and room to recover.",
+      "id" : "strengthBase-block-1",
+      "isRecovery" : false,
+      "kind" : "onRamp",
+      "sessionMinutes" : 60,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Barbell_Full_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Full_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11.5
+                },
+                "Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 12
+                },
+                "Front_Squat_Clean_Grip" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.8
+                },
+                "Wide_Stance_Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading.",
+              "slotID" : "strengthBase-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Barbell_Full_Squat" : 185,
+                "Barbell_Squat" : 185,
+                "Front_Squat_Clean_Grip" : 135,
+                "Wide_Stance_Barbell_Squat" : 175
+              },
+              "substitutionIDs" : [
+                "Barbell_Squat",
+                "Front_Squat_Clean_Grip",
+                "Wide_Stance_Barbell_Squat"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Barbell Full Squat"
+            },
+            {
+              "catalogExerciseID" : "Barbell_Bench_Press_-_Medium_Grip",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.5
+                },
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.5
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work.",
+              "slotID" : "strengthBase-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : 115,
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Dumbbell_Bench_Press" : 45,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 42.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Barbell Bench Press - Medium Grip"
+            },
+            {
+              "catalogExerciseID" : "T-Bar_Row_with_Handle",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Bent_Over_Barbell_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 10.8
+                },
+                "Bent_Over_Two-Arm_Long_Bar_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 11.6
+                },
+                "Smith_Machine_Bent_Over_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                },
+                "T-Bar_Row_with_Handle" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 12
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work.",
+              "slotID" : "strengthBase-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Barbell_Row" : 115,
+                "Bent_Over_Two-Arm_Long_Bar_Row" : 105,
+                "Smith_Machine_Bent_Over_Row" : 115,
+                "T-Bar_Row_with_Handle" : 115
+              },
+              "substitutionIDs" : [
+                "Bent_Over_Barbell_Row",
+                "Bent_Over_Two-Arm_Long_Bar_Row",
+                "Smith_Machine_Bent_Over_Row"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "T-Bar Row with Handle"
+            },
+            {
+              "catalogExerciseID" : "Romanian_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Romanian_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.5
+                },
+                "Romanian_Deadlift_from_Deficit" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.39,
+                  "maximumGainPercent" : 9.2
+                },
+                "Smith_Machine_Stiff-Legged_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot.",
+              "slotID" : "strengthBase-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Romanian_Deadlift" : 175,
+                "Romanian_Deadlift_from_Deficit" : 135,
+                "Smith_Machine_Stiff-Legged_Deadlift" : 165,
+                "Stiff-Legged_Barbell_Deadlift" : 145
+              },
+              "substitutionIDs" : [
+                "Stiff-Legged_Barbell_Deadlift",
+                "Smith_Machine_Stiff-Legged_Deadlift",
+                "Romanian_Deadlift_from_Deficit"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Romanian Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Standing_Military_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.2
+                },
+                "Seated_Barbell_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 10.8
+                },
+                "Smith_Machine_Overhead_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.7
+                },
+                "Standing_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.4
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Choose a compact, stable overhead press that remains productive after the preceding compound lifts.",
+              "slotID" : "strengthBase-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Barbell_Shoulder_Press" : 75,
+                "Seated_Barbell_Military_Press" : 80,
+                "Smith_Machine_Overhead_Shoulder_Press" : 85,
+                "Standing_Military_Press" : 75
+              },
+              "substitutionIDs" : [
+                "Barbell_Shoulder_Press",
+                "Seated_Barbell_Military_Press",
+                "Smith_Machine_Overhead_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Standing Military Press"
+            }
+          ],
+          "id" : "strengthBase-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Trap_Bar_Deadlift",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.42,
+                  "maximumGainPercent" : 9.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                },
+                "Sumo_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10.2
+                },
+                "Trap_Bar_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 7,
+              "minimumReps" : 7,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "selectionReason" : "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day.",
+              "slotID" : "strengthBase-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Barbell_Deadlift" : 205,
+                "Stiff-Legged_Barbell_Deadlift" : 145,
+                "Sumo_Deadlift" : 195,
+                "Trap_Bar_Deadlift" : 225
+              },
+              "substitutionIDs" : [
+                "Barbell_Deadlift",
+                "Sumo_Deadlift",
+                "Stiff-Legged_Barbell_Deadlift"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Trap Bar Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Incline_Dumbbell_Press",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.7
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.2
+                },
+                "Smith_Machine_Incline_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice.",
+              "slotID" : "strengthBase-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 40,
+                "Incline_Dumbbell_Press" : 40,
+                "Smith_Machine_Incline_Bench_Press" : 105
+              },
+              "substitutionIDs" : [
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip",
+                "Smith_Machine_Incline_Bench_Press"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Incline Dumbbell Press"
+            },
+            {
+              "catalogExerciseID" : "Close-Grip_Front_Lat_Pulldown",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 7,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Close-Grip_Front_Lat_Pulldown" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.59,
+                  "maximumGainPercent" : 13.4
+                },
+                "Full_Range-Of-Motion_Lat_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Underhand_Cable_Pulldowns" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "V-Bar_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.4
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution.",
+              "slotID" : "strengthBase-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Close-Grip_Front_Lat_Pulldown" : 105,
+                "Full_Range-Of-Motion_Lat_Pulldown" : 95,
+                "Underhand_Cable_Pulldowns" : 100,
+                "V-Bar_Pulldown" : 105
+              },
+              "substitutionIDs" : [
+                "Full_Range-Of-Motion_Lat_Pulldown",
+                "V-Bar_Pulldown",
+                "Underhand_Cable_Pulldowns"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Close-Grip Front Lat Pulldown"
+            },
+            {
+              "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 13
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Smith_Single-Leg_Split_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.2
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets.",
+              "slotID" : "strengthBase-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 27.5,
+                "Dumbbell_Rear_Lunge" : 30,
+                "Smith_Single-Leg_Split_Squat" : 95,
+                "Split_Squat_with_Dumbbells" : 30
+              },
+              "substitutionIDs" : [
+                "Smith_Single-Leg_Split_Squat",
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Lunges"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Split Squat with Dumbbells"
+            },
+            {
+              "catalogExerciseID" : "Cable_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 14 reps · stop with 3 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Ab_Roller" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11
+                },
+                "Cable_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.62,
+                  "maximumGainPercent" : 14
+                },
+                "Cable_Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "Cable_Seated_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.6,
+                  "maximumGainPercent" : 13.6
+                }
+              },
+              "maximumReps" : 14,
+              "minimumReps" : 14,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression.",
+              "slotID" : "strengthBase-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Ab_Roller" : 0,
+                "Cable_Crunch" : 50,
+                "Cable_Reverse_Crunch" : 35,
+                "Cable_Seated_Crunch" : 45
+              },
+              "substitutionIDs" : [
+                "Cable_Seated_Crunch",
+                "Ab_Roller",
+                "Cable_Reverse_Crunch"
+              ],
+              "targetRepsInReserve" : 3,
+              "title" : "Cable Crunch"
+            }
+          ],
+          "id" : "strengthBase-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        }
+      ],
+      "title" : "Establish",
+      "weekEnd" : 1,
+      "weekStart" : 1
+    },
+    {
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "strengthBase-block-2",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "sessionMinutes" : 60,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Barbell_Full_Squat",
+              "category" : "Strength",
+              "detail" : "4 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Full_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11.5
+                },
+                "Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 12
+                },
+                "Front_Squat_Clean_Grip" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.8
+                },
+                "Wide_Stance_Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading.",
+              "slotID" : "strengthBase-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Barbell_Full_Squat" : 185,
+                "Barbell_Squat" : 185,
+                "Front_Squat_Clean_Grip" : 135,
+                "Wide_Stance_Barbell_Squat" : 175
+              },
+              "substitutionIDs" : [
+                "Barbell_Squat",
+                "Front_Squat_Clean_Grip",
+                "Wide_Stance_Barbell_Squat"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Barbell Full Squat"
+            },
+            {
+              "catalogExerciseID" : "Barbell_Bench_Press_-_Medium_Grip",
+              "category" : "Strength",
+              "detail" : "4 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.5
+                },
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.5
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work.",
+              "slotID" : "strengthBase-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : 115,
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Dumbbell_Bench_Press" : 45,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 42.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Barbell Bench Press - Medium Grip"
+            },
+            {
+              "catalogExerciseID" : "T-Bar_Row_with_Handle",
+              "category" : "Strength",
+              "detail" : "4 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Bent_Over_Barbell_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 10.8
+                },
+                "Bent_Over_Two-Arm_Long_Bar_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 11.6
+                },
+                "Smith_Machine_Bent_Over_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                },
+                "T-Bar_Row_with_Handle" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 12
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work.",
+              "slotID" : "strengthBase-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Barbell_Row" : 115,
+                "Bent_Over_Two-Arm_Long_Bar_Row" : 105,
+                "Smith_Machine_Bent_Over_Row" : 115,
+                "T-Bar_Row_with_Handle" : 115
+              },
+              "substitutionIDs" : [
+                "Bent_Over_Barbell_Row",
+                "Bent_Over_Two-Arm_Long_Bar_Row",
+                "Smith_Machine_Bent_Over_Row"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "T-Bar Row with Handle"
+            },
+            {
+              "catalogExerciseID" : "Stiff-Legged_Barbell_Deadlift",
+              "category" : "Strength",
+              "detail" : "4 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Romanian_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.5
+                },
+                "Romanian_Deadlift_from_Deficit" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.39,
+                  "maximumGainPercent" : 9.2
+                },
+                "Smith_Machine_Stiff-Legged_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot.",
+              "slotID" : "strengthBase-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Romanian_Deadlift" : 175,
+                "Romanian_Deadlift_from_Deficit" : 135,
+                "Smith_Machine_Stiff-Legged_Deadlift" : 165,
+                "Stiff-Legged_Barbell_Deadlift" : 145
+              },
+              "substitutionIDs" : [
+                "Romanian_Deadlift",
+                "Smith_Machine_Stiff-Legged_Deadlift",
+                "Romanian_Deadlift_from_Deficit"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Stiff-Legged Barbell Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Barbell_Shoulder_Press",
+              "category" : "Strength",
+              "detail" : "2 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.2
+                },
+                "Seated_Barbell_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 10.8
+                },
+                "Smith_Machine_Overhead_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.7
+                },
+                "Standing_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.4
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Choose a compact, stable overhead press that remains productive after the preceding compound lifts.",
+              "slotID" : "strengthBase-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Barbell_Shoulder_Press" : 75,
+                "Seated_Barbell_Military_Press" : 80,
+                "Smith_Machine_Overhead_Shoulder_Press" : 85,
+                "Standing_Military_Press" : 75
+              },
+              "substitutionIDs" : [
+                "Standing_Military_Press",
+                "Seated_Barbell_Military_Press",
+                "Smith_Machine_Overhead_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Barbell Shoulder Press"
+            }
+          ],
+          "id" : "strengthBase-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Trap_Bar_Deadlift",
+              "category" : "Strength",
+              "detail" : "3 sets × 5 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.42,
+                  "maximumGainPercent" : 9.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                },
+                "Sumo_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10.2
+                },
+                "Trap_Bar_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 5,
+              "minimumReps" : 5,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day.",
+              "slotID" : "strengthBase-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Barbell_Deadlift" : 205,
+                "Stiff-Legged_Barbell_Deadlift" : 145,
+                "Sumo_Deadlift" : 195,
+                "Trap_Bar_Deadlift" : 225
+              },
+              "substitutionIDs" : [
+                "Barbell_Deadlift",
+                "Sumo_Deadlift",
+                "Stiff-Legged_Barbell_Deadlift"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Trap Bar Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Hammer_Grip_Incline_DB_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "5 sets × 10 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.7
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.2
+                },
+                "Smith_Machine_Incline_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 5,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice.",
+              "slotID" : "strengthBase-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 40,
+                "Incline_Dumbbell_Press" : 40,
+                "Smith_Machine_Incline_Bench_Press" : 105
+              },
+              "substitutionIDs" : [
+                "Incline_Dumbbell_Press",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip",
+                "Smith_Machine_Incline_Bench_Press"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Hammer Grip Incline DB Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Close-Grip_Front_Lat_Pulldown",
+              "category" : "Hypertrophy",
+              "detail" : "5 sets × 10 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Close-Grip_Front_Lat_Pulldown" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.59,
+                  "maximumGainPercent" : 13.4
+                },
+                "Full_Range-Of-Motion_Lat_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Underhand_Cable_Pulldowns" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "V-Bar_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.4
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 5,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution.",
+              "slotID" : "strengthBase-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Close-Grip_Front_Lat_Pulldown" : 105,
+                "Full_Range-Of-Motion_Lat_Pulldown" : 95,
+                "Underhand_Cable_Pulldowns" : 100,
+                "V-Bar_Pulldown" : 105
+              },
+              "substitutionIDs" : [
+                "Full_Range-Of-Motion_Lat_Pulldown",
+                "V-Bar_Pulldown",
+                "Underhand_Cable_Pulldowns"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Close-Grip Front Lat Pulldown"
+            },
+            {
+              "catalogExerciseID" : "Smith_Single-Leg_Split_Squat",
+              "category" : "Hypertrophy",
+              "detail" : "5 sets × 10 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 14,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 13
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Smith_Single-Leg_Split_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.2
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 5,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets.",
+              "slotID" : "strengthBase-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 27.5,
+                "Dumbbell_Rear_Lunge" : 30,
+                "Smith_Single-Leg_Split_Squat" : 95,
+                "Split_Squat_with_Dumbbells" : 30
+              },
+              "substitutionIDs" : [
+                "Split_Squat_with_Dumbbells",
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Lunges"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Smith Single-Leg Split Squat"
+            },
+            {
+              "catalogExerciseID" : "Cable_Seated_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "3 sets × 12 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 6,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Ab_Roller" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11
+                },
+                "Cable_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.62,
+                  "maximumGainPercent" : 14
+                },
+                "Cable_Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "Cable_Seated_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.6,
+                  "maximumGainPercent" : 13.6
+                }
+              },
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression.",
+              "slotID" : "strengthBase-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Ab_Roller" : 0,
+                "Cable_Crunch" : 50,
+                "Cable_Reverse_Crunch" : 35,
+                "Cable_Seated_Crunch" : 45
+              },
+              "substitutionIDs" : [
+                "Cable_Crunch",
+                "Ab_Roller",
+                "Cable_Reverse_Crunch"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Cable Seated Crunch"
+            }
+          ],
+          "id" : "strengthBase-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        }
+      ],
+      "title" : "Build",
+      "weekEnd" : 6,
+      "weekStart" : 2
+    },
+    {
+      "focus" : "Reduce working sets, preserve technique, and arrive fresh for the next block.",
+      "id" : "strengthBase-block-3",
+      "isRecovery" : true,
+      "kind" : "recovery",
+      "sessionMinutes" : 60,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Barbell_Full_Squat",
+              "category" : "Strength",
+              "detail" : "3 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Full_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11.5
+                },
+                "Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 12
+                },
+                "Front_Squat_Clean_Grip" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.8
+                },
+                "Wide_Stance_Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading.",
+              "slotID" : "strengthBase-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Barbell_Full_Squat" : 185,
+                "Barbell_Squat" : 185,
+                "Front_Squat_Clean_Grip" : 135,
+                "Wide_Stance_Barbell_Squat" : 175
+              },
+              "substitutionIDs" : [
+                "Barbell_Squat",
+                "Front_Squat_Clean_Grip",
+                "Wide_Stance_Barbell_Squat"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Barbell Full Squat"
+            },
+            {
+              "catalogExerciseID" : "Barbell_Bench_Press_-_Medium_Grip",
+              "category" : "Strength",
+              "detail" : "3 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.5
+                },
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.5
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work.",
+              "slotID" : "strengthBase-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : 115,
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Dumbbell_Bench_Press" : 45,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 42.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Barbell Bench Press - Medium Grip"
+            },
+            {
+              "catalogExerciseID" : "T-Bar_Row_with_Handle",
+              "category" : "Strength",
+              "detail" : "3 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Bent_Over_Barbell_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 10.8
+                },
+                "Bent_Over_Two-Arm_Long_Bar_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 11.6
+                },
+                "Smith_Machine_Bent_Over_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                },
+                "T-Bar_Row_with_Handle" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 12
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work.",
+              "slotID" : "strengthBase-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Barbell_Row" : 115,
+                "Bent_Over_Two-Arm_Long_Bar_Row" : 105,
+                "Smith_Machine_Bent_Over_Row" : 115,
+                "T-Bar_Row_with_Handle" : 115
+              },
+              "substitutionIDs" : [
+                "Bent_Over_Barbell_Row",
+                "Bent_Over_Two-Arm_Long_Bar_Row",
+                "Smith_Machine_Bent_Over_Row"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "T-Bar Row with Handle"
+            },
+            {
+              "catalogExerciseID" : "Romanian_Deadlift",
+              "category" : "Strength",
+              "detail" : "2 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Romanian_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.5
+                },
+                "Romanian_Deadlift_from_Deficit" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.39,
+                  "maximumGainPercent" : 9.2
+                },
+                "Smith_Machine_Stiff-Legged_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot.",
+              "slotID" : "strengthBase-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Romanian_Deadlift" : 175,
+                "Romanian_Deadlift_from_Deficit" : 135,
+                "Smith_Machine_Stiff-Legged_Deadlift" : 165,
+                "Stiff-Legged_Barbell_Deadlift" : 145
+              },
+              "substitutionIDs" : [
+                "Stiff-Legged_Barbell_Deadlift",
+                "Smith_Machine_Stiff-Legged_Deadlift",
+                "Romanian_Deadlift_from_Deficit"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Romanian Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Standing_Military_Press",
+              "category" : "Strength",
+              "detail" : "1 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 2,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.2
+                },
+                "Seated_Barbell_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 10.8
+                },
+                "Smith_Machine_Overhead_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.7
+                },
+                "Standing_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.4
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 1,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Choose a compact, stable overhead press that remains productive after the preceding compound lifts.",
+              "slotID" : "strengthBase-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Barbell_Shoulder_Press" : 75,
+                "Seated_Barbell_Military_Press" : 80,
+                "Smith_Machine_Overhead_Shoulder_Press" : 85,
+                "Standing_Military_Press" : 75
+              },
+              "substitutionIDs" : [
+                "Barbell_Shoulder_Press",
+                "Seated_Barbell_Military_Press",
+                "Smith_Machine_Overhead_Shoulder_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Standing Military Press"
+            }
+          ],
+          "id" : "strengthBase-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Trap_Bar_Deadlift",
+              "category" : "Strength",
+              "detail" : "2 sets × 6 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.42,
+                  "maximumGainPercent" : 9.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                },
+                "Sumo_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10.2
+                },
+                "Trap_Bar_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 6,
+              "minimumReps" : 6,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day.",
+              "slotID" : "strengthBase-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Barbell_Deadlift" : 205,
+                "Stiff-Legged_Barbell_Deadlift" : 145,
+                "Sumo_Deadlift" : 195,
+                "Trap_Bar_Deadlift" : 225
+              },
+              "substitutionIDs" : [
+                "Barbell_Deadlift",
+                "Sumo_Deadlift",
+                "Stiff-Legged_Barbell_Deadlift"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Trap Bar Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Incline_Dumbbell_Press",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.7
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.2
+                },
+                "Smith_Machine_Incline_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice.",
+              "slotID" : "strengthBase-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 40,
+                "Incline_Dumbbell_Press" : 40,
+                "Smith_Machine_Incline_Bench_Press" : 105
+              },
+              "substitutionIDs" : [
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip",
+                "Smith_Machine_Incline_Bench_Press"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Incline Dumbbell Press"
+            },
+            {
+              "catalogExerciseID" : "Close-Grip_Front_Lat_Pulldown",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Close-Grip_Front_Lat_Pulldown" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.59,
+                  "maximumGainPercent" : 13.4
+                },
+                "Full_Range-Of-Motion_Lat_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Underhand_Cable_Pulldowns" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "V-Bar_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.4
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution.",
+              "slotID" : "strengthBase-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Close-Grip_Front_Lat_Pulldown" : 105,
+                "Full_Range-Of-Motion_Lat_Pulldown" : 95,
+                "Underhand_Cable_Pulldowns" : 100,
+                "V-Bar_Pulldown" : 105
+              },
+              "substitutionIDs" : [
+                "Full_Range-Of-Motion_Lat_Pulldown",
+                "V-Bar_Pulldown",
+                "Underhand_Cable_Pulldowns"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Close-Grip Front Lat Pulldown"
+            },
+            {
+              "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 11 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 6,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 13
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Smith_Single-Leg_Split_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.2
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 11,
+              "minimumReps" : 11,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets.",
+              "slotID" : "strengthBase-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 27.5,
+                "Dumbbell_Rear_Lunge" : 30,
+                "Smith_Single-Leg_Split_Squat" : 95,
+                "Split_Squat_with_Dumbbells" : 30
+              },
+              "substitutionIDs" : [
+                "Smith_Single-Leg_Split_Squat",
+                "Dumbbell_Rear_Lunge",
+                "Dumbbell_Lunges"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Split Squat with Dumbbells"
+            },
+            {
+              "catalogExerciseID" : "Cable_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "1 sets × 13 reps · stop with 4 reps in reserve",
+              "estimatedMinutes" : 2,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Ab_Roller" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11
+                },
+                "Cable_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.62,
+                  "maximumGainPercent" : 14
+                },
+                "Cable_Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "Cable_Seated_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.6,
+                  "maximumGainPercent" : 13.6
+                }
+              },
+              "maximumReps" : 13,
+              "minimumReps" : 13,
+              "prescribedSets" : 1,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression.",
+              "slotID" : "strengthBase-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Ab_Roller" : 0,
+                "Cable_Crunch" : 50,
+                "Cable_Reverse_Crunch" : 35,
+                "Cable_Seated_Crunch" : 45
+              },
+              "substitutionIDs" : [
+                "Cable_Seated_Crunch",
+                "Ab_Roller",
+                "Cable_Reverse_Crunch"
+              ],
+              "targetRepsInReserve" : 4,
+              "title" : "Cable Crunch"
+            }
+          ],
+          "id" : "strengthBase-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        }
+      ],
+      "title" : "Recover",
+      "weekEnd" : 7,
+      "weekStart" : 7
+    },
+    {
+      "focus" : "Shift the anchor lifts toward heavier work and lower rep targets.",
+      "id" : "strengthBase-block-4",
+      "isRecovery" : false,
+      "kind" : "intensification",
+      "sessionMinutes" : 60,
+      "sessions" : [
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Barbell_Full_Squat",
+              "category" : "Strength",
+              "detail" : "5 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 16,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Full_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11.5
+                },
+                "Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 12
+                },
+                "Front_Squat_Clean_Grip" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.8
+                },
+                "Wide_Stance_Barbell_Squat" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 5,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading.",
+              "slotID" : "strengthBase-full-squat-0-squat",
+              "startingLoadsPounds" : {
+                "Barbell_Full_Squat" : 185,
+                "Barbell_Squat" : 185,
+                "Front_Squat_Clean_Grip" : 135,
+                "Wide_Stance_Barbell_Squat" : 175
+              },
+              "substitutionIDs" : [
+                "Barbell_Squat",
+                "Front_Squat_Clean_Grip",
+                "Wide_Stance_Barbell_Squat"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Barbell Full Squat"
+            },
+            {
+              "catalogExerciseID" : "Barbell_Bench_Press_-_Medium_Grip",
+              "category" : "Strength",
+              "detail" : "5 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 16,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.5
+                },
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Dumbbell_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.5
+                },
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 5,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work.",
+              "slotID" : "strengthBase-full-squat-1-bench",
+              "startingLoadsPounds" : {
+                "Barbell_Bench_Press_-_Medium_Grip" : 115,
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Dumbbell_Bench_Press" : 45,
+                "Dumbbell_Bench_Press_with_Neutral_Grip" : 42.5
+              },
+              "substitutionIDs" : [
+                "Dumbbell_Bench_Press",
+                "Dumbbell_Bench_Press_with_Neutral_Grip",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Barbell Bench Press - Medium Grip"
+            },
+            {
+              "catalogExerciseID" : "T-Bar_Row_with_Handle",
+              "category" : "Strength",
+              "detail" : "4 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Bent_Over_Barbell_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 10.8
+                },
+                "Bent_Over_Two-Arm_Long_Bar_Row" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.5,
+                  "maximumGainPercent" : 11.6
+                },
+                "Smith_Machine_Bent_Over_Row" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                },
+                "T-Bar_Row_with_Handle" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 12
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work.",
+              "slotID" : "strengthBase-full-squat-2-row",
+              "startingLoadsPounds" : {
+                "Bent_Over_Barbell_Row" : 115,
+                "Bent_Over_Two-Arm_Long_Bar_Row" : 105,
+                "Smith_Machine_Bent_Over_Row" : 115,
+                "T-Bar_Row_with_Handle" : 115
+              },
+              "substitutionIDs" : [
+                "Bent_Over_Barbell_Row",
+                "Bent_Over_Two-Arm_Long_Bar_Row",
+                "Smith_Machine_Bent_Over_Row"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "T-Bar Row with Handle"
+            },
+            {
+              "catalogExerciseID" : "Romanian_Deadlift_from_Deficit",
+              "category" : "Strength",
+              "detail" : "2 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Romanian_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.5
+                },
+                "Romanian_Deadlift_from_Deficit" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.39,
+                  "maximumGainPercent" : 9.2
+                },
+                "Smith_Machine_Stiff-Legged_Deadlift" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot.",
+              "slotID" : "strengthBase-full-squat-3-rdl",
+              "startingLoadsPounds" : {
+                "Romanian_Deadlift" : 175,
+                "Romanian_Deadlift_from_Deficit" : 135,
+                "Smith_Machine_Stiff-Legged_Deadlift" : 165,
+                "Stiff-Legged_Barbell_Deadlift" : 145
+              },
+              "substitutionIDs" : [
+                "Romanian_Deadlift",
+                "Stiff-Legged_Barbell_Deadlift",
+                "Smith_Machine_Stiff-Legged_Deadlift"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Romanian Deadlift from Deficit"
+            },
+            {
+              "catalogExerciseID" : "Smith_Machine_Overhead_Shoulder_Press",
+              "category" : "Strength",
+              "detail" : "2 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 5,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Shoulder_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.45,
+                  "maximumGainPercent" : 10.2
+                },
+                "Seated_Barbell_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 10.8
+                },
+                "Smith_Machine_Overhead_Shoulder_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.52,
+                  "maximumGainPercent" : 11.7
+                },
+                "Standing_Military_Press" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.46,
+                  "maximumGainPercent" : 10.4
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 180,
+              "role" : "support",
+              "selectionReason" : "Choose a compact, stable overhead press that remains productive after the preceding compound lifts.",
+              "slotID" : "strengthBase-full-squat-4-ohp",
+              "startingLoadsPounds" : {
+                "Barbell_Shoulder_Press" : 75,
+                "Seated_Barbell_Military_Press" : 80,
+                "Smith_Machine_Overhead_Shoulder_Press" : 85,
+                "Standing_Military_Press" : 75
+              },
+              "substitutionIDs" : [
+                "Standing_Military_Press",
+                "Barbell_Shoulder_Press",
+                "Seated_Barbell_Military_Press"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Smith Machine Overhead Shoulder Press"
+            }
+          ],
+          "id" : "strengthBase-full-squat",
+          "title" : "Full Body · Squat & Press"
+        },
+        {
+          "exercises" : [
+            {
+              "catalogExerciseID" : "Trap_Bar_Deadlift",
+              "category" : "Strength",
+              "detail" : "4 sets × 3 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 12,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.42,
+                  "maximumGainPercent" : 9.8
+                },
+                "Stiff-Legged_Barbell_Deadlift" : {
+                  "adaptationExposures" : 4,
+                  "gainPercentPerExposure" : 0.43,
+                  "maximumGainPercent" : 10
+                },
+                "Sumo_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10.2
+                },
+                "Trap_Bar_Deadlift" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.47,
+                  "maximumGainPercent" : 11
+                }
+              },
+              "maximumReps" : 3,
+              "minimumReps" : 3,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 180,
+              "role" : "anchor",
+              "selectionReason" : "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day.",
+              "slotID" : "strengthBase-full-hinge-0-hinge",
+              "startingLoadsPounds" : {
+                "Barbell_Deadlift" : 205,
+                "Stiff-Legged_Barbell_Deadlift" : 145,
+                "Sumo_Deadlift" : 195,
+                "Trap_Bar_Deadlift" : 225
+              },
+              "substitutionIDs" : [
+                "Barbell_Deadlift",
+                "Sumo_Deadlift",
+                "Stiff-Legged_Barbell_Deadlift"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Trap Bar Deadlift"
+            },
+            {
+              "catalogExerciseID" : "Smith_Machine_Incline_Bench_Press",
+              "category" : "Hypertrophy",
+              "detail" : "4 sets × 8 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.44,
+                  "maximumGainPercent" : 10
+                },
+                "Hammer_Grip_Incline_DB_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.7
+                },
+                "Incline_Dumbbell_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.2
+                },
+                "Smith_Machine_Incline_Bench_Press" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.3
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice.",
+              "slotID" : "strengthBase-full-hinge-1-incline-db",
+              "startingLoadsPounds" : {
+                "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+                "Hammer_Grip_Incline_DB_Bench_Press" : 40,
+                "Incline_Dumbbell_Press" : 40,
+                "Smith_Machine_Incline_Bench_Press" : 105
+              },
+              "substitutionIDs" : [
+                "Incline_Dumbbell_Press",
+                "Hammer_Grip_Incline_DB_Bench_Press",
+                "Barbell_Incline_Bench_Press_-_Medium_Grip"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Smith Machine Incline Bench Press"
+            },
+            {
+              "catalogExerciseID" : "Close-Grip_Front_Lat_Pulldown",
+              "category" : "Hypertrophy",
+              "detail" : "4 sets × 8 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 9,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Close-Grip_Front_Lat_Pulldown" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.59,
+                  "maximumGainPercent" : 13.4
+                },
+                "Full_Range-Of-Motion_Lat_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Underhand_Cable_Pulldowns" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "V-Bar_Pulldown" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.4
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution.",
+              "slotID" : "strengthBase-full-hinge-2-pulldown",
+              "startingLoadsPounds" : {
+                "Close-Grip_Front_Lat_Pulldown" : 105,
+                "Full_Range-Of-Motion_Lat_Pulldown" : 95,
+                "Underhand_Cable_Pulldowns" : 100,
+                "V-Bar_Pulldown" : 105
+              },
+              "substitutionIDs" : [
+                "Full_Range-Of-Motion_Lat_Pulldown",
+                "V-Bar_Pulldown",
+                "Underhand_Cable_Pulldowns"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Close-Grip Front Lat Pulldown"
+            },
+            {
+              "catalogExerciseID" : "Dumbbell_Lunges",
+              "category" : "Hypertrophy",
+              "detail" : "4 sets × 8 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 11,
+              "loadBasis" : "perHand",
+              "loadForecasts" : {
+                "Dumbbell_Lunges" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.57,
+                  "maximumGainPercent" : 13
+                },
+                "Dumbbell_Rear_Lunge" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.55,
+                  "maximumGainPercent" : 12.6
+                },
+                "Smith_Single-Leg_Split_Squat" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.54,
+                  "maximumGainPercent" : 12.2
+                },
+                "Split_Squat_with_Dumbbells" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.56,
+                  "maximumGainPercent" : 12.8
+                }
+              },
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "selectionReason" : "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets.",
+              "slotID" : "strengthBase-full-hinge-3-bulgarian",
+              "startingLoadsPounds" : {
+                "Dumbbell_Lunges" : 27.5,
+                "Dumbbell_Rear_Lunge" : 30,
+                "Smith_Single-Leg_Split_Squat" : 95,
+                "Split_Squat_with_Dumbbells" : 30
+              },
+              "substitutionIDs" : [
+                "Split_Squat_with_Dumbbells",
+                "Smith_Single-Leg_Split_Squat",
+                "Dumbbell_Rear_Lunge"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Dumbbell Lunges"
+            },
+            {
+              "catalogExerciseID" : "Cable_Reverse_Crunch",
+              "category" : "Hypertrophy",
+              "detail" : "2 sets × 10 reps · stop with 2 reps in reserve",
+              "estimatedMinutes" : 4,
+              "loadBasis" : "total",
+              "loadForecasts" : {
+                "Ab_Roller" : {
+                  "adaptationExposures" : 3,
+                  "gainPercentPerExposure" : 0.48,
+                  "maximumGainPercent" : 11
+                },
+                "Cable_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.62,
+                  "maximumGainPercent" : 14
+                },
+                "Cable_Reverse_Crunch" : {
+                  "adaptationExposures" : 2,
+                  "gainPercentPerExposure" : 0.58,
+                  "maximumGainPercent" : 13.1
+                },
+                "Cable_Seated_Crunch" : {
+                  "adaptationExposures" : 1,
+                  "gainPercentPerExposure" : 0.6,
+                  "maximumGainPercent" : 13.6
+                }
+              },
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "selectionReason" : "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression.",
+              "slotID" : "strengthBase-full-hinge-4-core",
+              "startingLoadsPounds" : {
+                "Ab_Roller" : 0,
+                "Cable_Crunch" : 50,
+                "Cable_Reverse_Crunch" : 35,
+                "Cable_Seated_Crunch" : 45
+              },
+              "substitutionIDs" : [
+                "Cable_Crunch",
+                "Cable_Seated_Crunch",
+                "Ab_Roller"
+              ],
+              "targetRepsInReserve" : 2,
+              "title" : "Cable Reverse Crunch"
+            }
+          ],
+          "id" : "strengthBase-full-hinge",
+          "title" : "Full Body · Hinge & Pull"
+        }
+      ],
+      "title" : "Intensify",
+      "weekEnd" : 12,
+      "weekStart" : 8
+    }
+  ],
+  "catalogVersion" : "2026.08.15-plan-v1",
+  "createdAt" : "2026-09-10T04:46:34Z",
+  "durationWeeks" : 12,
+  "effectiveDate" : "2026-09-14T12:00:00Z",
+  "id" : "57E0DB72-7000-4574-92F9-356813500DD4",
+  "model" : "gpt-5.6-sol",
+  "policyVersion" : 10,
+  "profileID" : "C4ADFD5E-F3F6-44CA-A4E3-5003E756E22A",
+  "programID" : "strengthBase",
+  "providerRequestID" : "req_1e814634dd1b45d089523eb70d330e29",
+  "rationale" : "Build from repeatable work and logged performance. Full Body fits your 2 training days and 60-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 8, back 8, quads 8, hamstrings 7, glutes 11, shoulders 6. Compound assistance counts fractionally; opening and recovery weeks use less work.\n\nTwo full-body days preserve strength practice, balanced coverage, and recovery within the 60-minute limit. Advanced status supports credible opening loads, while maintenance energy and absent lift logs favor modest growth after practice exposures.",
+  "requestHash" : "fictional-audit",
+  "sessions" : [
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Barbell_Full_Squat",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Barbell_Full_Squat" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.48,
+              "maximumGainPercent" : 11.5
+            },
+            "Barbell_Squat" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.5,
+              "maximumGainPercent" : 12
+            },
+            "Front_Squat_Clean_Grip" : {
+              "adaptationExposures" : 4,
+              "gainPercentPerExposure" : 0.45,
+              "maximumGainPercent" : 10.8
+            },
+            "Wide_Stance_Barbell_Squat" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.47,
+              "maximumGainPercent" : 11
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 10,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading.",
+          "slotID" : "strengthBase-full-squat-0-squat",
+          "startingLoadsPounds" : {
+            "Barbell_Full_Squat" : 185,
+            "Barbell_Squat" : 185,
+            "Front_Squat_Clean_Grip" : 135,
+            "Wide_Stance_Barbell_Squat" : 175
+          },
+          "substitutionIDs" : [
+            "Barbell_Squat",
+            "Front_Squat_Clean_Grip",
+            "Wide_Stance_Barbell_Squat"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Barbell Full Squat"
+        },
+        {
+          "catalogExerciseID" : "Barbell_Bench_Press_-_Medium_Grip",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Barbell_Bench_Press_-_Medium_Grip" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.46,
+              "maximumGainPercent" : 10.5
+            },
+            "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.44,
+              "maximumGainPercent" : 10
+            },
+            "Dumbbell_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.55,
+              "maximumGainPercent" : 12.5
+            },
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.57,
+              "maximumGainPercent" : 12.8
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work.",
+          "slotID" : "strengthBase-full-squat-1-bench",
+          "startingLoadsPounds" : {
+            "Barbell_Bench_Press_-_Medium_Grip" : 115,
+            "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+            "Dumbbell_Bench_Press" : 45,
+            "Dumbbell_Bench_Press_with_Neutral_Grip" : 42.5
+          },
+          "substitutionIDs" : [
+            "Dumbbell_Bench_Press",
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Barbell_Incline_Bench_Press_-_Medium_Grip"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Barbell Bench Press - Medium Grip"
+        },
+        {
+          "catalogExerciseID" : "T-Bar_Row_with_Handle",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Bent_Over_Barbell_Row" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.47,
+              "maximumGainPercent" : 10.8
+            },
+            "Bent_Over_Two-Arm_Long_Bar_Row" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.5,
+              "maximumGainPercent" : 11.6
+            },
+            "Smith_Machine_Bent_Over_Row" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.54,
+              "maximumGainPercent" : 12.3
+            },
+            "T-Bar_Row_with_Handle" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.52,
+              "maximumGainPercent" : 12
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 5,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work.",
+          "slotID" : "strengthBase-full-squat-2-row",
+          "startingLoadsPounds" : {
+            "Bent_Over_Barbell_Row" : 115,
+            "Bent_Over_Two-Arm_Long_Bar_Row" : 105,
+            "Smith_Machine_Bent_Over_Row" : 115,
+            "T-Bar_Row_with_Handle" : 115
+          },
+          "substitutionIDs" : [
+            "Bent_Over_Barbell_Row",
+            "Bent_Over_Two-Arm_Long_Bar_Row",
+            "Smith_Machine_Bent_Over_Row"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "T-Bar Row with Handle"
+        },
+        {
+          "catalogExerciseID" : "Romanian_Deadlift",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Romanian_Deadlift" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.45,
+              "maximumGainPercent" : 10.5
+            },
+            "Romanian_Deadlift_from_Deficit" : {
+              "adaptationExposures" : 4,
+              "gainPercentPerExposure" : 0.39,
+              "maximumGainPercent" : 9.2
+            },
+            "Smith_Machine_Stiff-Legged_Deadlift" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.52,
+              "maximumGainPercent" : 11.8
+            },
+            "Stiff-Legged_Barbell_Deadlift" : {
+              "adaptationExposures" : 4,
+              "gainPercentPerExposure" : 0.43,
+              "maximumGainPercent" : 10
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 10,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot.",
+          "slotID" : "strengthBase-full-squat-3-rdl",
+          "startingLoadsPounds" : {
+            "Romanian_Deadlift" : 175,
+            "Romanian_Deadlift_from_Deficit" : 135,
+            "Smith_Machine_Stiff-Legged_Deadlift" : 165,
+            "Stiff-Legged_Barbell_Deadlift" : 145
+          },
+          "substitutionIDs" : [
+            "Stiff-Legged_Barbell_Deadlift",
+            "Smith_Machine_Stiff-Legged_Deadlift",
+            "Romanian_Deadlift_from_Deficit"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Romanian Deadlift"
+        },
+        {
+          "catalogExerciseID" : "Standing_Military_Press",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Barbell_Shoulder_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.45,
+              "maximumGainPercent" : 10.2
+            },
+            "Seated_Barbell_Military_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.48,
+              "maximumGainPercent" : 10.8
+            },
+            "Smith_Machine_Overhead_Shoulder_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.52,
+              "maximumGainPercent" : 11.7
+            },
+            "Standing_Military_Press" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.46,
+              "maximumGainPercent" : 10.4
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Choose a compact, stable overhead press that remains productive after the preceding compound lifts.",
+          "slotID" : "strengthBase-full-squat-4-ohp",
+          "startingLoadsPounds" : {
+            "Barbell_Shoulder_Press" : 75,
+            "Seated_Barbell_Military_Press" : 80,
+            "Smith_Machine_Overhead_Shoulder_Press" : 85,
+            "Standing_Military_Press" : 75
+          },
+          "substitutionIDs" : [
+            "Barbell_Shoulder_Press",
+            "Seated_Barbell_Military_Press",
+            "Smith_Machine_Overhead_Shoulder_Press"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Standing Military Press"
+        }
+      ],
+      "id" : "strengthBase-full-squat",
+      "title" : "Full Body · Squat & Press"
+    },
+    {
+      "exercises" : [
+        {
+          "catalogExerciseID" : "Trap_Bar_Deadlift",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 7 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Barbell_Deadlift" : {
+              "adaptationExposures" : 4,
+              "gainPercentPerExposure" : 0.42,
+              "maximumGainPercent" : 9.8
+            },
+            "Stiff-Legged_Barbell_Deadlift" : {
+              "adaptationExposures" : 4,
+              "gainPercentPerExposure" : 0.43,
+              "maximumGainPercent" : 10
+            },
+            "Sumo_Deadlift" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.44,
+              "maximumGainPercent" : 10.2
+            },
+            "Trap_Bar_Deadlift" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.47,
+              "maximumGainPercent" : 11
+            }
+          },
+          "maximumReps" : 7,
+          "minimumReps" : 7,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 10,
+          "restSeconds" : 120,
+          "role" : "anchor",
+          "selectionReason" : "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day.",
+          "slotID" : "strengthBase-full-hinge-0-hinge",
+          "startingLoadsPounds" : {
+            "Barbell_Deadlift" : 205,
+            "Stiff-Legged_Barbell_Deadlift" : 145,
+            "Sumo_Deadlift" : 195,
+            "Trap_Bar_Deadlift" : 225
+          },
+          "substitutionIDs" : [
+            "Barbell_Deadlift",
+            "Sumo_Deadlift",
+            "Stiff-Legged_Barbell_Deadlift"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Trap Bar Deadlift"
+        },
+        {
+          "catalogExerciseID" : "Incline_Dumbbell_Press",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Barbell_Incline_Bench_Press_-_Medium_Grip" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.44,
+              "maximumGainPercent" : 10
+            },
+            "Hammer_Grip_Incline_DB_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.56,
+              "maximumGainPercent" : 12.7
+            },
+            "Incline_Dumbbell_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.58,
+              "maximumGainPercent" : 13.2
+            },
+            "Smith_Machine_Incline_Bench_Press" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.54,
+              "maximumGainPercent" : 12.3
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice.",
+          "slotID" : "strengthBase-full-hinge-1-incline-db",
+          "startingLoadsPounds" : {
+            "Barbell_Incline_Bench_Press_-_Medium_Grip" : 95,
+            "Hammer_Grip_Incline_DB_Bench_Press" : 40,
+            "Incline_Dumbbell_Press" : 40,
+            "Smith_Machine_Incline_Bench_Press" : 105
+          },
+          "substitutionIDs" : [
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "Barbell_Incline_Bench_Press_-_Medium_Grip",
+            "Smith_Machine_Incline_Bench_Press"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Incline Dumbbell Press"
+        },
+        {
+          "catalogExerciseID" : "Close-Grip_Front_Lat_Pulldown",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 7,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Close-Grip_Front_Lat_Pulldown" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.59,
+              "maximumGainPercent" : 13.4
+            },
+            "Full_Range-Of-Motion_Lat_Pulldown" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.55,
+              "maximumGainPercent" : 12.6
+            },
+            "Underhand_Cable_Pulldowns" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.58,
+              "maximumGainPercent" : 13.1
+            },
+            "V-Bar_Pulldown" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.54,
+              "maximumGainPercent" : 12.4
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution.",
+          "slotID" : "strengthBase-full-hinge-2-pulldown",
+          "startingLoadsPounds" : {
+            "Close-Grip_Front_Lat_Pulldown" : 105,
+            "Full_Range-Of-Motion_Lat_Pulldown" : 95,
+            "Underhand_Cable_Pulldowns" : 100,
+            "V-Bar_Pulldown" : 105
+          },
+          "substitutionIDs" : [
+            "Full_Range-Of-Motion_Lat_Pulldown",
+            "V-Bar_Pulldown",
+            "Underhand_Cable_Pulldowns"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Close-Grip Front Lat Pulldown"
+        },
+        {
+          "catalogExerciseID" : "Split_Squat_with_Dumbbells",
+          "category" : "Hypertrophy",
+          "detail" : "3 sets × 12 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 9,
+          "loadBasis" : "perHand",
+          "loadForecasts" : {
+            "Dumbbell_Lunges" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.57,
+              "maximumGainPercent" : 13
+            },
+            "Dumbbell_Rear_Lunge" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.55,
+              "maximumGainPercent" : 12.6
+            },
+            "Smith_Single-Leg_Split_Squat" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.54,
+              "maximumGainPercent" : 12.2
+            },
+            "Split_Squat_with_Dumbbells" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.56,
+              "maximumGainPercent" : 12.8
+            }
+          },
+          "maximumReps" : 12,
+          "minimumReps" : 12,
+          "prescribedSets" : 3,
+          "progressionIncrementPounds" : 2.5,
+          "restSeconds" : 120,
+          "role" : "support",
+          "selectionReason" : "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets.",
+          "slotID" : "strengthBase-full-hinge-3-bulgarian",
+          "startingLoadsPounds" : {
+            "Dumbbell_Lunges" : 27.5,
+            "Dumbbell_Rear_Lunge" : 30,
+            "Smith_Single-Leg_Split_Squat" : 95,
+            "Split_Squat_with_Dumbbells" : 30
+          },
+          "substitutionIDs" : [
+            "Smith_Single-Leg_Split_Squat",
+            "Dumbbell_Rear_Lunge",
+            "Dumbbell_Lunges"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Split Squat with Dumbbells"
+        },
+        {
+          "catalogExerciseID" : "Cable_Crunch",
+          "category" : "Hypertrophy",
+          "detail" : "2 sets × 14 reps · stop with 3 reps in reserve",
+          "estimatedMinutes" : 4,
+          "loadBasis" : "total",
+          "loadForecasts" : {
+            "Ab_Roller" : {
+              "adaptationExposures" : 3,
+              "gainPercentPerExposure" : 0.48,
+              "maximumGainPercent" : 11
+            },
+            "Cable_Crunch" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 0.62,
+              "maximumGainPercent" : 14
+            },
+            "Cable_Reverse_Crunch" : {
+              "adaptationExposures" : 2,
+              "gainPercentPerExposure" : 0.58,
+              "maximumGainPercent" : 13.1
+            },
+            "Cable_Seated_Crunch" : {
+              "adaptationExposures" : 1,
+              "gainPercentPerExposure" : 0.6,
+              "maximumGainPercent" : 13.6
+            }
+          },
+          "maximumReps" : 14,
+          "minimumReps" : 14,
+          "prescribedSets" : 2,
+          "progressionIncrementPounds" : 5,
+          "restSeconds" : 90,
+          "role" : "signature",
+          "selectionReason" : "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression.",
+          "slotID" : "strengthBase-full-hinge-4-core",
+          "startingLoadsPounds" : {
+            "Ab_Roller" : 0,
+            "Cable_Crunch" : 50,
+            "Cable_Reverse_Crunch" : 35,
+            "Cable_Seated_Crunch" : 45
+          },
+          "substitutionIDs" : [
+            "Cable_Seated_Crunch",
+            "Ab_Roller",
+            "Cable_Reverse_Crunch"
+          ],
+          "targetRepsInReserve" : 3,
+          "title" : "Cable Crunch"
+        }
+      ],
+      "id" : "strengthBase-full-hinge",
+      "title" : "Full Body · Hinge & Pull"
+    }
+  ],
+  "sourceIDs" : [
+    "acsm_resistance_2026",
+    "acsm_resistance_progression",
+    "issn_protein_exercise"
+  ],
+  "splitID" : "strengthBase-full-body-2",
+  "splitName" : "Full Body",
+  "trainingWeekdays" : [
+    3,
+    6
+  ]
+}

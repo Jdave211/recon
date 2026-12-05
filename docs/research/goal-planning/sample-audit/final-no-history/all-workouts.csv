@@ -1,0 +1,265 @@
+week,session,exercise,sets,reps,load_lb,load_basis,RIR,planned_or_observed
+1,Upper Strength,Barbell Bench Press - Medium Grip,3,10,85,total,4,planned
+1,Upper Strength,T-Bar Row with Handle,2,10,70,total,4,planned
+1,Upper Strength,Machine Shoulder (Military) Press,2,10,55,total,4,planned
+1,Upper Strength,Close-Grip Front Lat Pulldown,2,12,70,total,3,planned
+1,Upper Strength,Triceps Pushdown,2,14,35,total,3,planned
+1,Upper Strength,Incline Dumbbell Press,2,12,30,perHand,3,planned
+1,Lower Strength,Barbell Squat,2,10,105,total,4,planned
+1,Lower Strength,Romanian Deadlift,2,10,105,total,4,planned
+1,Lower Strength,Split Squat with Dumbbells,2,12,20,perHand,3,planned
+1,Lower Strength,Smith Machine Calf Raise,2,14,40,total,3,planned
+1,Lower Strength,Cable Crunch,2,14,35,total,3,planned
+1,Upper Volume,Incline Dumbbell Press,2,12,30,perHand,3,planned
+1,Upper Volume,Seated Cable Rows,2,12,65,total,3,planned
+1,Upper Volume,Machine Shoulder (Military) Press,2,10,55,total,4,planned
+1,Upper Volume,V-Bar Pulldown,2,12,70,total,3,planned
+1,Upper Volume,Triceps Pushdown,2,14,35,total,3,planned
+1,Upper Volume,Barbell Bench Press - Medium Grip,2,10,85,total,4,planned
+1,Lower Volume,Barbell Deadlift,2,10,115,total,4,planned
+1,Lower Volume,Leg Press,2,12,115,total,3,planned
+1,Lower Volume,Seated Leg Curl,2,14,35,total,3,planned
+1,Lower Volume,Dumbbell Rear Lunge,2,12,20,perHand,3,planned
+1,Lower Volume,Calf Press On The Leg Press Machine,2,14,45,total,3,planned
+2,Upper Strength,Barbell Bench Press - Medium Grip,4,8,90,total,2,planned
+2,Upper Strength,T-Bar Row with Handle,2,8,70,total,2,planned
+2,Upper Strength,Machine Shoulder (Military) Press,2,8,55,total,2,planned
+2,Upper Strength,Underhand Cable Pulldowns,2,10,65,total,2,planned
+2,Upper Strength,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+2,Upper Strength,Hammer Grip Incline DB Bench Press,2,10,27.5,perHand,2,planned
+2,Lower Strength,Barbell Squat,2,8,110,total,2,planned
+2,Lower Strength,Stiff-Legged Barbell Deadlift,3,8,100,total,2,planned
+2,Lower Strength,Smith Single-Leg Split Squat,2,10,75,total,2,planned
+2,Lower Strength,Standing Calf Raises,2,12,40,total,2,planned
+2,Lower Strength,Cable Seated Crunch,2,12,30,total,2,planned
+2,Upper Volume,Hammer Grip Incline DB Bench Press,2,10,27.5,perHand,2,planned
+2,Upper Volume,Dumbbell Incline Row,2,10,25,perHand,2,planned
+2,Upper Volume,Smith Machine Overhead Shoulder Press,2,8,60,total,2,planned
+2,Upper Volume,V-Bar Pulldown,2,10,70,total,2,planned
+2,Upper Volume,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+2,Upper Volume,Barbell Bench Press - Medium Grip,2,8,90,total,2,planned
+2,Lower Volume,Barbell Deadlift,2,8,120,total,2,planned
+2,Lower Volume,Leg Press,2,10,120,total,2,planned
+2,Lower Volume,Lying Leg Curls,2,12,35,total,2,planned
+2,Lower Volume,Smith Single-Leg Split Squat,2,10,75,total,2,planned
+2,Lower Volume,Standing Calf Raises,2,12,40,total,2,planned
+3,Upper Strength,Barbell Bench Press - Medium Grip,4,8,90,total,2,planned
+3,Upper Strength,T-Bar Row with Handle,2,8,70,total,2,planned
+3,Upper Strength,Machine Shoulder (Military) Press,2,8,55,total,2,planned
+3,Upper Strength,Underhand Cable Pulldowns,2,10,65,total,2,planned
+3,Upper Strength,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+3,Upper Strength,Hammer Grip Incline DB Bench Press,2,10,27.5,perHand,2,planned
+3,Lower Strength,Barbell Squat,2,8,110,total,2,planned
+3,Lower Strength,Stiff-Legged Barbell Deadlift,3,8,100,total,2,planned
+3,Lower Strength,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+3,Lower Strength,Standing Calf Raises,2,12,40,total,2,planned
+3,Lower Strength,Cable Seated Crunch,2,12,30,total,2,planned
+3,Upper Volume,Hammer Grip Incline DB Bench Press,2,10,27.5,perHand,2,planned
+3,Upper Volume,Dumbbell Incline Row,2,10,25,perHand,2,planned
+3,Upper Volume,Smith Machine Overhead Shoulder Press,2,8,60,total,2,planned
+3,Upper Volume,V-Bar Pulldown,2,10,70,total,2,planned
+3,Upper Volume,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+3,Upper Volume,Barbell Bench Press - Medium Grip,2,8,90,total,2,planned
+3,Lower Volume,Barbell Deadlift,2,8,120,total,2,planned
+3,Lower Volume,Leg Press,2,10,120,total,2,planned
+3,Lower Volume,Lying Leg Curls,2,12,35,total,2,planned
+3,Lower Volume,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+3,Lower Volume,Standing Calf Raises,2,12,40,total,2,planned
+4,Upper Strength,Barbell Bench Press - Medium Grip,4,8,90,total,2,planned
+4,Upper Strength,T-Bar Row with Handle,2,8,75,total,2,planned
+4,Upper Strength,Machine Shoulder (Military) Press,2,8,55,total,2,planned
+4,Upper Strength,Underhand Cable Pulldowns,2,10,65,total,2,planned
+4,Upper Strength,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+4,Upper Strength,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+4,Lower Strength,Barbell Squat,2,8,110,total,2,planned
+4,Lower Strength,Stiff-Legged Barbell Deadlift,3,8,100,total,2,planned
+4,Lower Strength,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+4,Lower Strength,Standing Calf Raises,2,12,40,total,2,planned
+4,Lower Strength,Cable Seated Crunch,2,12,30,total,2,planned
+4,Upper Volume,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+4,Upper Volume,Dumbbell Incline Row,2,10,25,perHand,2,planned
+4,Upper Volume,Smith Machine Overhead Shoulder Press,2,8,60,total,2,planned
+4,Upper Volume,V-Bar Pulldown,2,10,75,total,2,planned
+4,Upper Volume,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+4,Upper Volume,Barbell Bench Press - Medium Grip,2,8,90,total,2,planned
+4,Lower Volume,Barbell Deadlift,2,8,120,total,2,planned
+4,Lower Volume,Leg Press,2,10,120,total,2,planned
+4,Lower Volume,Lying Leg Curls,2,12,35,total,2,planned
+4,Lower Volume,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+4,Lower Volume,Standing Calf Raises,2,12,40,total,2,planned
+5,Upper Strength,Barbell Bench Press - Medium Grip,4,8,95,total,2,planned
+5,Upper Strength,T-Bar Row with Handle,2,8,75,total,2,planned
+5,Upper Strength,Machine Shoulder (Military) Press,2,8,60,total,2,planned
+5,Upper Strength,Underhand Cable Pulldowns,2,10,70,total,2,planned
+5,Upper Strength,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+5,Upper Strength,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+5,Lower Strength,Barbell Squat,2,8,110,total,2,planned
+5,Lower Strength,Stiff-Legged Barbell Deadlift,3,8,100,total,2,planned
+5,Lower Strength,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+5,Lower Strength,Standing Calf Raises,2,12,45,total,2,planned
+5,Lower Strength,Cable Seated Crunch,2,12,30,total,2,planned
+5,Upper Volume,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+5,Upper Volume,Dumbbell Incline Row,2,10,25,perHand,2,planned
+5,Upper Volume,Smith Machine Overhead Shoulder Press,2,8,65,total,2,planned
+5,Upper Volume,V-Bar Pulldown,2,10,75,total,2,planned
+5,Upper Volume,Dumbbell Bicep Curl,2,12,17.5,perHand,2,planned
+5,Upper Volume,Barbell Bench Press - Medium Grip,2,8,95,total,2,planned
+5,Lower Volume,Barbell Deadlift,2,8,120,total,2,planned
+5,Lower Volume,Leg Press,2,10,120,total,2,planned
+5,Lower Volume,Lying Leg Curls,2,12,35,total,2,planned
+5,Lower Volume,Smith Single-Leg Split Squat,2,10,80,total,2,planned
+5,Lower Volume,Standing Calf Raises,2,12,45,total,2,planned
+6,Upper Strength,Barbell Bench Press - Medium Grip,4,8,95,total,2,planned
+6,Upper Strength,T-Bar Row with Handle,2,8,75,total,2,planned
+6,Upper Strength,Machine Shoulder (Military) Press,2,8,60,total,2,planned
+6,Upper Strength,Underhand Cable Pulldowns,2,10,70,total,2,planned
+6,Upper Strength,Dumbbell Bicep Curl,2,12,20,perHand,2,planned
+6,Upper Strength,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+6,Lower Strength,Barbell Squat,2,8,110,total,2,planned
+6,Lower Strength,Stiff-Legged Barbell Deadlift,3,8,100,total,2,planned
+6,Lower Strength,Smith Single-Leg Split Squat,2,10,85,total,2,planned
+6,Lower Strength,Standing Calf Raises,2,12,45,total,2,planned
+6,Lower Strength,Cable Seated Crunch,2,12,30,total,2,planned
+6,Upper Volume,Hammer Grip Incline DB Bench Press,2,10,30,perHand,2,planned
+6,Upper Volume,Dumbbell Incline Row,2,10,25,perHand,2,planned
+6,Upper Volume,Smith Machine Overhead Shoulder Press,2,8,65,total,2,planned
+6,Upper Volume,V-Bar Pulldown,2,10,75,total,2,planned
+6,Upper Volume,Dumbbell Bicep Curl,2,12,20,perHand,2,planned
+6,Upper Volume,Barbell Bench Press - Medium Grip,2,8,95,total,2,planned
+6,Lower Volume,Barbell Deadlift,2,8,120,total,2,planned
+6,Lower Volume,Leg Press,2,10,125,total,2,planned
+6,Lower Volume,Lying Leg Curls,2,12,35,total,2,planned
+6,Lower Volume,Smith Single-Leg Split Squat,2,10,85,total,2,planned
+6,Lower Volume,Standing Calf Raises,2,12,45,total,2,planned
+7,Upper Strength,Barbell Bench Press - Medium Grip,3,9,85,total,5,planned
+7,Upper Strength,T-Bar Row with Handle,1,9,65,total,5,planned
+7,Upper Strength,Machine Shoulder (Military) Press,1,9,50,total,5,planned
+7,Upper Strength,Close-Grip Front Lat Pulldown,1,11,65,total,4,planned
+7,Upper Strength,Triceps Pushdown,1,13,30,total,4,planned
+7,Upper Strength,Incline Dumbbell Press,1,11,27.5,perHand,4,planned
+7,Lower Strength,Barbell Squat,1,9,100,total,5,planned
+7,Lower Strength,Romanian Deadlift,1,9,100,total,5,planned
+7,Lower Strength,Split Squat with Dumbbells,1,11,17.5,perHand,4,planned
+7,Lower Strength,Smith Machine Calf Raise,1,13,35,total,4,planned
+7,Lower Strength,Cable Crunch,1,13,30,total,4,planned
+7,Upper Volume,Incline Dumbbell Press,1,11,27.5,perHand,4,planned
+7,Upper Volume,Seated Cable Rows,1,11,60,total,4,planned
+7,Upper Volume,Machine Shoulder (Military) Press,1,9,55,total,5,planned
+7,Upper Volume,V-Bar Pulldown,1,11,65,total,4,planned
+7,Upper Volume,Triceps Pushdown,1,13,30,total,4,planned
+7,Upper Volume,Barbell Bench Press - Medium Grip,1,9,85,total,5,planned
+7,Lower Volume,Barbell Deadlift,1,9,105,total,5,planned
+7,Lower Volume,Leg Press,1,11,110,total,4,planned
+7,Lower Volume,Seated Leg Curl,1,13,30,total,4,planned
+7,Lower Volume,Dumbbell Rear Lunge,1,11,17.5,perHand,4,planned
+7,Lower Volume,Calf Press On The Leg Press Machine,1,13,40,total,4,planned
+8,Upper Strength,Barbell Bench Press - Medium Grip,5,6,100,total,2,planned
+8,Upper Strength,T-Bar Row with Handle,3,6,80,total,2,planned
+8,Upper Strength,Machine Shoulder (Military) Press,2,6,60,total,2,planned
+8,Upper Strength,Full Range-Of-Motion Lat Pulldown,2,8,75,total,2,planned
+8,Upper Strength,Close-Grip Standing Barbell Curl,2,10,30,total,2,planned
+8,Upper Strength,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+8,Lower Strength,Barbell Squat,3,6,115,total,2,planned
+8,Lower Strength,Stiff-Legged Dumbbell Deadlift,2,6,32.5,perHand,2,planned
+8,Lower Strength,Barbell Step Ups,2,8,60,total,2,planned
+8,Lower Strength,Barbell Seated Calf Raise,2,10,40,total,2,planned
+8,Lower Strength,Cable Reverse Crunch,2,10,25,total,2,planned
+8,Upper Volume,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+8,Upper Volume,Elevated Cable Rows,2,8,60,total,2,planned
+8,Upper Volume,Standing Military Press,2,6,60,total,2,planned
+8,Upper Volume,V-Bar Pulldown,2,8,80,total,2,planned
+8,Upper Volume,Close-Grip Standing Barbell Curl,2,10,30,total,2,planned
+8,Upper Volume,Barbell Bench Press - Medium Grip,3,6,100,total,2,planned
+8,Lower Volume,Barbell Deadlift,3,6,130,total,2,planned
+8,Lower Volume,Leg Press,2,8,130,total,2,planned
+8,Lower Volume,Glute Ham Raise,2,10,10,total,2,planned
+8,Lower Volume,Barbell Step Ups,2,8,60,total,2,planned
+8,Lower Volume,Barbell Seated Calf Raise,2,10,40,total,2,planned
+9,Upper Strength,Barbell Bench Press - Medium Grip,5,6,105,total,2,planned
+9,Upper Strength,T-Bar Row with Handle,3,6,80,total,2,planned
+9,Upper Strength,Machine Shoulder (Military) Press,2,6,65,total,2,planned
+9,Upper Strength,Full Range-Of-Motion Lat Pulldown,2,8,75,total,2,planned
+9,Upper Strength,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+9,Upper Strength,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+9,Lower Strength,Barbell Squat,3,6,120,total,2,planned
+9,Lower Strength,Stiff-Legged Dumbbell Deadlift,2,6,32.5,perHand,2,planned
+9,Lower Strength,Barbell Step Ups,2,8,60,total,2,planned
+9,Lower Strength,Barbell Seated Calf Raise,2,10,40,total,2,planned
+9,Lower Strength,Cable Reverse Crunch,2,10,25,total,2,planned
+9,Upper Volume,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+9,Upper Volume,Elevated Cable Rows,2,8,60,total,2,planned
+9,Upper Volume,Standing Military Press,2,6,60,total,2,planned
+9,Upper Volume,V-Bar Pulldown,2,8,80,total,2,planned
+9,Upper Volume,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+9,Upper Volume,Barbell Bench Press - Medium Grip,3,6,105,total,2,planned
+9,Lower Volume,Barbell Deadlift,3,6,130,total,2,planned
+9,Lower Volume,Leg Press,2,8,130,total,2,planned
+9,Lower Volume,Glute Ham Raise,2,10,10,total,2,planned
+9,Lower Volume,Barbell Step Ups,2,8,60,total,2,planned
+9,Lower Volume,Barbell Seated Calf Raise,2,10,40,total,2,planned
+10,Upper Strength,Barbell Bench Press - Medium Grip,5,6,105,total,2,planned
+10,Upper Strength,T-Bar Row with Handle,3,6,80,total,2,planned
+10,Upper Strength,Machine Shoulder (Military) Press,2,6,65,total,2,planned
+10,Upper Strength,Full Range-Of-Motion Lat Pulldown,2,8,75,total,2,planned
+10,Upper Strength,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+10,Upper Strength,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+10,Lower Strength,Barbell Squat,3,6,120,total,2,planned
+10,Lower Strength,Stiff-Legged Dumbbell Deadlift,2,6,35,perHand,2,planned
+10,Lower Strength,Barbell Step Ups,2,8,60,total,2,planned
+10,Lower Strength,Barbell Seated Calf Raise,2,10,40,total,2,planned
+10,Lower Strength,Cable Reverse Crunch,2,10,25,total,2,planned
+10,Upper Volume,Barbell Incline Bench Press - Medium Grip,2,8,85,total,2,planned
+10,Upper Volume,Elevated Cable Rows,2,8,60,total,2,planned
+10,Upper Volume,Standing Military Press,2,6,60,total,2,planned
+10,Upper Volume,V-Bar Pulldown,2,8,80,total,2,planned
+10,Upper Volume,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+10,Upper Volume,Barbell Bench Press - Medium Grip,3,6,105,total,2,planned
+10,Lower Volume,Barbell Deadlift,3,6,130,total,2,planned
+10,Lower Volume,Leg Press,2,8,135,total,2,planned
+10,Lower Volume,Glute Ham Raise,2,10,10,total,2,planned
+10,Lower Volume,Barbell Step Ups,2,8,60,total,2,planned
+10,Lower Volume,Barbell Seated Calf Raise,2,10,40,total,2,planned
+11,Upper Strength,Barbell Bench Press - Medium Grip,5,6,110,total,2,planned
+11,Upper Strength,T-Bar Row with Handle,3,6,80,total,2,planned
+11,Upper Strength,Machine Shoulder (Military) Press,2,6,65,total,2,planned
+11,Upper Strength,Full Range-Of-Motion Lat Pulldown,2,8,75,total,2,planned
+11,Upper Strength,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+11,Upper Strength,Barbell Incline Bench Press - Medium Grip,2,8,90,total,2,planned
+11,Lower Strength,Barbell Squat,3,6,120,total,2,planned
+11,Lower Strength,Stiff-Legged Dumbbell Deadlift,2,6,35,perHand,2,planned
+11,Lower Strength,Barbell Step Ups,2,8,65,total,2,planned
+11,Lower Strength,Barbell Seated Calf Raise,2,10,40,total,2,planned
+11,Lower Strength,Cable Reverse Crunch,2,10,25,total,2,planned
+11,Upper Volume,Barbell Incline Bench Press - Medium Grip,2,8,90,total,2,planned
+11,Upper Volume,Elevated Cable Rows,2,8,65,total,2,planned
+11,Upper Volume,Standing Military Press,2,6,60,total,2,planned
+11,Upper Volume,V-Bar Pulldown,2,8,80,total,2,planned
+11,Upper Volume,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+11,Upper Volume,Barbell Bench Press - Medium Grip,3,6,110,total,2,planned
+11,Lower Volume,Barbell Deadlift,3,6,130,total,2,planned
+11,Lower Volume,Leg Press,2,8,135,total,2,planned
+11,Lower Volume,Glute Ham Raise,2,10,10,total,2,planned
+11,Lower Volume,Barbell Step Ups,2,8,65,total,2,planned
+11,Lower Volume,Barbell Seated Calf Raise,2,10,40,total,2,planned
+12,Upper Strength,Barbell Bench Press - Medium Grip,5,6,110,total,2,planned
+12,Upper Strength,T-Bar Row with Handle,3,6,80,total,2,planned
+12,Upper Strength,Machine Shoulder (Military) Press,2,6,65,total,2,planned
+12,Upper Strength,Full Range-Of-Motion Lat Pulldown,2,8,75,total,2,planned
+12,Upper Strength,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+12,Upper Strength,Barbell Incline Bench Press - Medium Grip,2,8,90,total,2,planned
+12,Lower Strength,Barbell Squat,3,6,120,total,2,planned
+12,Lower Strength,Stiff-Legged Dumbbell Deadlift,2,6,35,perHand,2,planned
+12,Lower Strength,Barbell Step Ups,2,8,65,total,2,planned
+12,Lower Strength,Barbell Seated Calf Raise,2,10,40,total,2,planned
+12,Lower Strength,Cable Reverse Crunch,2,10,25,total,2,planned
+12,Upper Volume,Barbell Incline Bench Press - Medium Grip,2,8,90,total,2,planned
+12,Upper Volume,Elevated Cable Rows,2,8,65,total,2,planned
+12,Upper Volume,Standing Military Press,2,6,65,total,2,planned
+12,Upper Volume,V-Bar Pulldown,2,8,80,total,2,planned
+12,Upper Volume,Close-Grip Standing Barbell Curl,2,10,35,total,2,planned
+12,Upper Volume,Barbell Bench Press - Medium Grip,3,6,110,total,2,planned
+12,Lower Volume,Barbell Deadlift,3,6,130,total,2,planned
+12,Lower Volume,Leg Press,2,8,135,total,2,planned
+12,Lower Volume,Glute Ham Raise,2,10,10,total,2,planned
+12,Lower Volume,Barbell Step Ups,2,8,65,total,2,planned
+12,Lower Volume,Barbell Seated Calf Raise,2,10,40,total,2,planned

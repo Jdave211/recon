@@ -1,0 +1,55 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 2221,
+      "carbsGrams" : 250,
+      "fatGrams" : 61,
+      "proteinGrams" : 168
+    },
+    "bmrCalories" : 1805,
+    "effectiveWeeks" : 13,
+    "guidance" : [
+      "Aim for 168g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 61g fat and 250g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 2221 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 2798,
+    "restDay" : {
+      "calories" : 2101,
+      "carbsGrams" : 226,
+      "fatGrams" : 58,
+      "proteinGrams" : 168
+    },
+    "safetyStatus" : "recommended",
+    "summary" : "Starting estimate: about 13 weeks at the prescribed calories. Reassess after 14 days of reliable logs. -577 kcal from estimated maintenance, about 1.2 lb\/week of scale loss.",
+    "trainingDay" : {
+      "calories" : 2311,
+      "carbsGrams" : 265,
+      "fatGrams" : 64,
+      "proteinGrams" : 168
+    },
+    "weeklyWeightChangePounds" : -1.1539999999999999
+  },
+  "sample" : {
+    "age" : 30,
+    "equipment" : [
+      "dumbbells",
+      "fullGym"
+    ],
+    "equipmentDescription" : "Full gym",
+    "experience" : "intermediate",
+    "goal" : "cut",
+    "heightInches" : 70,
+    "minutesPerSession" : 60,
+    "reportedRecency" : "currentlyLifting",
+    "requestedWeeks" : 12,
+    "resolvedWeeks" : 13,
+    "sex" : "male",
+    "targetPounds" : 170,
+    "trainingDays" : 4,
+    "weightPounds" : 185,
+    "withLoggedHistory" : false
+  }
+}

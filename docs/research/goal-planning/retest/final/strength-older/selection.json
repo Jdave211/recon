@@ -1,0 +1,469 @@
+{
+  "selectedSplitID": "strengthBase-full-body-2",
+  "rationale": "Two full-body days preserve strength practice, balanced coverage, and recovery within the 60-minute limit. Advanced status supports credible opening loads, while maintenance energy and absent lift logs favor modest growth after practice exposures.",
+  "sourceIDs": [
+    "acsm_resistance_2026",
+    "acsm_resistance_progression",
+    "issn_protein_exercise"
+  ],
+  "model": "gpt-5.6-sol",
+  "sessions": [
+    {
+      "sessionID": "strengthBase-full-squat",
+      "title": "Full Body · Squat & Press",
+      "exercises": [
+        {
+          "slotID": "strengthBase-full-squat-0-squat",
+          "catalogExerciseID": "Barbell_Full_Squat",
+          "substitutionIDs": [
+            "Barbell_Squat",
+            "Front_Squat_Clean_Grip",
+            "Wide_Stance_Barbell_Squat"
+          ],
+          "selectionReason": "Prioritize a stable bilateral squat that supports heavy five-rep practice and straightforward loading."
+        },
+        {
+          "slotID": "strengthBase-full-squat-1-bench",
+          "catalogExerciseID": "Barbell_Bench_Press_-_Medium_Grip",
+          "substitutionIDs": [
+            "Dumbbell_Bench_Press",
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Barbell_Incline_Bench_Press_-_Medium_Grip"
+          ],
+          "selectionReason": "A stable press with strong chest and triceps overlap best supports repeatable five-rep strength work."
+        },
+        {
+          "slotID": "strengthBase-full-squat-2-row",
+          "catalogExerciseID": "T-Bar_Row_with_Handle",
+          "substitutionIDs": [
+            "Bent_Over_Barbell_Row",
+            "Bent_Over_Two-Arm_Long_Bar_Row",
+            "Smith_Machine_Bent_Over_Row"
+          ],
+          "selectionReason": "Favor a loadable bilateral row that trains the back heavily without excessive fatigue before the hinge work."
+        },
+        {
+          "slotID": "strengthBase-full-squat-3-rdl",
+          "catalogExerciseID": "Romanian_Deadlift",
+          "substitutionIDs": [
+            "Stiff-Legged_Barbell_Deadlift",
+            "Smith_Machine_Stiff-Legged_Deadlift",
+            "Romanian_Deadlift_from_Deficit"
+          ],
+          "selectionReason": "Direct hamstring and glute loading, controlled eccentric work, and low novelty matter most in this slot."
+        },
+        {
+          "slotID": "strengthBase-full-squat-4-ohp",
+          "catalogExerciseID": "Standing_Military_Press",
+          "substitutionIDs": [
+            "Barbell_Shoulder_Press",
+            "Seated_Barbell_Military_Press",
+            "Smith_Machine_Overhead_Shoulder_Press"
+          ],
+          "selectionReason": "Choose a compact, stable overhead press that remains productive after the preceding compound lifts."
+        }
+      ]
+    },
+    {
+      "sessionID": "strengthBase-full-hinge",
+      "title": "Full Body · Hinge & Pull",
+      "exercises": [
+        {
+          "slotID": "strengthBase-full-hinge-0-hinge",
+          "catalogExerciseID": "Trap_Bar_Deadlift",
+          "substitutionIDs": [
+            "Barbell_Deadlift",
+            "Sumo_Deadlift",
+            "Stiff-Legged_Barbell_Deadlift"
+          ],
+          "selectionReason": "This anchor needs a strong, technically repeatable hinge that complements rather than duplicates the squat day."
+        },
+        {
+          "slotID": "strengthBase-full-hinge-1-incline-db",
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "substitutionIDs": [
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "Barbell_Incline_Bench_Press_-_Medium_Grip",
+            "Smith_Machine_Incline_Bench_Press"
+          ],
+          "selectionReason": "Upper-chest and shoulder overlap, stable ten-rep execution, and manageable fatigue drive this support choice."
+        },
+        {
+          "slotID": "strengthBase-full-hinge-2-pulldown",
+          "catalogExerciseID": "Close-Grip_Front_Lat_Pulldown",
+          "substitutionIDs": [
+            "Full_Range-Of-Motion_Lat_Pulldown",
+            "V-Bar_Pulldown",
+            "Underhand_Cable_Pulldowns"
+          ],
+          "selectionReason": "Favor a full-range vertical pull with easy load adjustment and reliable lat and biceps contribution."
+        },
+        {
+          "slotID": "strengthBase-full-hinge-3-bulgarian",
+          "catalogExerciseID": "Split_Squat_with_Dumbbells",
+          "substitutionIDs": [
+            "Smith_Single-Leg_Split_Squat",
+            "Dumbbell_Rear_Lunge",
+            "Dumbbell_Lunges"
+          ],
+          "selectionReason": "Stable unilateral loading and close quadriceps-glute overlap are essential across four ten-rep sets."
+        },
+        {
+          "slotID": "strengthBase-full-hinge-4-core",
+          "catalogExerciseID": "Cable_Crunch",
+          "substitutionIDs": [
+            "Cable_Seated_Crunch",
+            "Ab_Roller",
+            "Cable_Reverse_Crunch"
+          ],
+          "selectionReason": "Prefer direct abdominal work that fits the short slot and permits clear rep or load progression."
+        }
+      ]
+    }
+  ],
+  "loadEstimates": [
+    {
+      "catalogExerciseID": "Barbell_Full_Squat",
+      "loadPounds": 185,
+      "progression": {
+        "gainPercentPerExposure": 0.48,
+        "maximumGainPercent": 11.5,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Barbell_Squat",
+      "loadPounds": 185,
+      "progression": {
+        "gainPercentPerExposure": 0.5,
+        "maximumGainPercent": 12,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Front_Squat_Clean_Grip",
+      "loadPounds": 135,
+      "progression": {
+        "gainPercentPerExposure": 0.45,
+        "maximumGainPercent": 10.8,
+        "adaptationExposures": 4
+      }
+    },
+    {
+      "catalogExerciseID": "Wide_Stance_Barbell_Squat",
+      "loadPounds": 175,
+      "progression": {
+        "gainPercentPerExposure": 0.47,
+        "maximumGainPercent": 11,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Barbell_Bench_Press_-_Medium_Grip",
+      "loadPounds": 115,
+      "progression": {
+        "gainPercentPerExposure": 0.46,
+        "maximumGainPercent": 10.5,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Bench_Press",
+      "loadPounds": 45,
+      "progression": {
+        "gainPercentPerExposure": 0.55,
+        "maximumGainPercent": 12.5,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Bench_Press_with_Neutral_Grip",
+      "loadPounds": 42.5,
+      "progression": {
+        "gainPercentPerExposure": 0.57,
+        "maximumGainPercent": 12.8,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "loadPounds": 95,
+      "progression": {
+        "gainPercentPerExposure": 0.44,
+        "maximumGainPercent": 10,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "T-Bar_Row_with_Handle",
+      "loadPounds": 115,
+      "progression": {
+        "gainPercentPerExposure": 0.52,
+        "maximumGainPercent": 12,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Bent_Over_Barbell_Row",
+      "loadPounds": 115,
+      "progression": {
+        "gainPercentPerExposure": 0.47,
+        "maximumGainPercent": 10.8,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Bent_Over_Two-Arm_Long_Bar_Row",
+      "loadPounds": 105,
+      "progression": {
+        "gainPercentPerExposure": 0.5,
+        "maximumGainPercent": 11.6,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Smith_Machine_Bent_Over_Row",
+      "loadPounds": 115,
+      "progression": {
+        "gainPercentPerExposure": 0.54,
+        "maximumGainPercent": 12.3,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Romanian_Deadlift",
+      "loadPounds": 175,
+      "progression": {
+        "gainPercentPerExposure": 0.45,
+        "maximumGainPercent": 10.5,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Stiff-Legged_Barbell_Deadlift",
+      "loadPounds": 145,
+      "progression": {
+        "gainPercentPerExposure": 0.43,
+        "maximumGainPercent": 10,
+        "adaptationExposures": 4
+      }
+    },
+    {
+      "catalogExerciseID": "Smith_Machine_Stiff-Legged_Deadlift",
+      "loadPounds": 165,
+      "progression": {
+        "gainPercentPerExposure": 0.52,
+        "maximumGainPercent": 11.8,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Romanian_Deadlift_from_Deficit",
+      "loadPounds": 135,
+      "progression": {
+        "gainPercentPerExposure": 0.39,
+        "maximumGainPercent": 9.2,
+        "adaptationExposures": 4
+      }
+    },
+    {
+      "catalogExerciseID": "Standing_Military_Press",
+      "loadPounds": 75,
+      "progression": {
+        "gainPercentPerExposure": 0.46,
+        "maximumGainPercent": 10.4,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Barbell_Shoulder_Press",
+      "loadPounds": 75,
+      "progression": {
+        "gainPercentPerExposure": 0.45,
+        "maximumGainPercent": 10.2,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Seated_Barbell_Military_Press",
+      "loadPounds": 80,
+      "progression": {
+        "gainPercentPerExposure": 0.48,
+        "maximumGainPercent": 10.8,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Smith_Machine_Overhead_Shoulder_Press",
+      "loadPounds": 85,
+      "progression": {
+        "gainPercentPerExposure": 0.52,
+        "maximumGainPercent": 11.7,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Trap_Bar_Deadlift",
+      "loadPounds": 225,
+      "progression": {
+        "gainPercentPerExposure": 0.47,
+        "maximumGainPercent": 11,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Barbell_Deadlift",
+      "loadPounds": 205,
+      "progression": {
+        "gainPercentPerExposure": 0.42,
+        "maximumGainPercent": 9.8,
+        "adaptationExposures": 4
+      }
+    },
+    {
+      "catalogExerciseID": "Sumo_Deadlift",
+      "loadPounds": 195,
+      "progression": {
+        "gainPercentPerExposure": 0.44,
+        "maximumGainPercent": 10.2,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Incline_Dumbbell_Press",
+      "loadPounds": 40,
+      "progression": {
+        "gainPercentPerExposure": 0.58,
+        "maximumGainPercent": 13.2,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Hammer_Grip_Incline_DB_Bench_Press",
+      "loadPounds": 40,
+      "progression": {
+        "gainPercentPerExposure": 0.56,
+        "maximumGainPercent": 12.7,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Smith_Machine_Incline_Bench_Press",
+      "loadPounds": 105,
+      "progression": {
+        "gainPercentPerExposure": 0.54,
+        "maximumGainPercent": 12.3,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Close-Grip_Front_Lat_Pulldown",
+      "loadPounds": 105,
+      "progression": {
+        "gainPercentPerExposure": 0.59,
+        "maximumGainPercent": 13.4,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Full_Range-Of-Motion_Lat_Pulldown",
+      "loadPounds": 95,
+      "progression": {
+        "gainPercentPerExposure": 0.55,
+        "maximumGainPercent": 12.6,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "V-Bar_Pulldown",
+      "loadPounds": 105,
+      "progression": {
+        "gainPercentPerExposure": 0.54,
+        "maximumGainPercent": 12.4,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Underhand_Cable_Pulldowns",
+      "loadPounds": 100,
+      "progression": {
+        "gainPercentPerExposure": 0.58,
+        "maximumGainPercent": 13.1,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Split_Squat_with_Dumbbells",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 0.56,
+        "maximumGainPercent": 12.8,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Smith_Single-Leg_Split_Squat",
+      "loadPounds": 95,
+      "progression": {
+        "gainPercentPerExposure": 0.54,
+        "maximumGainPercent": 12.2,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Rear_Lunge",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 0.55,
+        "maximumGainPercent": 12.6,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Lunges",
+      "loadPounds": 27.5,
+      "progression": {
+        "gainPercentPerExposure": 0.57,
+        "maximumGainPercent": 13,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Cable_Crunch",
+      "loadPounds": 50,
+      "progression": {
+        "gainPercentPerExposure": 0.62,
+        "maximumGainPercent": 14,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Cable_Seated_Crunch",
+      "loadPounds": 45,
+      "progression": {
+        "gainPercentPerExposure": 0.6,
+        "maximumGainPercent": 13.6,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Ab_Roller",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 0.48,
+        "maximumGainPercent": 11,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Cable_Reverse_Crunch",
+      "loadPounds": 35,
+      "progression": {
+        "gainPercentPerExposure": 0.58,
+        "maximumGainPercent": 13.1,
+        "adaptationExposures": 2
+      }
+    }
+  ],
+  "providerRequestID": "req_1e814634dd1b45d089523eb70d330e29"
+}

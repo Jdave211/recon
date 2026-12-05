@@ -1,0 +1,485 @@
+{
+  "allowsExerciseReuseAcrossSessions" : true,
+  "blocks" : [
+    {
+      "anchorSetDelta" : -1,
+      "focus" : "Accumulate balanced muscle-building work with deliberate variation. Start with clean reps and room to recover.",
+      "id" : "hypertrophyBuilder-block-1",
+      "isRecovery" : false,
+      "kind" : "onRamp",
+      "repDelta" : 2,
+      "rirDelta" : 1,
+      "rotatesSupportExercises" : false,
+      "supportSetDelta" : -1,
+      "title" : "Establish",
+      "weekEnd" : 3,
+      "weekStart" : 1
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "hypertrophyBuilder-block-2",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "repDelta" : 0,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 1,
+      "title" : "Build",
+      "weekEnd" : 7,
+      "weekStart" : 4
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Apply the foundation with harder targets and purposeful support variation.",
+      "id" : "hypertrophyBuilder-block-3",
+      "isRecovery" : false,
+      "kind" : "realization",
+      "repDelta" : -1,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 1,
+      "title" : "Progress",
+      "weekEnd" : 11,
+      "weekStart" : 8
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Make the current workload repeatable before the next progression.",
+      "id" : "hypertrophyBuilder-block-4",
+      "isRecovery" : false,
+      "kind" : "foundation",
+      "repDelta" : 0,
+      "rirDelta" : 0,
+      "rotatesSupportExercises" : false,
+      "supportSetDelta" : 0,
+      "title" : "Consolidate",
+      "weekEnd" : 12,
+      "weekStart" : 12
+    }
+  ],
+  "catalogVersion" : "2026.08.15-plan-v1",
+  "conditioningActivities" : [
+    "walking"
+  ],
+  "dailyStepTarget" : 7000,
+  "durationWeeks" : 12,
+  "equipment" : [
+    "bodyweight"
+  ],
+  "excludedExerciseIDs" : [
+    "Adductor",
+    "Adductor_Groin",
+    "All_Fours_Quad_Stretch",
+    "Ankle_On_The_Knee",
+    "Anterior_Tibialis-SMR",
+    "Behind_Head_Chest_Stretch",
+    "Brachialis-SMR",
+    "Calf_Stretch_Elbows_Against_Wall",
+    "Calf_Stretch_Hands_Against_Wall",
+    "Calves-SMR",
+    "Cat_Stretch",
+    "Chair_Leg_Extended_Stretch",
+    "Chair_Lower_Back_Stretch",
+    "Chair_Upper_Body_Stretch",
+    "Chest_And_Front_Of_Shoulder_Stretch",
+    "Chest_Stretch_on_Stability_Ball",
+    "Childs_Pose",
+    "Chin_To_Chest_Stretch",
+    "Crucifix",
+    "Dancers_Stretch",
+    "Downward_Facing_Balance",
+    "Elbows_Back",
+    "Foot-SMR",
+    "Groin_and_Back_Stretch",
+    "Hamstring-SMR",
+    "Hamstring_Stretch",
+    "Hug_A_Ball",
+    "Hug_Knees_To_Chest",
+    "IT_Band_and_Glute_Stretch",
+    "Iliotibial_Tract-SMR",
+    "Intermediate_Groin_Stretch",
+    "Intermediate_Hip_Flexor_and_Quad_Stretch",
+    "Isometric_Chest_Squeezes",
+    "Isometric_Neck_Exercise_-_Front_And_Back",
+    "Isometric_Neck_Exercise_-_Sides",
+    "Knee_Across_The_Body",
+    "Kneeling_Forearm_Stretch",
+    "Kneeling_Hip_Flexor",
+    "Latissimus_Dorsi-SMR",
+    "Looking_At_Ceiling",
+    "Lower_Back-SMR",
+    "Lower_Back_Curl",
+    "Lying_Bent_Leg_Groin",
+    "Lying_Crossover",
+    "Lying_Glute",
+    "Lying_Hamstring",
+    "Middle_Back_Stretch",
+    "Neck-SMR",
+    "On-Your-Back_Quad_Stretch",
+    "On_Your_Side_Quad_Stretch",
+    "One_Arm_Against_Wall",
+    "One_Half_Locust",
+    "One_Handed_Hang",
+    "One_Knee_To_Chest",
+    "Overhead_Lat",
+    "Overhead_Stretch",
+    "Overhead_Triceps",
+    "Pelvic_Tilt_Into_Bridge",
+    "Peroneals-SMR",
+    "Peroneals_Stretch",
+    "Piriformis-SMR",
+    "Plank",
+    "Plate_Pinch",
+    "Posterior_Tibialis_Stretch",
+    "Prone_Manual_Hamstring",
+    "Pyramid",
+    "Quad_Stretch",
+    "Quadriceps-SMR",
+    "Rhomboids-SMR",
+    "Round_The_World_Shoulder_Stretch",
+    "Runners_Stretch",
+    "Seated_Biceps",
+    "Seated_Calf_Stretch",
+    "Seated_Floor_Hamstring_Stretch",
+    "Seated_Front_Deltoid",
+    "Seated_Glute",
+    "Seated_Hamstring",
+    "Seated_Hamstring_and_Calf_Stretch",
+    "Seated_Overhead_Stretch",
+    "Side-Lying_Floor_Stretch",
+    "Side_Bridge",
+    "Side_Lying_Groin_Stretch",
+    "Side_Neck_Stretch",
+    "Side_Wrist_Pull",
+    "Spinal_Stretch",
+    "Standing_Biceps_Stretch",
+    "Standing_Elevated_Quad_Stretch",
+    "Standing_Gastrocnemius_Calf_Stretch",
+    "Standing_Hamstring_and_Calf_Stretch",
+    "Standing_Hip_Flexors",
+    "Standing_Lateral_Stretch",
+    "Standing_Olympic_Plate_Hand_Squeeze",
+    "Standing_Pelvic_Tilt",
+    "Standing_Soleus_And_Achilles_Stretch",
+    "Standing_Toe_Touches",
+    "Stomach_Vacuum",
+    "Superman",
+    "The_Straddle",
+    "Tricep_Side_Stretch",
+    "Triceps_Stretch",
+    "Upper_Back-Leg_Grab",
+    "Upper_Back_Stretch",
+    "Upward_Stretch",
+    "Worlds_Greatest_Stretch"
+  ],
+  "experience" : "beginner",
+  "focusRegions" : [
+    "glutes",
+    "shoulders"
+  ],
+  "goal" : "bulk",
+  "loadContext" : {
+    "age" : 35,
+    "bodyWeightPounds" : 140,
+    "calorieBalanceFraction" : 0.05737704918032787,
+    "experience" : "beginner",
+    "forecastVersion" : 1,
+    "heightInches" : 65,
+    "liftingRecency" : "neverLifted",
+    "recentLifts" : [
+
+    ],
+    "returningToTraining" : false,
+    "startingLoadPolicyVersion" : 2
+  },
+  "maximumExercisesPerSession" : 4,
+  "policyVersion" : 10,
+  "programID" : "hypertrophyBuilder",
+  "requiredMovementPatterns" : [
+    "hinge",
+    "horizontalPull",
+    "horizontalPush",
+    "kneeFlexion",
+    "singleLeg",
+    "squat",
+    "verticalPull",
+    "verticalPush"
+  ],
+  "sessionMinutes" : 30,
+  "splitOptions" : [
+    {
+      "designReason" : "Build from repeatable work and logged performance. Upper \/ Lower \/ Full fits your 3 training days and 30-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 6, back 6, quads 6, hamstrings 7, glutes 8, shoulders 6. Compound assistance counts fractionally; opening and recovery weeks use less work.",
+      "id" : "hypertrophyBuilder-upper-lower-full",
+      "sessions" : [
+        {
+          "id" : "hypertrophyBuilder-upper",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 7,
+              "id" : "hypertrophyBuilder-upper-0-bench",
+              "legacySlotID" : "bench",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "chest",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-upper-1-row",
+              "legacySlotID" : "row",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "middle back",
+                "lats"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPush",
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 7,
+              "id" : "hypertrophyBuilder-upper-2-ohp",
+              "legacySlotID" : "ohp",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "shoulders",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-upper-3-pulldown",
+              "legacySlotID" : "pulldown",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "lats",
+                "biceps"
+              ],
+              "targetRepsInReserve" : 3
+            }
+          ],
+          "title" : "Upper"
+        },
+        {
+          "id" : "hypertrophyBuilder-lower",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "squat"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-lower-0-squat",
+              "legacySlotID" : "squat",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "hinge"
+              ],
+              "estimatedMinutes" : 7,
+              "id" : "hypertrophyBuilder-lower-1-rdl",
+              "legacySlotID" : "rdl",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "hamstrings",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "singleLeg"
+              ],
+              "estimatedMinutes" : 5,
+              "id" : "hypertrophyBuilder-lower-2-bulgarian",
+              "legacySlotID" : "bulgarian",
+              "loadBasis" : "perHand",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "kneeFlexion"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-lower-3-hamstring-curl",
+              "legacySlotID" : "hamstring-curl",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "support",
+              "targetMuscles" : [
+                "hamstrings"
+              ],
+              "targetRepsInReserve" : 3
+            }
+          ],
+          "title" : "Lower"
+        },
+        {
+          "id" : "hypertrophyBuilder-full",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "hinge"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-full-0-hinge",
+              "legacySlotID" : "hinge",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "hamstrings",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "squat"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-full-1-leg-press",
+              "legacySlotID" : "leg-press",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 7,
+              "id" : "hypertrophyBuilder-full-2-incline-db",
+              "legacySlotID" : "incline-db",
+              "loadBasis" : "perHand",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "chest",
+                "shoulders"
+              ],
+              "targetRepsInReserve" : 3
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "hypertrophyBuilder-full-3-cable-row",
+              "legacySlotID" : "cable-row",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "middle back",
+                "lats"
+              ],
+              "targetRepsInReserve" : 3
+            }
+          ],
+          "title" : "Full Body"
+        }
+      ],
+      "title" : "Upper \/ Lower \/ Full"
+    }
+  ],
+  "targetWeeklySetsPerMuscle" : 6,
+  "trainingArchetype" : "muscleBuilder",
+  "trainingWeekdays" : [
+    2,
+    4,
+    6
+  ],
+  "weeklyConditioningMinutes" : 0
+}

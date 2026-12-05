@@ -23,6 +23,7 @@ struct ProfileRow: NormalizedSyncRow {
     var biologicalSex: String; var ageYears: Int; var heightInches: Double
     var trainingExperience: String; var baselineActivityLevel: String; var preferredSessionMinutes: Int
     var wantsCardio: Bool; var allowsConditioningSuggestions: Bool
+    var trainingGoalIntent: String? = nil
     var unitSystem: String; var timeZone: String
     var createdAt: Date; var updatedAt: Date; var serverUpdatedAt: Date?; var deletedAt: Date?; var schemaVersion: Int
 }
@@ -131,6 +132,7 @@ struct WorkoutExerciseRow: NormalizedSyncRow {
     var itemKey: String; var title: String; var exerciseOrder: Int; var prescribedSets: Int; var minimumReps: Int; var maximumReps: Int
     var loadBasis: String; var progressionIncrementPounds: Double; var status: String
     var createdAt: Date; var updatedAt: Date; var serverUpdatedAt: Date?; var deletedAt: Date?; var schemaVersion: Int
+    var reportedRepsInReserve: Int? = nil
 }
 
 struct WorkoutSetRow: NormalizedSyncRow {
@@ -189,6 +191,7 @@ struct WorkoutProgramRow: NormalizedSyncRow {
     static let table = "workout_programs"; static let isImmutable = true
     var id: UUID; var userID: UUID; var goalCycleID: UUID; var profileID: UUID; var effectiveDate: String
     var policyVersion: Int; var catalogVersion: String; var modelName: String; var providerRequestID: String?; var requestHash: String
+    var programKey: String; var durationWeeks: Int; var blockPayload: String
     var splitID: String; var splitName: String; var rationale: String; var sourceIDs: [String]; var trainingWeekdays: [Int]; var isActive: Bool
     var createdAt: Date; var updatedAt: Date; var serverUpdatedAt: Date?; var deletedAt: Date?; var schemaVersion: Int
 }
@@ -203,7 +206,7 @@ struct ProgramExerciseRow: NormalizedSyncRow {
     static let table = "workout_program_exercises"; static let isImmutable = true
     var id: UUID; var userID: UUID; var programSessionID: UUID; var slotID: String; var catalogExerciseID: String
     var title: String; var category: String; var detail: String; var exerciseOrder: Int; var estimatedMinutes: Int
-    var prescribedSets: Int; var minimumReps: Int; var maximumReps: Int; var loadBasis: String
+    var prescribedSets: Int; var minimumReps: Int; var maximumReps: Int; var targetRepsInReserve: Int?; var exerciseRole: String; var loadBasis: String
     var progressionIncrementPounds: Double; var selectionReason: String
     var createdAt: Date; var updatedAt: Date; var serverUpdatedAt: Date?; var deletedAt: Date?; var schemaVersion: Int
 }

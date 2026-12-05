@@ -19,6 +19,7 @@ enum ProgressEngine {
         setLogs: [WorkoutSetLog] = [],
         healthWorkouts: [HealthWorkoutRecord] = [],
         workoutProgram: GeneratedWorkoutProgram? = nil,
+        resolvedStrengthDays: [Date: [WorkoutItem]] = [:],
         today: Date = .now,
         calendar: Calendar = .current
     ) -> ProgressSnapshot {
@@ -46,7 +47,7 @@ enum ProgressEngine {
                 targetWeight: plan.timeline.targetWeightPounds
             )
         } ?? 0
-        let isComplete = sustainedGoalCompletion(
+        let isComplete = !profile.maintainsWeight && sustainedGoalCompletion(
             goal: profile.goal,
             targetWeight: plan.timeline.targetWeightPounds,
             dailyWeights: daily,
@@ -67,6 +68,7 @@ enum ProgressEngine {
             setLogs: setLogs,
             healthWorkouts: healthWorkouts,
             workoutProgram: workoutProgram,
+            resolvedStrengthDays: resolvedStrengthDays,
             today: today,
             calendar: calendar
         )
@@ -356,7 +358,11 @@ enum ProgressEngine {
     ) -> ProgressState {
         if isComplete { return .goalReached }
         guard let trendWeight else { return .collectingData }
-        guard let observedRate, abs(targetRate) > 0.05 else { return .needsReview }
+        guard let observedRate else { return .needsReview }
+        if profile.maintainsWeight {
+            return abs(observedRate) <= profile.currentWeightPounds * 0.0025 ? .onPace : .needsReview
+        }
+        guard abs(targetRate) > 0.05 else { return .needsReview }
 
         let direction = targetRate >= 0 ? 1.0 : -1.0
         let alignedRate = observedRate * direction
@@ -403,6 +409,7 @@ enum ProgressEngine {
         setLogs: [WorkoutSetLog],
         healthWorkouts: [HealthWorkoutRecord],
         workoutProgram: GeneratedWorkoutProgram?,
+        resolvedStrengthDays: [Date: [WorkoutItem]],
         today: Date,
         calendar: Calendar
     ) -> ExecutionResult {
@@ -443,8 +450,8 @@ enum ProgressEngine {
         var completedStrengthCount = 0
         var setLoggedStrengthCount = 0
         for day in days {
-            let prescription = WorkoutPlanner.prescription(for: day, profile: profile, program: workoutProgram)
-            let strengthItems = prescription.items.filter(\.supportsSetLogging)
+            let strengthItems = resolvedStrengthDays[day] ?? WorkoutPlanner.prescription(for: day, profile: profile, program: workoutProgram)
+                .items.filter(\.supportsSetLogging)
             guard !strengthItems.isEmpty else { continue }
             prescribedStrengthCount += strengthItems.count
             let doneIDs = Set(
@@ -781,6 +788,16 @@ enum ProgressScoreRecorder {
 }
 
 enum WeeklyReviewEngine {
+    static func isDue(profile: ProfileSnapshot, reviews: [WeeklyProgressReview],
+                      today: Date = .now, calendar: Calendar = .current) -> Bool {
+        let day = calendar.startOfDay(for: today)
+        let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: profile.planStartDate), to: day).day ?? 0
+        guard age >= 14, !reviews.contains(where: { $0.decision == .pending }) else { return false }
+        guard let latest = reviews.map(\.periodEnd).max(),
+              let nextDate = calendar.date(byAdding: .day, value: 7, to: calendar.startOfDay(for: latest)) else { return true }
+        return day >= nextDate
+    }
+
     static func reviewIfDue(
         snapshot: ProgressSnapshot,
         profile: ProfileSnapshot,
@@ -788,17 +805,10 @@ enum WeeklyReviewEngine {
         today: Date = .now,
         calendar: Calendar = .current
     ) -> WeeklyProgressReview? {
-        let planAge = calendar.dateComponents([.day], from: profile.planStartDate, to: today).day ?? 0
-        guard planAge >= 14 else { return nil }
+        guard isDue(profile: profile, reviews: reviews, today: today, calendar: calendar) else { return nil }
 
         let periodEnd = calendar.startOfDay(for: today)
         let periodStart = calendar.date(byAdding: .day, value: -6, to: periodEnd) ?? periodEnd
-        if reviews.contains(where: { calendar.isDate($0.periodEnd, inSameDayAs: periodEnd) }) { return nil }
-        if let latest = reviews.max(by: { $0.periodEnd < $1.periodEnd }),
-           let nextDate = calendar.date(byAdding: .day, value: 7, to: latest.periodEnd),
-           periodEnd < nextDate {
-            return nil
-        }
 
         let adherence = snapshot.adherence
         let logging = adherence.loggingCoverage ?? 0
@@ -818,6 +828,18 @@ enum WeeklyReviewEngine {
             )
         }
 
+        if profile.maintainsWeight {
+            let tolerance = profile.currentWeightPounds * 0.0025
+            let delta = abs(observed) <= tolerance ? 0 : (observed > 0 ? -100 : 100)
+            return makeReview(
+                periodStart: periodStart, periodEnd: periodEnd, snapshot: snapshot,
+                recommendation: delta == 0 ? .hold : (delta > 0 ? .increaseCalories : .decreaseCalories),
+                calorieDelta: delta,
+                title: delta == 0 ? "Weight is steady" : "Bring intake toward maintenance",
+                detail: delta == 0 ? "Keep fueling your training and progressing your lifts." :
+                    "Your logged trend is drifting from maintenance. Review a 100-calorie adjustment while keeping training steady."
+            )
+        }
         let target = snapshot.targetWeeklyChangePounds
         let direction = target >= 0 ? 1.0 : -1.0
         let alignedObserved = observed * direction
@@ -1023,51 +1045,180 @@ enum WeeklyReviewEngine {
     }
 }
 
+enum StartingLoadPolicy {
+    static func references(sessions: [WorkoutSessionLog], exercises: [ExercisePerformanceLog], sets: [WorkoutSetLog], on date: Date = .now) -> [PlanLiftReference] {
+        let dates = Dictionary(sessions.filter { $0.completedAt != nil && $0.date <= date && date.timeIntervalSince($0.date) < 180 * 86400 }.map { ($0.id, $0.date) }, uniquingKeysWith: max)
+        var seen = Set<String>()
+        let catalog = Dictionary(uniqueKeysWithValues: ExerciseCatalogService.loadCatalog().map { ($0.id, $0) })
+        return exercises.filter { dates[$0.sessionID] != nil && $0.status == .done }
+            .sorted { dates[$0.sessionID]! > dates[$1.sessionID]! }.compactMap { log in
+                guard !seen.contains(log.itemID), catalog[log.itemID]?.resolvedLoadBasis == log.loadBasis,
+                      let set = sets.filter({ $0.exerciseLogID == log.id && $0.reps > 0 && $0.reps <= 30 && $0.loadPounds.isFinite && $0.loadPounds > 0 && $0.loadPounds <= 1500 }).min(by: { $0.loadPounds < $1.loadPounds }) else { return nil }
+                seen.insert(log.itemID)
+                return PlanLiftReference(catalogExerciseID: log.itemID, loadPounds: set.loadPounds, reps: set.reps, daysAgo: max(0, Int(date.timeIntervalSince(dates[log.sessionID]!) / 86400)))
+            }
+    }
+
+    /// Conservative product guardrails for unmeasured starting estimates, not
+    /// population strength standards or a guarantee of individual suitability.
+    /// Keep in sync with startingLoadLimit in plan-build; verified by fixtures.
+    static func limit(for exercise: CatalogExercise, context: PlanLoadContext) -> Double {
+        if exercise.equipment == "bodyweight" { return 0 }
+        let revised = context.startingLoadPolicyVersion == 2
+        let novice = context.experience == .beginner || context.returningToTraining || (!revised && context.age >= 65)
+        let level = novice ? 0 : context.experience == .intermediate ? 1 : 2
+        let lower = [.squat, .hinge, .singleLeg].contains(exercise.resolvedMovementPattern)
+        let accessory = [.armAccessory, .core, .kneeFlexion, .calfRaise, .shoulderAbduction, .rearDelt].contains(exercise.resolvedMovementPattern)
+        let shoulder = [.shoulderAbduction, .rearDelt].contains(exercise.resolvedMovementPattern)
+        let perHand = exercise.equipment == "dumbbells"
+        let caps: [Double] = revised
+            ? (shoulder ? [10, 30, 45] : perHand ? [20, 80, 110] : lower ? [65, 275, 405] : accessory ? [25, 70, 100] : [45, 185, 315])
+            : (perHand ? [20, 40, 60] : lower ? [65, 135, 185] : accessory ? [25, 50, 70] : [45, 95, 135])
+        let fraction: Double = revised && !novice
+            ? (shoulder ? 0.25 : perHand ? [0.2, 0.45, 0.6][level] : lower ? [0.8, 1.5, 2][level] : accessory ? 0.5 : [0.6, 0.95, 1.5][level])
+            : (perHand ? 0.2 : lower ? 0.8 : 0.6)
+        let bodyCap = max(context.bodyWeightPounds, 50) * fraction
+        let step = perHand ? 2.5 : 5.0
+        let recent = context.recentLifts?.filter { $0.catalogExerciseID == exercise.id && (0...90).contains($0.daysAgo) && $0.loadPounds.isFinite && (0...1500).contains($0.loadPounds) }.map(\.loadPounds).max() ?? 0
+        return max(step, floor(max(min(caps[level], bodyCap), recent) / step) * step)
+    }
+
+    static func isValid(_ load: Double, for exercise: CatalogExercise, context: PlanLoadContext) -> Bool {
+        guard load.isFinite else { return false }
+        if exercise.equipment == "bodyweight" { return load == 0 }
+        let step = exercise.equipment == "dumbbells" ? 2.5 : 5.0
+        return load >= step && load <= limit(for: exercise, context: context)
+            && abs(load / step - (load / step).rounded()) < 0.001
+    }
+}
+
 enum TrainingProgressionEngine {
+    static func prescribedItem(_ source: WorkoutItem, sessions: [WorkoutSessionLog],
+                               exercises: [ExercisePerformanceLog], sets: [WorkoutSetLog], on date: Date) -> WorkoutItem {
+        guard source.supportsSetLogging else { return source }
+        // Never use an unfinished/current workout to prescribe itself or a future
+        // record to rewrite an earlier workout's recommendation.
+        let history = sessions.filter { $0.date < Calendar.current.startOfDay(for: date) }
+        var item = source
+        if item.forecastWeek != nil { item.forecastDate = date }
+        let result = suggestion(for: item, sessions: history, exercises: exercises, sets: sets)
+        item.workingLoadPounds = result.suggestedLoadPounds
+        item.workingReps = result.suggestedReps
+        item.isEstimatedLoad = result.kind == .establishBaseline
+        return item
+    }
+
     static func suggestion(
         for item: WorkoutItem,
         sessions: [WorkoutSessionLog],
         exercises: [ExercisePerformanceLog],
         sets: [WorkoutSetLog]
     ) -> ProgressionSuggestion {
-        let sessionDates = Dictionary(uniqueKeysWithValues: sessions.map { ($0.id, $0.date) })
-        let history = exercises
-            .filter { $0.itemID == item.id && $0.status == .done }
+        let eligible = item.forecastDate.map { date in sessions.filter { $0.date < Calendar.current.startOfDay(for: date) } } ?? sessions
+        let observed = observedSuggestion(for: item, sessions: eligible, exercises: exercises, sets: sets)
+        guard observed.kind != .establishBaseline, item.forecastWeek != nil else { return observed }
+        let relevantIDs = Set(exercises.filter { $0.itemID == item.id && $0.loadBasis == item.loadBasis && $0.status == .done }.map(\.sessionID))
+        let latestDate = eligible.filter { $0.completedAt != nil && relevantIDs.contains($0.id) }.map(\.date).max()
+        let weeksAhead = max(0, (item.forecastDate?.timeIntervalSince(latestDate ?? .distantFuture) ?? 0) / (7 * 86400) - 1)
+        let rate = min(max(item.forecastWeeklyGainPercent ?? 0, 0), 9)
+        let ceiling = min(max(item.forecastMaximumGainPercent ?? 40, 0), 40)
+        let growth = observed.kind == .deload ? 1 : 1 + min(ceiling, weeksAhead * rate) / 100
+        let recovery = item.forecastRecovery == true ? 0.9 : 1.0
+        guard (weeksAhead >= 1 && rate > 0) || recovery < 1 else { return observed }
+        var result = observed
+        if item.loadBasis == .bodyweight {
+            result.suggestedReps = min(30, max(1, Int(Double(observed.suggestedReps ?? item.prescribedReps ?? 1) * growth * recovery)))
+        } else if let load = observed.suggestedLoadPounds {
+            let step = min(max(item.progressionIncrementPounds, 2.5), 5)
+            result.suggestedLoadPounds = max(step, floor(load * growth * recovery / step) * step)
+        }
+        result.kind = .establishBaseline
+        result.title = "Planned target · week \(item.forecastWeek ?? 1)"
+        result.detail = "Your progression forecast, recalibrated from your completed lifting. Keep the prescribed reps in reserve."
+        return result
+    }
+
+    private static func observedSuggestion(for item: WorkoutItem, sessions: [WorkoutSessionLog], exercises: [ExercisePerformanceLog], sets: [WorkoutSetLog]) -> ProgressionSuggestion {
+        let sessionDates = Dictionary(sessions.filter { $0.completedAt != nil }.map { ($0.id, $0.date) }, uniquingKeysWith: max)
+        let allHistory = exercises
+            .filter { log in
+                log.itemID == item.id && log.loadBasis == item.loadBasis && log.status == .done && sessionDates[log.sessionID] != nil
+                    && sets.contains { $0.exerciseLogID == log.id && $0.reps > 0 && (item.loadBasis == .bodyweight || $0.loadPounds > 0) }
+            }
             .sorted { (sessionDates[$0.sessionID] ?? .distantPast) > (sessionDates[$1.sessionID] ?? .distantPast) }
+        // A lift can appear on both strength and volume days. Compare like doses,
+        // otherwise alternating 5- and 8-rep days would never earn progression.
+        let matchingHistory = allHistory.filter {
+            $0.minimumReps == item.minimumReps && $0.maximumReps == item.maximumReps
+                && $0.prescribedSets == item.prescribedSets && $0.loadBasis == item.loadBasis
+        }
+        let history = matchingHistory.isEmpty ? Array(allHistory.prefix(1)) : matchingHistory
 
         guard let latest = history.first else {
             let effort = item.targetRepsInReserve.map { " Stop with about \($0) clean reps still available." } ?? ""
             return ProgressionSuggestion(
                 kind: .establishBaseline,
                 itemID: item.id,
-                suggestedLoadPounds: nil,
-                suggestedReps: item.minimumReps,
-                title: "Set your baseline",
-                detail: "Choose a load that lands inside the rep range with stable technique.\(effort) Log every working set so Recon can guide the next session."
+                suggestedLoadPounds: item.loadBasis == .bodyweight ? 0 : item.startingLoadPounds,
+                suggestedReps: item.prescribedReps,
+                title: item.forecastWeek.map { "Planned target · week \($0)" } ?? (item.loadBasis == .bodyweight ? "Bodyweight" : item.startingLoadPounds.map { "Start at \(formatLoad($0)) lb\(item.loadBasis == .perHand ? " per hand" : " total")" } ?? "Update your plan for starting weights"),
+                detail: item.loadBasis == .bodyweight
+                    ? "No added weight. Use controlled reps.\(effort)"
+                    : "Your planned working weight. Warm up lighter and adjust if the target feels too heavy or too easy.\(effort) Completed workouts refine the forecast."
             )
         }
 
         let latestSets = setsForExercise(latest.id, sets: sets)
-        let latestLoad = latestSets.map(\.loadPounds).max() ?? 0
+        let latestLoad = latestSets.map(\.loadPounds).filter { $0 > 0 }.min() ?? 0
+        if matchingHistory.isEmpty, item.loadBasis != .bodyweight,
+           let target = item.prescribedReps, target > latest.maximumReps {
+            let previousReps = latestSets.map(\.reps).min() ?? target
+            let step = max(item.progressionIncrementPounds, 2.5)
+            let adjusted = max(step, floor(latestLoad * Double(30 + previousReps) / Double(30 + target) / step) * step)
+            return ProgressionSuggestion(kind: .repeatLoad, itemID: item.id, suggestedLoadPounds: min(adjusted, latestLoad),
+                                         suggestedReps: target, title: "Adjusted for \(target) reps",
+                                         detail: "A lighter estimate from your last working sets for this lift. Keep the prescribed reps in reserve.")
+        }
+        let bodyweightTarget = item.loadBasis == .bodyweight
+            && latest.minimumReps == item.minimumReps && latest.maximumReps == item.maximumReps
+            && allSets(latestSets, reached: item.prescribedReps, count: item.prescribedSets)
+            ? min(max(latestSets.map(\.reps).min() ?? 0, item.prescribedReps ?? 0), 30)
+            : nil
         guard history.count >= 2 else {
-            return repeatSuggestion(item: item, load: latestLoad)
+            if latestLoad > 0, belowMinimum(latestSets, minimum: item.prescribedReps) {
+                let lighter = max(2.5, min(roundedToNearest2Point5(latestLoad * 0.925), latestLoad - 2.5))
+                return ProgressionSuggestion(kind: .deload, itemID: item.id, suggestedLoadPounds: lighter,
+                                             suggestedReps: item.prescribedReps, title: "Start lighter next time",
+                                             detail: "The first working weight was too high for the target reps. Reduce it and keep your form controlled.")
+            }
+            return repeatSuggestion(item: item, load: latestLoad, reps: bodyweightTarget)
         }
 
         let previous = history[1]
         let previousSets = setsForExercise(previous.id, sets: sets)
         let previousLoad = previousSets.map(\.loadPounds).max() ?? 0
-        let reachedTopTwice = allSets(latestSets, reached: item.maximumReps)
-            && allSets(previousSets, reached: item.maximumReps)
+        let reachedTopTwice = allSets(latestSets, reached: item.prescribedReps, count: item.prescribedSets)
+            && allSets(previousSets, reached: item.prescribedReps, count: item.prescribedSets)
+            && [latest, previous].allSatisfy { log in
+                log.minimumReps == item.minimumReps && log.maximumReps == item.maximumReps
+                    && log.prescribedSets == item.prescribedSets
+                    && (log.reportedRepsInReserve ?? -1) >= (item.targetRepsInReserve ?? 2)
+            }
+            && (latestSets + previousSets).allSatisfy { abs($0.loadPounds - latestLoad) < 0.01 }
             && abs(latestLoad - previousLoad) < 0.01
         if reachedTopTwice {
             if item.loadBasis == .bodyweight {
+                let target = bodyweightTarget ?? item.prescribedReps ?? 0
+                guard previousSets.allSatisfy({ $0.reps >= target }), target < 30 else {
+                    return repeatSuggestion(item: item, load: 0, reps: target)
+                }
                 return ProgressionSuggestion(
                     kind: .addReps,
                     itemID: item.id,
                     suggestedLoadPounds: 0,
-                    suggestedReps: (item.maximumReps ?? 0) + 1,
-                    title: "Add a rep",
-                    detail: "You reached the top of the range twice. Add one rep per set."
+                    suggestedReps: target + 1,
+                    title: "\(target + 1) reps per set",
+                    detail: "You completed every set twice with reps to spare. Add one rep per set."
                 )
             }
             let nextLoad = latestLoad + item.progressionIncrementPounds
@@ -1075,27 +1226,28 @@ enum TrainingProgressionEngine {
                 kind: .addLoad,
                 itemID: item.id,
                 suggestedLoadPounds: nextLoad,
-                suggestedReps: item.minimumReps,
+                suggestedReps: item.prescribedReps,
                 title: "Move up to \(formatLoad(nextLoad)) lb",
-                detail: item.loadBasis == .perHand ? "Suggested load is per dumbbell." : "You owned the top of the rep range twice."
+                detail: item.loadBasis == .perHand ? "Suggested load is per dumbbell. Keep the same reps." : "You completed every set twice with reps to spare. Keep the same reps."
             )
         }
 
-        let missedBottomTwice = belowMinimum(latestSets, minimum: item.minimumReps)
-            && belowMinimum(previousSets, minimum: item.minimumReps)
+        let missedBottomTwice = latest.minimumReps == item.minimumReps && previous.minimumReps == item.minimumReps
+            && belowMinimum(latestSets, minimum: item.prescribedReps)
+            && belowMinimum(previousSets, minimum: item.prescribedReps)
         if missedBottomTwice, latestLoad > 0 {
             let deload = roundedToNearest2Point5(latestLoad * 0.925)
             return ProgressionSuggestion(
                 kind: .deload,
                 itemID: item.id,
                 suggestedLoadPounds: deload,
-                suggestedReps: item.minimumReps,
+                suggestedReps: item.prescribedReps,
                 title: "Reset to \(formatLoad(deload)) lb",
-                detail: "Two sessions fell below the prescribed range. Reduce load by about 5–10%, rebuild clean reps, and keep the exercise familiar."
+                detail: "You missed the target in two sessions. Reduce the load and rebuild controlled reps."
             )
         }
 
-        return repeatSuggestion(item: item, load: latestLoad)
+        return repeatSuggestion(item: item, load: latestLoad, reps: bodyweightTarget)
     }
 
     static func summary(
@@ -1149,8 +1301,8 @@ enum TrainingProgressionEngine {
         sets.filter { $0.exerciseLogID == id }.sorted { $0.setIndex < $1.setIndex }
     }
 
-    private static func allSets(_ sets: [WorkoutSetLog], reached maximum: Int?) -> Bool {
-        guard let maximum, !sets.isEmpty else { return false }
+    private static func allSets(_ sets: [WorkoutSetLog], reached maximum: Int?, count: Int?) -> Bool {
+        guard let maximum, let count, count > 0, Set(sets.map(\.setIndex)).count >= count else { return false }
         return sets.allSatisfy { $0.reps >= maximum }
     }
 
@@ -1159,14 +1311,14 @@ enum TrainingProgressionEngine {
         return sets.contains { $0.reps < minimum }
     }
 
-    private static func repeatSuggestion(item: WorkoutItem, load: Double) -> ProgressionSuggestion {
+    private static func repeatSuggestion(item: WorkoutItem, load: Double, reps: Int? = nil) -> ProgressionSuggestion {
         ProgressionSuggestion(
             kind: .repeatLoad,
             itemID: item.id,
             suggestedLoadPounds: item.loadBasis == .bodyweight ? 0 : load,
-            suggestedReps: item.minimumReps,
-            title: load > 0 ? "Repeat \(formatLoad(load)) lb" : "Repeat the rep range",
-            detail: "Keep the current target until every set is inside the prescribed range."
+            suggestedReps: reps ?? item.prescribedReps,
+            title: load > 0 ? "Repeat \(formatLoad(load)) lb" : "Repeat the target reps",
+            detail: "Complete every set with controlled technique. Record your reps left so Recon can judge when to progress."
         )
     }
 

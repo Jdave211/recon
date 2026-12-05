@@ -8,24 +8,30 @@ final class NormalizedSyncStore {
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
     private let timeZoneID: String
+    private let payloadHasher = SyncPayloadHasher()
 
     init() {
         encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
         decoder = JSONDecoder()
         encoder.dateEncodingStrategy = .iso8601
         decoder.dateDecodingStrategy = .iso8601
         timeZoneID = TimeZone.current.identifier
     }
 
-    func captureLocalChanges(userID: UUID, context: ModelContext) throws {
+    func captureLocalChanges(userID: UUID, context: ModelContext) async throws {
+        try Task.checkCancellation()
         let rows = try localRows(userID: userID, context: context)
+        // Only immutable row values cross actors. Keep ModelContext and models here,
+        // while hashing suspends this task so UI work can run between capture phases.
+        let hashes = try await payloadHasher.hashes(rows)
+        try Task.checkCancellation()
         let localKeys = Set(rows.map(\.compoundKey))
         let metadata = try context.fetch(FetchDescriptor<SyncRecordMetadata>())
         let metadataByKey = Dictionary(uniqueKeysWithValues: metadata.map { ($0.compoundKey, $0) })
         var outbox = try context.fetch(FetchDescriptor<SyncOutboxEntry>())
 
-        for row in rows {
-            let hash = contentHash(row.payload)
+        for (row, hash) in zip(rows, hashes) {
             let meta: SyncRecordMetadata
             if let existing = metadataByKey[row.compoundKey] {
                 meta = existing
@@ -65,15 +71,28 @@ final class NormalizedSyncStore {
         try await registerDevice(userID: userID, account: account, client: client)
     }
 
-    func flushOutbox(userID: UUID, client: SupabaseClient, context: ModelContext) async throws {
-        let dependencyOrder = Self.tables
-        let entries = try context.fetch(FetchDescriptor<SyncOutboxEntry>())
-            .filter { dependencyOrder.contains($0.recordType) }
-            .sorted {
-                let left = dependencyOrder.firstIndex(of: $0.recordType) ?? .max
-                let right = dependencyOrder.firstIndex(of: $1.recordType) ?? .max
-                return left == right ? $0.createdAt < $1.createdAt : left < right
+    /// Deactivate the previous plan before uploading its replacement. Outbox insertion
+    /// order can differ from program creation order, especially after a long sync.
+    static func orderedForUpload(_ entries: [SyncOutboxEntry]) -> [SyncOutboxEntry] {
+        let ranks = Dictionary(uniqueKeysWithValues: entries.map { entry in
+            let payload = (try? JSONSerialization.jsonObject(with: entry.payload)) as? [String: Any]
+            let inactive = entry.operation == .delete || payload?["isActive"] as? Bool == false
+            return (entry.id, inactive ? 0 : 1)
+        })
+        return entries.filter { tables.contains($0.recordType) }.sorted {
+            let left = tables.firstIndex(of: $0.recordType) ?? .max
+            let right = tables.firstIndex(of: $1.recordType) ?? .max
+            if left != right { return left < right }
+            if $0.recordType == WorkoutProgramRow.table, ranks[$0.id] != ranks[$1.id] {
+                return ranks[$0.id, default: 1] < ranks[$1.id, default: 1]
             }
+            if $0.createdAt != $1.createdAt { return $0.createdAt < $1.createdAt }
+            return $0.id.uuidString < $1.id.uuidString
+        }
+    }
+
+    func flushOutbox(userID: UUID, client: SupabaseClient, context: ModelContext) async throws {
+        let entries = Self.orderedForUpload(try context.fetch(FetchDescriptor<SyncOutboxEntry>()))
         guard !entries.isEmpty else { return }
         let metadata = try context.fetch(FetchDescriptor<SyncRecordMetadata>())
         let metadataByKey = Dictionary(uniqueKeysWithValues: metadata.map { ($0.compoundKey, $0) })
@@ -176,14 +195,20 @@ final class NormalizedSyncStore {
         guard let activeGoal = cycles.first(where: { $0.status == .active }) ?? cycles.last else { return [] }
         let sourceDeviceID = try context.fetch(FetchDescriptor<ReconAccount>())
             .first(where: { $0.userID == userID })?.installationID
-        var collector = SyncRowCollector(encoder: encoder)
-        let profileUpdatedAt = metadataDate(table: ProfileRow.table, id: profile.id, context: context) ?? profile.createdAt
+        // Snapshot once per capture/export. A fetch inside each schedule-row lookup
+        // caused a multi-second main-thread hang on device. Don't retain this across
+        // captures: remote merges and local edits must be reflected on the next pass.
+        let metadataDates = Dictionary(try context.fetch(FetchDescriptor<SyncRecordMetadata>())
+            .map { ($0.compoundKey, $0.updatedAt) }, uniquingKeysWith: { first, _ in first })
+        var collector = SyncRowCollector(encoder: encoder, metadataDates: metadataDates)
+        let profileUpdatedAt = collector.metadataDate(table: ProfileRow.table, id: profile.id) ?? profile.createdAt
 
         try collector.add(ProfileRow(
             id: profile.id, userID: userID, biologicalSex: profile.sexRaw, ageYears: profile.age,
             heightInches: profile.heightInches, trainingExperience: profile.experienceRaw,
             baselineActivityLevel: profile.activityLevelRaw, preferredSessionMinutes: profile.gymSessionMinutes,
             wantsCardio: profile.wantsCardio, allowsConditioningSuggestions: profile.openToConditioningSuggestions,
+            trainingGoalIntent: profile.trainingGoalIntentRaw,
             unitSystem: "us", timeZone: timeZoneID,
             createdAt: profile.createdAt, updatedAt: profileUpdatedAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2
         ))
@@ -240,10 +265,10 @@ final class NormalizedSyncStore {
         }
         for food in try context.fetch(FetchDescriptor<FoodEntry>()) {
             let dayID = nutritionDays.first(where: { Calendar.current.isDate($0.date, inSameDayAs: food.date) })?.id
-            try collector.add(FoodEntrySyncRow(id: food.id, userID: userID, nutritionDayID: dayID, loggedAt: food.date, localDay: DatabaseDay.string(food.date), timeZone: timeZoneID, name: food.name, source: food.sourceRaw, calories: food.calories, proteinGrams: food.proteinGrams, carbsGrams: food.carbsGrams, fatGrams: food.fatGrams, servingAmount: nil, servingUnit: nil, servingDescription: food.servingDescription, notes: food.notes, providerID: food.providerID, providerName: food.providerName, wasConfirmed: food.wasConfirmed, createdAt: food.date, updatedAt: metadataDate(table: FoodEntrySyncRow.table, id: food.id, context: context) ?? food.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(FoodEntrySyncRow(id: food.id, userID: userID, nutritionDayID: dayID, loggedAt: food.date, localDay: DatabaseDay.string(food.date), timeZone: timeZoneID, name: food.name, source: food.sourceRaw, calories: food.calories, proteinGrams: food.proteinGrams, carbsGrams: food.carbsGrams, fatGrams: food.fatGrams, servingAmount: nil, servingUnit: nil, servingDescription: food.servingDescription, notes: food.notes, providerID: food.providerID, providerName: food.providerName, wasConfirmed: food.wasConfirmed, createdAt: food.date, updatedAt: collector.metadataDate(table: FoodEntrySyncRow.table, id: food.id) ?? food.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
         }
         for weight in try context.fetch(FetchDescriptor<WeightLog>()).filter({ $0.source == .manual }) {
-            try collector.add(WeightLogRow(id: weight.id, userID: userID, goalCycleID: activeGoal.id, measuredAt: weight.date, localDay: DatabaseDay.string(weight.date), timeZone: timeZoneID, weightPounds: weight.weightPounds, sourceName: weight.sourceName, createdAt: weight.date, updatedAt: metadataDate(table: WeightLogRow.table, id: weight.id, context: context) ?? weight.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(WeightLogRow(id: weight.id, userID: userID, goalCycleID: activeGoal.id, measuredAt: weight.date, localDay: DatabaseDay.string(weight.date), timeZone: timeZoneID, weightPounds: weight.weightPounds, sourceName: weight.sourceName, createdAt: weight.date, updatedAt: collector.metadataDate(table: WeightLogRow.table, id: weight.id) ?? weight.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
         }
 
         try appendBodyAndCheckins(to: &collector, userID: userID, goalID: activeGoal.id, context: context)
@@ -262,7 +287,7 @@ final class NormalizedSyncStore {
 
     private func appendBodyAndCheckins(to collector: inout SyncRowCollector, userID: UUID, goalID: UUID, context: ModelContext) throws {
         for checkin in try context.fetch(FetchDescriptor<BodyProgressCheckIn>()) {
-            try collector.add(BodyCheckinRow(id: checkin.id, userID: userID, goalCycleID: goalID, weightLogID: checkin.weightLogID, checkedInAt: checkin.date, localDay: DatabaseDay.string(checkin.date), timeZone: timeZoneID, weightPounds: checkin.weightPounds, notes: checkin.notes, createdAt: checkin.date, updatedAt: metadataDate(table: BodyCheckinRow.table, id: checkin.id, context: context) ?? checkin.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(BodyCheckinRow(id: checkin.id, userID: userID, goalCycleID: goalID, weightLogID: checkin.weightLogID, checkedInAt: checkin.date, localDay: DatabaseDay.string(checkin.date), timeZone: timeZoneID, weightPounds: checkin.weightPounds, notes: checkin.notes, createdAt: checkin.date, updatedAt: collector.metadataDate(table: BodyCheckinRow.table, id: checkin.id) ?? checkin.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
             for kind in BodyMeasurementKind.allCases {
                 guard let value = checkin.measurement(for: kind) else { continue }
                 let id = StableSyncID.make(checkin.id.uuidString.lowercased(), "measurement", kind.rawValue)
@@ -270,7 +295,7 @@ final class NormalizedSyncStore {
             }
         }
         for checkin in try context.fetch(FetchDescriptor<DailyCheckIn>()) {
-            try collector.add(DailyCheckinRow(id: checkin.id, userID: userID, goalCycleID: goalID, localDay: DatabaseDay.string(checkin.date), timeZone: timeZoneID, energyLevel: checkin.energyLevel, note: checkin.note, createdAt: checkin.date, updatedAt: metadataDate(table: DailyCheckinRow.table, id: checkin.id, context: context) ?? checkin.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(DailyCheckinRow(id: checkin.id, userID: userID, goalCycleID: goalID, localDay: DatabaseDay.string(checkin.date), timeZone: timeZoneID, energyLevel: checkin.energyLevel, note: checkin.note, createdAt: checkin.date, updatedAt: collector.metadataDate(table: DailyCheckinRow.table, id: checkin.id) ?? checkin.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
         }
     }
 
@@ -283,7 +308,7 @@ final class NormalizedSyncStore {
         let sessionIDs = Set(sessions.map(\.id))
         let exerciseLogs = try context.fetch(FetchDescriptor<ExercisePerformanceLog>()).filter { sessionIDs.contains($0.sessionID) }
         for exercise in exerciseLogs {
-            try collector.add(WorkoutExerciseRow(id: exercise.id, userID: userID, workoutSessionID: exercise.sessionID, programExerciseID: nil, catalogExerciseID: catalogIDs.contains(exercise.itemID) ? exercise.itemID : nil, itemKey: exercise.itemID, title: exercise.title, exerciseOrder: exercise.itemOrder, prescribedSets: exercise.prescribedSets, minimumReps: exercise.minimumReps, maximumReps: exercise.maximumReps, loadBasis: exercise.loadBasisRaw, progressionIncrementPounds: exercise.progressionIncrementPounds, status: exercise.statusRaw, createdAt: sessions.first(where: { $0.id == exercise.sessionID })?.startedAt ?? .now, updatedAt: sessions.first(where: { $0.id == exercise.sessionID })?.completedAt ?? .now, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(WorkoutExerciseRow(id: exercise.id, userID: userID, workoutSessionID: exercise.sessionID, programExerciseID: nil, catalogExerciseID: catalogIDs.contains(exercise.itemID) ? exercise.itemID : nil, itemKey: exercise.itemID, title: exercise.title, exerciseOrder: exercise.itemOrder, prescribedSets: exercise.prescribedSets, minimumReps: exercise.minimumReps, maximumReps: exercise.maximumReps, loadBasis: exercise.loadBasisRaw, progressionIncrementPounds: exercise.progressionIncrementPounds, status: exercise.statusRaw, createdAt: sessions.first(where: { $0.id == exercise.sessionID })?.startedAt ?? .now, updatedAt: sessions.first(where: { $0.id == exercise.sessionID })?.completedAt ?? .now, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2, reportedRepsInReserve: exercise.reportedRepsInReserve))
         }
         let exerciseIDs = Set(exerciseLogs.map(\.id))
         for set in try context.fetch(FetchDescriptor<WorkoutSetLog>()).filter({ exerciseIDs.contains($0.exerciseLogID) }) {
@@ -298,7 +323,7 @@ final class NormalizedSyncStore {
             try collector.add(SubstitutionPreferenceRow(id: preference.id, userID: userID, originalExerciseID: preference.originalExerciseID, replacementExerciseID: preference.replacementExerciseID, useCount: preference.useCount, createdAt: preference.updatedAt, updatedAt: preference.updatedAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
         }
         for activity in try context.fetch(FetchDescriptor<DailyActivitySummary>()).filter({ $0.source == .reconFallback }) {
-            try collector.add(ManualActivityRow(id: activity.id, userID: userID, goalCycleID: goalID, localDay: DatabaseDay.string(activity.date), timeZone: timeZoneID, activityType: "dailySummary", steps: activity.hasStepData ? activity.steps : nil, minutes: activity.hasCardioData ? activity.cardioMinutes : nil, distanceMiles: activity.hasDistanceData ? activity.walkingRunningDistanceMiles : nil, createdAt: activity.date, updatedAt: metadataDate(table: ManualActivityRow.table, id: activity.id, context: context) ?? activity.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            try collector.add(ManualActivityRow(id: activity.id, userID: userID, goalCycleID: goalID, localDay: DatabaseDay.string(activity.date), timeZone: timeZoneID, activityType: "dailySummary", steps: activity.hasStepData ? activity.steps : nil, minutes: activity.hasCardioData ? activity.cardioMinutes : nil, distanceMiles: activity.hasDistanceData ? activity.walkingRunningDistanceMiles : nil, createdAt: activity.date, updatedAt: collector.metadataDate(table: ManualActivityRow.table, id: activity.id) ?? activity.date, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
         }
     }
 
@@ -323,14 +348,15 @@ final class NormalizedSyncStore {
     private func appendPrograms(to collector: inout SyncRowCollector, userID: UUID, goalID: UUID, context: ModelContext) throws {
         for record in try context.fetch(FetchDescriptor<WorkoutProgramRecord>()) {
             guard let program = record.program else { continue }
-            try collector.add(WorkoutProgramRow(id: record.id, userID: userID, goalCycleID: goalID, profileID: record.profileID, effectiveDate: DatabaseDay.string(record.effectiveDate), policyVersion: record.policyVersion, catalogVersion: record.catalogVersion, modelName: record.modelName, providerRequestID: record.providerRequestID, requestHash: record.requestHash, splitID: program.splitID, splitName: program.splitName, rationale: program.rationale, sourceIDs: program.sourceIDs, trainingWeekdays: program.trainingWeekdays, isActive: record.isActive, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+            let blockPayload = try encoder.encode(program.blocks).base64EncodedString()
+            try collector.add(WorkoutProgramRow(id: record.id, userID: userID, goalCycleID: goalID, profileID: record.profileID, effectiveDate: program.blocks.first?.scheduledWeekStartDay ?? PlanCalendarDay.string(record.effectiveDate), policyVersion: record.policyVersion, catalogVersion: record.catalogVersion, modelName: record.modelName, providerRequestID: record.providerRequestID, requestHash: record.requestHash, programKey: program.programID.rawValue, durationWeeks: program.durationWeeks, blockPayload: blockPayload, splitID: program.splitID, splitName: program.splitName, rationale: program.rationale, sourceIDs: program.sourceIDs, trainingWeekdays: program.trainingWeekdays, isActive: record.isActive, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
             let programKey = record.id.uuidString.lowercased()
             for (sessionOrder, session) in program.sessions.enumerated() {
                 let sessionID = StableSyncID.make(programKey, "session", session.id)
                 try collector.add(ProgramSessionRow(id: sessionID, userID: userID, programID: record.id, localKey: session.id, title: session.title, sessionOrder: sessionOrder, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
                 for (exerciseOrder, exercise) in session.exercises.enumerated() {
                     let exerciseID = StableSyncID.make(programKey, "exercise", session.id, exercise.slotID)
-                    try collector.add(ProgramExerciseRow(id: exerciseID, userID: userID, programSessionID: sessionID, slotID: exercise.slotID, catalogExerciseID: exercise.catalogExerciseID, title: exercise.title, category: exercise.category, detail: exercise.detail, exerciseOrder: exerciseOrder, estimatedMinutes: exercise.estimatedMinutes, prescribedSets: exercise.prescribedSets, minimumReps: exercise.minimumReps, maximumReps: exercise.maximumReps, loadBasis: exercise.loadBasis.rawValue, progressionIncrementPounds: exercise.progressionIncrementPounds, selectionReason: exercise.selectionReason, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
+                    try collector.add(ProgramExerciseRow(id: exerciseID, userID: userID, programSessionID: sessionID, slotID: exercise.slotID, catalogExerciseID: exercise.catalogExerciseID, title: exercise.title, category: exercise.category, detail: exercise.detail, exerciseOrder: exerciseOrder, estimatedMinutes: exercise.estimatedMinutes, prescribedSets: exercise.prescribedSets, minimumReps: exercise.minimumReps, maximumReps: exercise.maximumReps, targetRepsInReserve: exercise.targetRepsInReserve, exerciseRole: exercise.role.rawValue, loadBasis: exercise.loadBasis.rawValue, progressionIncrementPounds: exercise.progressionIncrementPounds, selectionReason: exercise.selectionReason, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
                     for (order, substitutionID) in exercise.substitutionIDs.enumerated() {
                         let id = StableSyncID.make(programKey, "sub", session.id, exercise.slotID, substitutionID)
                         try collector.add(ProgramSubstitutionRow(id: id, userID: userID, programExerciseID: exerciseID, catalogExerciseID: substitutionID, substitutionOrder: order, createdAt: record.createdAt, updatedAt: record.createdAt, serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2))
@@ -363,7 +389,6 @@ final class NormalizedSyncStore {
         let end = min(max(plannedEnd, rollingEnd), absoluteEnd)
         guard start <= end else { return }
 
-        let orderedWeekdays = program.trainingWeekdays.sorted { weekdayRank($0) < weekdayRank($1) }
         var day = start
         while day <= end {
             let localDay = DatabaseDay.string(day)
@@ -371,24 +396,23 @@ final class NormalizedSyncStore {
             let prescription = WorkoutPlanner.prescription(for: day, profile: profile, program: program)
             let strengthItems = prescription.items.filter(\.supportsSetLogging)
             let cardioItems = prescription.items.filter { $0.category == "Cardio" }
-            let weekday = DateHelpers.weekday(for: day)
-            let programSessionID: UUID? = orderedWeekdays.firstIndex(of: weekday).map { index in
-                let session = program.sessions[index % program.sessions.count]
-                return StableSyncID.make(record.id.uuidString.lowercased(), "session", session.id)
-            }
+            let programSessionID = WorkoutPlanner.scheduledProgramSession(for: day, program: program, profile: profile)
+                .flatMap { scheduled -> UUID? in
+                    guard program.sessions.contains(where: { $0.id == scheduled.session.id }) else { return nil }
+                    return StableSyncID.make(record.id.uuidString.lowercased(), "session", scheduled.session.id)
+                }
 
             if !strengthItems.isEmpty {
                 try addScheduleRow(
                     to: &collector, userID: userID, goalID: goal.id, programSessionID: programSessionID,
                     revisionID: revisionID, localDay: localDay, type: "strength", title: prescription.title,
-                    target: Double(prescription.plannedSessionMinutes), unit: "minutes", createdAt: record.createdAt,
-                    context: context
+                    target: Double(prescription.plannedSessionMinutes), unit: "minutes", createdAt: record.createdAt
                 )
             } else {
                 try addScheduleRow(
                     to: &collector, userID: userID, goalID: goal.id, programSessionID: nil,
                     revisionID: revisionID, localDay: localDay, type: "rest", title: "Recovery",
-                    target: nil, unit: nil, createdAt: record.createdAt, context: context
+                    target: nil, unit: nil, createdAt: record.createdAt
                 )
             }
 
@@ -396,16 +420,14 @@ final class NormalizedSyncStore {
                 try addScheduleRow(
                     to: &collector, userID: userID, goalID: goal.id, programSessionID: nil,
                     revisionID: revisionID, localDay: localDay, type: "steps", title: "Daily steps",
-                    target: Double(prescription.dailyStepTarget), unit: "steps", createdAt: record.createdAt,
-                    context: context
+                    target: Double(prescription.dailyStepTarget), unit: "steps", createdAt: record.createdAt
                 )
             }
             if let cardio = cardioItems.first {
                 try addScheduleRow(
                     to: &collector, userID: userID, goalID: goal.id, programSessionID: nil,
                     revisionID: revisionID, localDay: localDay, type: "conditioning", title: cardio.title,
-                    target: Double(cardio.estimatedMinutes), unit: "minutes", createdAt: record.createdAt,
-                    context: context
+                    target: Double(cardio.estimatedMinutes), unit: "minutes", createdAt: record.createdAt
                 )
             }
             day = calendar.date(byAdding: .day, value: 1, to: day) ?? end.addingTimeInterval(1)
@@ -423,15 +445,14 @@ final class NormalizedSyncStore {
         title: String,
         target: Double?,
         unit: String?,
-        createdAt: Date,
-        context: ModelContext
+        createdAt: Date
     ) throws {
         let id = StableSyncID.make(goalID.uuidString.lowercased(), "schedule", localDay, type)
         try collector.add(ScheduleItemRow(
             id: id, userID: userID, goalCycleID: goalID, programSessionID: programSessionID,
             planRevisionID: revisionID, localDay: localDay, timeZone: timeZoneID, itemType: type,
             title: title, targetValue: target, targetUnit: unit, createdAt: createdAt,
-            updatedAt: metadataDate(table: ScheduleItemRow.table, id: id, context: context) ?? createdAt,
+            updatedAt: collector.metadataDate(table: ScheduleItemRow.table, id: id) ?? createdAt,
             serverUpdatedAt: nil, deletedAt: nil, schemaVersion: 2
         ))
     }
@@ -603,6 +624,8 @@ final class NormalizedSyncStore {
                         prescribedSets: exercise.prescribedSets,
                         minimumReps: exercise.minimumReps,
                         maximumReps: exercise.maximumReps,
+                        targetRepsInReserve: exercise.targetRepsInReserve,
+                        role: PlanExerciseRole(rawValue: exercise.exerciseRole) ?? .support,
                         loadBasis: WorkoutLoadBasis(rawValue: exercise.loadBasis) ?? .none,
                         progressionIncrementPounds: exercise.progressionIncrementPounds,
                         substitutionIDs: substitutions.filter { $0.programExerciseID == exercise.id }.sorted { $0.substitutionOrder < $1.substitutionOrder }.map(\.catalogExerciseID),
@@ -611,7 +634,12 @@ final class NormalizedSyncStore {
                 }
                 return GeneratedProgramSession(id: session.localKey, title: session.title, exercises: generatedExercises)
             }
-            let program = GeneratedWorkoutProgram(id: row.id, profileID: row.profileID, createdAt: row.createdAt, effectiveDate: DatabaseDay.date(row.effectiveDate), policyVersion: row.policyVersion, catalogVersion: row.catalogVersion, model: row.modelName, providerRequestID: row.providerRequestID, requestHash: row.requestHash, splitID: row.splitID, splitName: row.splitName, trainingWeekdays: row.trainingWeekdays, sessions: generatedSessions, rationale: row.rationale, sourceIDs: row.sourceIDs)
+            let blocks = Data(base64Encoded: row.blockPayload)
+                .flatMap { try? decoder.decode([GeneratedProgramBlock].self, from: $0) }
+                ?? []
+            let effectiveDate = PlanCalendarDay.date(blocks.first?.scheduledWeekStartDay ?? row.effectiveDate, in: .current)
+                .map { Calendar.current.startOfDay(for: $0) } ?? DatabaseDay.date(row.effectiveDate)
+            let program = GeneratedWorkoutProgram(id: row.id, profileID: row.profileID, createdAt: row.createdAt, effectiveDate: effectiveDate, policyVersion: row.policyVersion, catalogVersion: row.catalogVersion, model: row.modelName, providerRequestID: row.providerRequestID, requestHash: row.requestHash, programID: TrainingProgramID(rawValue: row.programKey) ?? .strengthBase, durationWeeks: row.durationWeeks, splitID: row.splitID, splitName: row.splitName, trainingWeekdays: row.trainingWeekdays, sessions: blocks.first?.sessions ?? generatedSessions, blocks: blocks, rationale: row.rationale, sourceIDs: row.sourceIDs)
             if let old = existing.first(where: { $0.id == row.id }) { context.delete(old) }
             context.insert(try WorkoutProgramRecord(program: program, isActive: row.isActive))
         }
@@ -656,6 +684,7 @@ final class NormalizedSyncStore {
             if let profile = localProfiles.first(where: { $0.id == row.id }) {
                 var snapshot = profile.snapshot
                 snapshot.goal = GoalType(rawValue: goal.goalType) ?? .cut
+                snapshot.trainingGoalIntent = row.trainingGoalIntent.flatMap(LiftingGoalIntent.init(rawValue:))
                 snapshot.sex = BiologicalSex(rawValue: row.biologicalSex) ?? .male
                 snapshot.age = row.ageYears
                 snapshot.heightInches = row.heightInches
@@ -671,7 +700,7 @@ final class NormalizedSyncStore {
                 snapshot.openToConditioningSuggestions = row.allowsConditioningSuggestions
                 profile.apply(snapshot: snapshot)
             } else {
-                let profile = UserProfile(id: row.id, createdAt: row.createdAt, goal: GoalType(rawValue: goal.goalType) ?? .cut, sex: BiologicalSex(rawValue: row.biologicalSex) ?? .male, age: row.ageYears, heightInches: row.heightInches, startingWeightPounds: goal.startingWeightPounds, currentWeightPounds: goal.startingWeightPounds, targetWeightPounds: goal.targetWeightPounds, planStartDate: DatabaseDay.date(goal.planStartDate), desiredTimelineWeeks: goal.desiredTimelineWeeks, paceDifficulty: goal.difficulty.flatMap(GoalPaceDifficulty.init(rawValue:)), activityLevel: ActivityLevel(rawValue: row.baselineActivityLevel) ?? .moderate, experience: TrainingExperience(rawValue: row.trainingExperience) ?? .beginner, equipment: [], preferredTrainingWeekdays: [], wantsCardio: row.wantsCardio, gymSessionMinutes: row.preferredSessionMinutes, preferredConditioning: [], preferredSports: [], openToConditioningSuggestions: row.allowsConditioningSuggestions)
+                let profile = UserProfile(id: row.id, createdAt: row.createdAt, goal: GoalType(rawValue: goal.goalType) ?? .cut, sex: BiologicalSex(rawValue: row.biologicalSex) ?? .male, age: row.ageYears, heightInches: row.heightInches, startingWeightPounds: goal.startingWeightPounds, currentWeightPounds: goal.startingWeightPounds, targetWeightPounds: goal.targetWeightPounds, planStartDate: DatabaseDay.date(goal.planStartDate), desiredTimelineWeeks: goal.desiredTimelineWeeks, paceDifficulty: goal.difficulty.flatMap(GoalPaceDifficulty.init(rawValue:)), activityLevel: ActivityLevel(rawValue: row.baselineActivityLevel) ?? .moderate, experience: TrainingExperience(rawValue: row.trainingExperience) ?? .beginner, equipment: [], preferredTrainingWeekdays: [], wantsCardio: row.wantsCardio, gymSessionMinutes: row.preferredSessionMinutes, preferredConditioning: [], preferredSports: [], openToConditioningSuggestions: row.allowsConditioningSuggestions, trainingGoalIntent: row.trainingGoalIntent.flatMap(LiftingGoalIntent.init(rawValue:)))
                 context.insert(profile)
                 localProfiles.append(profile)
             }
@@ -768,7 +797,7 @@ final class NormalizedSyncStore {
         for row in rows {
             if let old = existing.first(where: { $0.id == row.id }) { context.delete(old) }
             guard row.deletedAt == nil else { continue }
-            context.insert(ExercisePerformanceLog(id: row.id, sessionID: row.workoutSessionID, itemID: row.itemKey, title: row.title, itemOrder: row.exerciseOrder, prescribedSets: row.prescribedSets, minimumReps: row.minimumReps, maximumReps: row.maximumReps, loadBasisRaw: row.loadBasis, progressionIncrementPounds: row.progressionIncrementPounds, statusRaw: row.status))
+            context.insert(ExercisePerformanceLog(id: row.id, sessionID: row.workoutSessionID, itemID: row.itemKey, title: row.title, itemOrder: row.exerciseOrder, prescribedSets: row.prescribedSets, minimumReps: row.minimumReps, maximumReps: row.maximumReps, loadBasisRaw: row.loadBasis, progressionIncrementPounds: row.progressionIncrementPounds, statusRaw: row.status, reportedRepsInReserve: row.reportedRepsInReserve))
         }
     }
 
@@ -849,18 +878,13 @@ final class NormalizedSyncStore {
         }
     }
 
-    private func metadataDate(table: String, id: UUID, context: ModelContext) -> Date? {
-        let key = "\(table):\(id.uuidString.lowercased())"
-        return (try? context.fetch(FetchDescriptor<SyncRecordMetadata>()))?.first(where: { $0.compoundKey == key })?.updatedAt
-    }
-
     private func refreshMetadata(userID: UUID, context: ModelContext) throws {
         let rows = try localRows(userID: userID, context: context)
         let metadata = try context.fetch(FetchDescriptor<SyncRecordMetadata>())
         let byKey = Dictionary(uniqueKeysWithValues: metadata.map { ($0.compoundKey, $0) })
         for row in rows {
             if let meta = byKey[row.compoundKey] {
-                meta.contentHash = contentHash(row.payload)
+                meta.contentHash = Self.contentHash(row.payload)
                 meta.deletedAt = nil
                 meta.lastSyncedAt = .now
                 meta.schemaVersion = 2
@@ -868,7 +892,7 @@ final class NormalizedSyncStore {
         }
     }
 
-    private func contentHash(_ data: Data) -> String {
+    nonisolated fileprivate static func contentHash(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 
@@ -913,7 +937,7 @@ final class NormalizedSyncStore {
     ]
 }
 
-private struct AnyLocalSyncRow {
+private struct AnyLocalSyncRow: Sendable {
     var id: UUID
     var table: String
     var payload: Data
@@ -922,9 +946,23 @@ private struct AnyLocalSyncRow {
     var compoundKey: String { "\(table):\(id.uuidString.lowercased())" }
 }
 
+private actor SyncPayloadHasher {
+    func hashes(_ rows: [AnyLocalSyncRow]) throws -> [String] {
+        try rows.map {
+            try Task.checkCancellation()
+            return NormalizedSyncStore.contentHash($0.payload)
+        }
+    }
+}
+
 private struct SyncRowCollector {
     var rows: [AnyLocalSyncRow] = []
     let encoder: JSONEncoder
+    let metadataDates: [String: Date]
+
+    func metadataDate(table: String, id: UUID) -> Date? {
+        metadataDates["\(table):\(id.uuidString.lowercased())"]
+    }
 
     mutating func add<Row: NormalizedSyncRow>(_ row: Row) throws {
         rows.append(AnyLocalSyncRow(id: row.id, table: Row.table, payload: try encoder.encode(row), createdAt: row.createdAt, isImmutable: Row.isImmutable))

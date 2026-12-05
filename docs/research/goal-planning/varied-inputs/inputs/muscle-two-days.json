@@ -1,0 +1,27 @@
+{
+  "title": "Build muscle \u00b7 2 days",
+  "age": 48,
+  "sex": "female",
+  "heightInches": 66,
+  "weightPounds": 145,
+  "targetPounds": null,
+  "goal": "buildMuscle",
+  "experience": "intermediate",
+  "equipment": [
+    "dumbbells"
+  ],
+  "weekdays": [
+    2,
+    5
+  ],
+  "minutes": 45,
+  "weeks": 12,
+  "activity": "light",
+  "programID": "hypertrophyBuilder",
+  "recency": "currentlyLifting",
+  "focus": {
+    "back": "highPriority",
+    "glutes": "highPriority"
+  },
+  "lifts": []
+}

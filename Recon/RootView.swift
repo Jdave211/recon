@@ -1,6 +1,25 @@
 import SwiftData
 import SwiftUI
 
+struct OnboardingPresentationState {
+    private(set) var continuesFromWelcome = false
+    private(set) var isComplete = false
+
+    func shouldPresent(forceRequested: Bool) -> Bool {
+        !isComplete && (forceRequested || continuesFromWelcome)
+    }
+
+    mutating func begin() {
+        continuesFromWelcome = true
+        isComplete = false
+    }
+
+    mutating func finish() {
+        continuesFromWelcome = false
+        isComplete = true
+    }
+}
+
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
@@ -11,13 +30,20 @@ struct RootView: View {
     @Query private var healthConnections: [AppleHealthConnection]
     @Query(sort: \DailyActivitySummary.date, order: .reverse) private var activitySummaries: [DailyActivitySummary]
     @Query(sort: \TrainingPlanAdjustment.effectiveDate) private var trainingAdjustments: [TrainingPlanAdjustment]
+    @Query(sort: \WorkoutProgramRecord.createdAt, order: .reverse) private var workoutPrograms: [WorkoutProgramRecord]
     @AppStorage("recon.hasCompletedWelcome") private var hasCompletedWelcome = false
-    @State private var continuesFromWelcome = false
+    @State private var onboardingPresentation = OnboardingPresentationState()
     @State private var localDataError: String?
+    @State private var isRebuildingProgram = false
+    @State private var programUpgradeError: String?
+#if DEBUG
+    @State private var showsPlanSamples = ProcessInfo.processInfo.arguments.contains("-reconSamplePlans")
+    @State private var isImportingDevicePlan = false
+#endif
 
     private var forcesWelcome: Bool {
 #if DEBUG
-        ProcessInfo.processInfo.arguments.contains("-reconWelcome")
+        ProcessInfo.processInfo.arguments.contains("-reconWelcome") && !onboardingPresentation.isComplete
 #else
         false
 #endif
@@ -25,7 +51,7 @@ struct RootView: View {
 
     private var forcesOnboarding: Bool {
 #if DEBUG
-        ProcessInfo.processInfo.arguments.contains("-reconOnboarding")
+        ProcessInfo.processInfo.arguments.contains("-reconOnboarding") && !onboardingPresentation.isComplete
 #else
         false
 #endif
@@ -62,10 +88,8 @@ struct RootView: View {
                         .buttonStyle(.borderedProminent)
                 }
             } else if forcesOnboarding {
-                OnboardingView()
-            } else if forcesWorkout, let profile = profiles.first {
-                WorkoutView(profile: profile, date: .now, showsCloseButton: true)
-            } else if forcesMainApp, let profile = profiles.first {
+                OnboardingView(onComplete: finishOnboarding)
+            } else if forcesMainApp || forcesWorkout, let profile = profiles.first {
                 mainApp(profile)
             } else {
                 switch authSession.state {
@@ -85,16 +109,90 @@ struct RootView: View {
         }
         .preferredColorScheme(.dark)
         .tint(ReconTheme.accent)
+#if DEBUG
+        .sheet(isPresented: $showsPlanSamples) { PlanSampleGallery() }
+#endif
         .task { seedDebugProfileIfNeeded() }
         .task(id: profiles.first?.id) { migrateLocalData() }
         .task(id: profiles.first?.id) { seedDebugProgressIfNeeded() }
+        .task(id: profiles.first?.id) {
+#if DEBUG
+            await importDevicePlanIfRequested()
+#endif
+        }
         .task(id: authStateKey) {
             await syncAccountIfNeeded()
+#if DEBUG
+            await importDevicePlanIfRequested()
+            if ProcessInfo.processInfo.arguments.contains("-reconUpgradeProgram") {
+                await rebuildActiveProgram()
+            }
+#endif
         }
         .task(id: scenePhase) {
             applyDueTrainingAdjustments()
             await refreshAppleHealthIfNeeded()
             await syncAccountIfNeeded()
+        }
+    }
+
+    /// Explicit upgrade path for existing users, not just new onboarding plans.
+    /// Generate and validate before touching the active record; history is retained.
+    @MainActor
+    private func rebuildActiveProgram() async {
+        guard !isRebuildingProgram, let profile = profiles.first,
+              case .authenticated = authSession.state,
+              let client = authSession.client else { return }
+        isRebuildingProgram = true
+        defer { isRebuildingProgram = false }
+        let diagnosticKey = "recon.programUpgradeDiagnostic"
+        do {
+            let records = try modelContext.fetch(FetchDescriptor<WorkoutProgramRecord>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)]))
+                .filter { $0.profileID == profile.id && $0.isActive }
+            guard let previous = records.first?.program else { return }
+            var snapshot = profile.snapshot
+            snapshot.preferredTrainingWeekdays = Set(previous.trainingWeekdays)
+            snapshot.desiredTimelineWeeks = previous.durationWeeks
+            let blueprint = PlanBlueprintBuilder.make(for: snapshot, programID: previous.programID,
+                recentLifts: StartingLoadPolicy.references(
+                    sessions: try modelContext.fetch(FetchDescriptor<WorkoutSessionLog>()),
+                    exercises: try modelContext.fetch(FetchDescriptor<ExercisePerformanceLog>()),
+                    sets: try modelContext.fetch(FetchDescriptor<WorkoutSetLog>())))
+            let hash = try PlanBlueprintBuilder.requestHash(profileID: profile.id, blueprint: blueprint)
+            guard previous.requestHash != hash else {
+                UserDefaults.standard.set("already-current", forKey: diagnosticKey)
+                return
+            }
+            UserDefaults.standard.set("generating", forKey: diagnosticKey)
+            let selection = try await SupabaseAIPlanService(client: client).generatePlanWithRetry(for:
+                PlanGenerationRequest(requestID: UUID(), profileID: profile.id, requestHash: hash,
+                                      blueprint: blueprint, useFallbackModel: false))
+            let catalog = ExerciseCatalogService.loadCatalog()
+            let program = try WorkoutProgramValidator.materialize(selection: selection, blueprint: blueprint,
+                profileID: profile.id, requestHash: hash, catalog: catalog, effectiveDate: previous.effectiveDate)
+            try WorkoutProgramValidator.validate(program, blueprint: blueprint, catalog: catalog)
+            try Task.checkCancellation()
+            guard profiles.first?.id == profile.id else { return }
+            let replacement = try WorkoutProgramRecord(program: program)
+            modelContext.insert(replacement)
+            records.forEach { $0.isActive = false }
+            let previousDuration = profile.desiredTimelineWeeks
+            if snapshot.trainingGoalIntent?.usesExplicitWeightTarget == true {
+                profile.desiredTimelineWeeks = program.durationWeeks
+            }
+            do {
+                try modelContext.save()
+            } catch {
+                records.forEach { $0.isActive = true }
+                profile.desiredTimelineWeeks = previousDuration
+                modelContext.delete(replacement)
+                throw error
+            }
+            UserDefaults.standard.set("saved: \(program.splitName); \(program.sessions.map(\.title).joined(separator: ", "))", forKey: diagnosticKey)
+            await syncAccountIfNeeded()
+        } catch {
+            UserDefaults.standard.set("failed: \(error.localizedDescription)", forKey: diagnosticKey)
+            programUpgradeError = error.localizedDescription
         }
     }
 
@@ -115,38 +213,76 @@ struct RootView: View {
 
     @ViewBuilder
     private var authenticatedContent: some View {
-        if continuesFromWelcome || forcesOnboarding {
-            OnboardingView()
+        if onboardingPresentation.shouldPresent(forceRequested: forcesOnboarding) {
+            OnboardingView(onComplete: finishOnboarding)
         } else if let profile = profiles.first, !forcesWelcome {
             mainApp(profile)
         } else if forcesWelcome {
             WelcomeView()
         } else {
-            OnboardingView()
+            OnboardingView(onComplete: finishOnboarding)
         }
     }
 
     @ViewBuilder
     private var localDevelopmentContent: some View {
-        if continuesFromWelcome || forcesOnboarding {
-            OnboardingView()
+        if onboardingPresentation.shouldPresent(forceRequested: forcesOnboarding) {
+            OnboardingView(onComplete: finishOnboarding)
         } else if let profile = profiles.first, !forcesWelcome {
             mainApp(profile)
         } else if !hasCompletedWelcome || forcesWelcome {
             WelcomeView(onLocalContinue: continueFromWelcome)
         } else {
-            OnboardingView()
+            OnboardingView(onComplete: finishOnboarding)
         }
     }
 
     private func continueFromWelcome() {
         hasCompletedWelcome = true
-        continuesFromWelcome = true
+        onboardingPresentation.begin()
         Task { await authSession.startTemporaryOnboardingSession() }
+    }
+
+    private func finishOnboarding() {
+        onboardingPresentation.finish()
+        hasCompletedWelcome = true
     }
 
     private func mainApp(_ profile: UserProfile) -> some View {
         MainTabView(profile: profile)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let program = workoutPrograms.first(where: { $0.profileID == profile.id && $0.isActive })?.program,
+                   program.needsProgrammingUpdate,
+                   authSession.client != nil {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Your plan has a programming update.").font(.subheadline.weight(.semibold))
+                            Text("Update your plan and keep your history.").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        if isRebuildingProgram {
+                            ProgressView().accessibilityLabel("Updating your plan")
+                        } else {
+                            Button("Update plan") { Task { await rebuildActiveProgram() } }
+                                .font(.subheadline.weight(.bold))
+                        }
+                    }
+                    .padding()
+                    .background(ReconTheme.canvas)
+                }
+            }
+            .alert("Your plan wasn't updated", isPresented: Binding(
+                get: { programUpgradeError != nil }, set: { if !$0 { programUpgradeError = nil } }
+            )) {
+                Button("OK", role: .cancel) { programUpgradeError = nil }
+            } message: {
+                Text(programUpgradeError ?? "Your current plan and history are unchanged.")
+            }
+            .onAppear {
+#if DEBUG
+                UserDefaults.standard.set("main", forKey: "recon.lastPresentedRoute")
+#endif
+            }
             .task(id: profile.id) {
                 if revisions.isEmpty {
                     modelContext.insert(ProgressEngine.makeInitialRevision(profile: profile.snapshot))
@@ -229,21 +365,74 @@ struct RootView: View {
         }
         guard !due.isEmpty else { return }
 
-        let updated = due
-            .sorted { $0.effectiveDate < $1.effectiveDate }
-            .reduce(profile.snapshot) { TrainingAdaptationEngine.applying($1, to: $0) }
-        profile.apply(snapshot: updated)
-        due.forEach { $0.decide(.applied, appliedAt: today) }
-        try? modelContext.save()
+        let record = workoutPrograms.first { $0.isActive && $0.profileID == profile.id }
+        var snapshot = profile.snapshot
+        do {
+            for adjustment in due.sorted(by: { $0.effectiveDate < $1.effectiveDate }) {
+                if let program = record?.program,
+                   program.hasFixedDates || adjustment.effectiveDate < program.effectiveDate
+                    || adjustment.effectiveDate >= program.endDateExclusive {
+                    adjustment.decide(.dismissed, appliedAt: today)
+                    continue
+                }
+                let updated = TrainingAdaptationEngine.applying(adjustment, to: snapshot)
+                if let record, let program = record.program, !program.blocks.isEmpty {
+                    switch adjustment.kind {
+                    case .shortenSessions:
+                        try record.updateSessionBudget(updated.gymSessionMinutes, effectiveDate: adjustment.effectiveDate)
+                    case .rescheduleTrainingDay:
+                        try record.updateSchedule(updated.preferredTrainingWeekdays,
+                            baseline: WorkoutPlanner.resolvedTrainingWeekdays(profile: snapshot, program: program),
+                            effectiveDate: adjustment.effectiveDate)
+                    }
+                }
+                snapshot = updated
+                adjustment.decide(.applied, appliedAt: today)
+            }
+            profile.apply(snapshot: snapshot)
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+        }
     }
 
     @MainActor
     private func syncAccountIfNeeded() async {
         guard scenePhase == .active,
+              !profiles.isEmpty,
               case let .authenticated(userID, email) = authSession.state,
               let client = authSession.client else { return }
         await syncEngine.sync(userID: userID, email: email, client: client, modelContext: modelContext)
     }
+
+#if DEBUG
+    @MainActor
+    private func importDevicePlanIfRequested() async {
+        guard ProcessInfo.processInfo.arguments.contains("-reconImportDatedPlan"),
+              !isImportingDevicePlan,
+              let profile = profiles.first,
+              case let .authenticated(userID, email) = authSession.state,
+              let client = authSession.client else { return }
+        isImportingDevicePlan = true
+        defer { isImportingDevicePlan = false }
+        do {
+            let documents = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask,
+                                                         appropriateFor: nil, create: true)
+            let data = try Data(contentsOf: documents.appendingPathComponent("dated-plan-import.json"))
+            let imported = try FixedDatePlanImporter.program(from: data, profileID: profile.id)
+            let records = try modelContext.fetch(FetchDescriptor<WorkoutProgramRecord>())
+            if !records.contains(where: { $0.id == imported.id && $0.isActive }) {
+                try FixedDatePlanInstaller.install(imported, for: profile, records: records, in: modelContext)
+            }
+            await syncEngine.sync(userID: userID, email: email, client: client, modelContext: modelContext)
+            UserDefaults.standard.set(syncEngine.state == .failed ? "saved-locally-sync-failed" : "synced",
+                                      forKey: "recon.datedPlanImportDiagnostic")
+        } catch {
+            modelContext.rollback()
+            UserDefaults.standard.set("failed: \(error.localizedDescription)", forKey: "recon.datedPlanImportDiagnostic")
+        }
+    }
+#endif
 }
 
 private struct ConfigurationRequiredView: View {
@@ -268,6 +457,7 @@ private struct ConfigurationRequiredView: View {
 struct MainTabView: View {
     @Bindable var profile: UserProfile
     @State private var selectedTab: MainTab
+    @State private var showsProgressReview = false
 
     init(profile: UserProfile) {
         self.profile = profile
@@ -286,11 +476,12 @@ struct MainTabView: View {
             ZStack {
                 switch selectedTab {
                 case .today:
-                    ReconTodayView(profile: profile) { selectedTab = .food }
+                    ReconTodayView(profile: profile, openFood: { selectedTab = .food },
+                                   openProgress: { showsProgressReview = true }, openPlan: { selectedTab = .plan })
                 case .plan:
                     ReconPlanView(profile: profile)
                 case .activities:
-                    ReconActivitiesView(profile: profile)
+                    ReconActivitiesView(profile: profile, openReview: { showsProgressReview = true })
                 case .food:
                     FoodLogView(profile: profile)
                 case .more:
@@ -302,6 +493,9 @@ struct MainTabView: View {
             ReconMainTabBar(selection: $selectedTab)
         }
         .background(ReconMainChrome.canvas.ignoresSafeArea())
+        .fullScreenCover(isPresented: $showsProgressReview) {
+            ProgressScreen(profile: profile)
+        }
     }
 }
 
@@ -311,7 +505,7 @@ private struct ReconMainTabBar: View {
     private let items: [(MainTab, String, String, String)] = [
         (.today, "Today", "sun.max", "sun.max.fill"),
         (.food, "Food", "fork.knife", "fork.knife"),
-        (.activities, "Activities", "chart.bar.xaxis", "chart.bar.xaxis"),
+        (.activities, "Progress", "chart.bar.xaxis", "chart.bar.xaxis"),
         (.plan, "Plan", "list.clipboard", "list.clipboard.fill"),
         (.more, "More", "ellipsis.circle", "ellipsis.circle.fill")
     ]

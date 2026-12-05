@@ -1,0 +1,22 @@
+{
+  "mode": "real OpenAI; production handler; local catalog and isolated auth/job storage",
+  "startedAt": "2026-09-10T03:56:52.555Z",
+  "providerCalls": 1,
+  "model": "gpt-5.6-sol",
+  "providerStatus": 200,
+  "usage": {
+    "input_tokens": 24576,
+    "input_tokens_details": {
+      "cache_write_tokens": 24573,
+      "cached_tokens": 0
+    },
+    "output_tokens": 6812,
+    "output_tokens_details": {
+      "reasoning_tokens": 322
+    },
+    "total_tokens": 31388
+  },
+  "handlerStatus": 200,
+  "diagnostics": [],
+  "finishedAt": "2026-09-10T03:58:05.378Z"
+}

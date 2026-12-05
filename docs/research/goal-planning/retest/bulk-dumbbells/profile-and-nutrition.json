@@ -1,0 +1,51 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 2555,
+      "carbsGrams" : 356,
+      "fatGrams" : 68,
+      "proteinGrams" : 129
+    },
+    "bmrCalories" : 1677,
+    "effectiveWeeks" : 12,
+    "guidance" : [
+      "Aim for 129g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 68g fat and 356g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 2555 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "This is an intensified timeline. Keep sleep, steps, and weigh-ins consistent before cutting calories further.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 2305,
+    "restDay" : {
+      "calories" : 2444,
+      "carbsGrams" : 331,
+      "fatGrams" : 67,
+      "proteinGrams" : 129
+    },
+    "safetyStatus" : "intensified",
+    "summary" : "Starting estimate: about 12 weeks at the prescribed calories. Reassess after 14 days of reliable logs. +250 kcal from estimated maintenance, about 0.5 lb\/week of scale gain.",
+    "trainingDay" : {
+      "calories" : 2703,
+      "carbsGrams" : 393,
+      "fatGrams" : 68,
+      "proteinGrams" : 129
+    },
+    "weeklyWeightChangePounds" : 0.5
+  },
+  "sample" : {
+    "age" : 24,
+    "experience" : "beginner",
+    "goal" : "bulk",
+    "heightInches" : 70,
+    "minutesPerSession" : 45,
+    "reportedRecency" : "neverLifted",
+    "requestedWeeks" : 12,
+    "resolvedWeeks" : 12,
+    "sex" : "male",
+    "targetPounds" : 156,
+    "trainingDays" : 3,
+    "weightPounds" : 150,
+    "withLoggedHistory" : false
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "selectedSplitID": "hypertrophyBuilder-full-body-2",
+  "rationale": "A two-day full-body split provides balanced coverage, useful lift practice, and ample recovery for muscle gain. Current lifting status and a modest surplus support conservative starts with steady, exercise-specific progression.",
+  "sourceIDs": [
+    "acsm_resistance_2026",
+    "acsm_resistance_progression",
+    "issn_protein_exercise"
+  ],
+  "model": "gpt-5.6-sol",
+  "sessions": [
+    {
+      "sessionID": "hypertrophyBuilder-full-squat",
+      "title": "Full Body · Squat & Press",
+      "exercises": [
+        {
+          "slotID": "hypertrophyBuilder-full-squat-0-squat",
+          "catalogExerciseID": "Dumbbell_Squat",
+          "substitutionIDs": [
+            "Dumbbell_Squat_To_A_Bench",
+            "Plie_Dumbbell_Squat",
+            "Bodyweight_Squat"
+          ],
+          "selectionReason": "A stable bilateral squat best supports progressive quad and glute loading while preserving simple technique."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-squat-1-bench",
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "substitutionIDs": [
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "One_Arm_Dumbbell_Bench_Press"
+          ],
+          "selectionReason": "A stable compound press provides the strongest chest and triceps anchor with measurable loading."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-squat-2-row",
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "substitutionIDs": [
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+            "Bent_Over_Two-Dumbbell_Row",
+            "One-Arm_Dumbbell_Row"
+          ],
+          "selectionReason": "Strong back overlap and torso support are valuable here because lower-body work already challenges the spinal erectors."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-squat-3-rdl",
+          "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+          "substitutionIDs": [
+            "Single_Leg_Glute_Bridge"
+          ],
+          "selectionReason": "A loadable bilateral hinge gives the clearest hamstring and glute stimulus while complementing the squat anchor."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-squat-4-ohp",
+          "catalogExerciseID": "Dumbbell_Shoulder_Press",
+          "substitutionIDs": [
+            "Dumbbell_One-Arm_Shoulder_Press"
+          ],
+          "selectionReason": "A balanced bilateral press efficiently trains shoulders and triceps without unnecessary stability demands."
+        }
+      ]
+    },
+    {
+      "sessionID": "hypertrophyBuilder-full-hinge",
+      "title": "Full Body · Hinge & Pull",
+      "exercises": [
+        {
+          "slotID": "hypertrophyBuilder-full-hinge-0-hinge",
+          "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+          "substitutionIDs": [
+            "Single_Leg_Glute_Bridge"
+          ],
+          "selectionReason": "The primary hinge should be loadable, repeatable, and strongly aligned with the glute and hamstring focus."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-hinge-1-incline-db",
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "substitutionIDs": [
+            "Hammer_Grip_Incline_DB_Bench_Press",
+            "Dumbbell_Bench_Press_with_Neutral_Grip",
+            "One_Arm_Dumbbell_Bench_Press"
+          ],
+          "selectionReason": "An angled compound press adds useful chest and shoulder emphasis while remaining distinct from the flat anchor."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-hinge-2-pulldown",
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "substitutionIDs": [
+            "One-Arm_Dumbbell_Row",
+            "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+            "Bent_Over_Two-Dumbbell_Row"
+          ],
+          "selectionReason": "A supported or unilateral row limits hinge-day fatigue while maintaining strong middle-back and lat involvement."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-hinge-3-bulgarian",
+          "catalogExerciseID": "Split_Squat_with_Dumbbells",
+          "substitutionIDs": [
+            "Dumbbell_Rear_Lunge",
+            "Dumbbell_Step_Ups",
+            "Dumbbell_Lunges"
+          ],
+          "selectionReason": "A stable unilateral leg pattern should emphasize glutes and quads while allowing straightforward dumbbell progression."
+        },
+        {
+          "slotID": "hypertrophyBuilder-full-hinge-4-core",
+          "catalogExerciseID": "Reverse_Crunch",
+          "substitutionIDs": [
+            "Bent-Knee_Hip_Raise",
+            "Tuck_Crunch",
+            "Air_Bike"
+          ],
+          "selectionReason": "A controlled trunk-flexion pattern fits the short slot and directly challenges the abdominals with minimal setup."
+        }
+      ]
+    }
+  ],
+  "loadEstimates": [
+    {
+      "catalogExerciseID": "Dumbbell_Squat",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.5,
+        "maximumGainPercent": 28,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Squat_To_A_Bench",
+      "loadPounds": 25,
+      "progression": {
+        "gainPercentPerExposure": 1.3,
+        "maximumGainPercent": 23,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Plie_Dumbbell_Squat",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.4,
+        "maximumGainPercent": 25,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Bodyweight_Squat",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.7,
+        "maximumGainPercent": 24,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Bench_Press",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.3,
+        "maximumGainPercent": 24,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Bench_Press_with_Neutral_Grip",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.25,
+        "maximumGainPercent": 23,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Hammer_Grip_Incline_DB_Bench_Press",
+      "loadPounds": 25,
+      "progression": {
+        "gainPercentPerExposure": 1.15,
+        "maximumGainPercent": 22,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "One_Arm_Dumbbell_Bench_Press",
+      "loadPounds": 25,
+      "progression": {
+        "gainPercentPerExposure": 1.05,
+        "maximumGainPercent": 19,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Incline_Row",
+      "loadPounds": 27.5,
+      "progression": {
+        "gainPercentPerExposure": 1.25,
+        "maximumGainPercent": 22,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.35,
+        "maximumGainPercent": 25,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Bent_Over_Two-Dumbbell_Row",
+      "loadPounds": 30,
+      "progression": {
+        "gainPercentPerExposure": 1.3,
+        "maximumGainPercent": 24,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "One-Arm_Dumbbell_Row",
+      "loadPounds": 35,
+      "progression": {
+        "gainPercentPerExposure": 1.4,
+        "maximumGainPercent": 26,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+      "loadPounds": 40,
+      "progression": {
+        "gainPercentPerExposure": 1.45,
+        "maximumGainPercent": 27,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Single_Leg_Glute_Bridge",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.6,
+        "maximumGainPercent": 21,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Shoulder_Press",
+      "loadPounds": 20,
+      "progression": {
+        "gainPercentPerExposure": 1.15,
+        "maximumGainPercent": 20,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_One-Arm_Shoulder_Press",
+      "loadPounds": 20,
+      "progression": {
+        "gainPercentPerExposure": 1.05,
+        "maximumGainPercent": 18,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Incline_Dumbbell_Press",
+      "loadPounds": 25,
+      "progression": {
+        "gainPercentPerExposure": 1.2,
+        "maximumGainPercent": 21,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Split_Squat_with_Dumbbells",
+      "loadPounds": 20,
+      "progression": {
+        "gainPercentPerExposure": 1.2,
+        "maximumGainPercent": 23,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Rear_Lunge",
+      "loadPounds": 20,
+      "progression": {
+        "gainPercentPerExposure": 1.15,
+        "maximumGainPercent": 22,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Step_Ups",
+      "loadPounds": 17.5,
+      "progression": {
+        "gainPercentPerExposure": 1,
+        "maximumGainPercent": 19,
+        "adaptationExposures": 3
+      }
+    },
+    {
+      "catalogExerciseID": "Dumbbell_Lunges",
+      "loadPounds": 17.5,
+      "progression": {
+        "gainPercentPerExposure": 1.1,
+        "maximumGainPercent": 21,
+        "adaptationExposures": 2
+      }
+    },
+    {
+      "catalogExerciseID": "Reverse_Crunch",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.4,
+        "maximumGainPercent": 22,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Bent-Knee_Hip_Raise",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.45,
+        "maximumGainPercent": 23,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Tuck_Crunch",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.3,
+        "maximumGainPercent": 20,
+        "adaptationExposures": 1
+      }
+    },
+    {
+      "catalogExerciseID": "Air_Bike",
+      "loadPounds": 0,
+      "progression": {
+        "gainPercentPerExposure": 1.35,
+        "maximumGainPercent": 21,
+        "adaptationExposures": 1
+      }
+    }
+  ],
+  "providerRequestID": "req_ab43828561b74309bebf85cfe69d6178"
+}

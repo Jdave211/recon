@@ -3,6 +3,28 @@ import SwiftData
 import Supabase
 
 @MainActor
+enum PlanRestart {
+    /// Discards the plan and its stale sync queue while retaining recorded activity.
+    /// The caller must first reconcile the account's remote planning records.
+    static func clearPlanningData(_ context: ModelContext, defaults: UserDefaults = .standard) throws {
+        try context.delete(model: WorkoutProgramRecord.self)
+        try context.delete(model: PlanRevision.self)
+        try context.delete(model: TrainingPlanAdjustment.self)
+        try context.delete(model: ExerciseSubstitutionPreference.self)
+        try context.delete(model: WorkoutExerciseSwap.self)
+        try context.delete(model: GoalCycle.self)
+        try context.delete(model: UserProfile.self)
+        try context.delete(model: SyncOutboxEntry.self)
+        try context.delete(model: SyncRecordMetadata.self)
+        try context.save()
+        OnboardingDraftStore.clear(defaults: defaults)
+        for key in ["recon.liftingOnboardingDraft.v1", "recon.liftingOnboardingDraft.v2", "recon.liftingOnboardingDraft.v3"] {
+            defaults.removeObject(forKey: key)
+        }
+    }
+}
+
+@MainActor
 final class SyncEngine: ObservableObject {
     @Published private(set) var state: SyncState = .idle
     @Published private(set) var lastSyncAt: Date?
@@ -21,7 +43,7 @@ final class SyncEngine: ObservableObject {
 
         do {
             try await normalizedStore.prepareDevice(userID: userID, account: account, client: client)
-            try normalizedStore.captureLocalChanges(userID: userID, context: modelContext)
+            try await normalizedStore.captureLocalChanges(userID: userID, context: modelContext)
             try await normalizedStore.flushOutbox(userID: userID, client: client, context: modelContext)
             try await normalizedStore.pullRemote(userID: userID, account: account, client: client, context: modelContext)
             try modelContext.save()
@@ -31,7 +53,19 @@ final class SyncEngine: ObservableObject {
             account.lastError = nil
             lastSyncAt = now
             state = .idle
+#if DEBUG
+            UserDefaults.standard.set("complete", forKey: "recon.syncDiagnostic")
+#endif
         } catch {
+#if DEBUG
+            let diagnostic: String
+            switch error {
+            case DecodingError.keyNotFound(let key, let context): diagnostic = "missing key: " + (context.codingPath.map(\.stringValue) + [key.stringValue]).joined(separator: ".")
+            case DecodingError.typeMismatch(_, let context), DecodingError.valueNotFound(_, let context), DecodingError.dataCorrupted(let context): diagnostic = "decode: " + context.codingPath.map(\.stringValue).joined(separator: ".") + "; " + context.debugDescription
+            default: diagnostic = String(describing: type(of: error)) + ": " + String((error as NSError).code)
+            }
+            UserDefaults.standard.set(diagnostic, forKey: "recon.syncDiagnostic")
+#endif
             await normalizedStore.recordSyncFailure(userID: userID, operation: "full_sync", retryCount: 0, error: error, client: client)
             let message = userFacingMessage(for: error)
             account.state = .failed
@@ -77,6 +111,7 @@ final class SyncEngine: ObservableObject {
         try context.delete(model: ExercisePerformanceLog.self)
         try context.delete(model: WorkoutSetLog.self)
         try context.delete(model: ExerciseSubstitutionPreference.self)
+        try context.delete(model: WorkoutExerciseSwap.self)
         try context.delete(model: TrainingPlanAdjustment.self)
         try context.delete(model: ProgressScoreRecord.self)
         try context.delete(model: ProgressAchievement.self)

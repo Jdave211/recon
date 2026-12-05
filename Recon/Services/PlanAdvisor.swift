@@ -69,6 +69,7 @@ enum TrainingAdaptationEngine {
         sessions: [WorkoutSessionLog],
         completions: [WorkoutCompletion],
         existingAdjustments: [TrainingPlanAdjustment] = [],
+        program: GeneratedWorkoutProgram? = nil,
         today: Date = .now,
         calendar: Calendar = .current
     ) -> TrainingAdaptationProposal? {
@@ -87,6 +88,7 @@ enum TrainingAdaptationEngine {
             profile: profile,
             sessions: sessions,
             completions: completions,
+            program: program,
             signatureDate: signatureDate,
             today: todayStart,
             calendar: calendar
@@ -158,39 +160,35 @@ enum TrainingAdaptationEngine {
         profile: ProfileSnapshot,
         sessions: [WorkoutSessionLog],
         completions: [WorkoutCompletion],
+        program: GeneratedWorkoutProgram?,
         signatureDate: Int,
         today: Date,
         calendar: Calendar
     ) -> TrainingAdaptationProposal? {
-        let trainingPlan = WorkoutPlanner.trainingPlan(for: profile, on: today)
-        guard trainingPlan.gymWeekdays.count >= 2 else { return nil }
+        let weekdays = program.map { WorkoutPlanner.programWeekdays(on: today, program: $0, profile: profile) }
+            ?? WorkoutPlanner.trainingPlan(for: profile, on: today).gymWeekdays
+        guard weekdays.count >= 2 else { return nil }
         let windowStart = max(
             calendar.startOfDay(for: profile.planStartDate),
             calendar.date(byAdding: .day, value: -28, to: today) ?? today
         )
-        let strengthIDsByWeekday = Dictionary(uniqueKeysWithValues: trainingPlan.gymWeekdays.map { weekday in
-            let currentWeekday = calendar.component(.weekday, from: today)
-            let daysBack = (currentWeekday - weekday + 7) % 7
-            let representativeDate = calendar.date(byAdding: .day, value: -daysBack, to: today) ?? today
-            let itemIDs = Set(
-                WorkoutPlanner.prescription(for: representativeDate, profile: profile)
-                    .items
-                    .filter(\.supportsSetLogging)
-                    .map(\.id)
-            )
-            return (weekday, itemIDs)
-        })
-
         var dueByWeekday: [Int: Int] = [:]
         var completedByWeekday: [Int: Int] = [:]
         var day = windowStart
         while day < today {
             let weekday = calendar.component(.weekday, from: day)
-            if trainingPlan.gymWeekdays.contains(weekday) {
+            // Without a stored program, evaluate the recurring schedule in the same
+            // calendar used for the review window and completion counts.
+            let isDue = program.map { WorkoutPlanner.hasPlannedSession(on: day, profile: profile, program: $0) }
+                ?? WorkoutPlanner.isScheduledTrainingDay(day, weekdays: weekdays,
+                    startingOn: profile.planStartDate, calendar: calendar)
+            if isDue {
+                let itemIDs = Set(WorkoutPlanner.prescription(for: day, profile: profile, program: program)
+                    .items.filter(\.supportsSetLogging).map(\.id))
                 dueByWeekday[weekday, default: 0] += 1
                 if completedWorkout(
                     on: day,
-                    strengthItemIDs: strengthIDsByWeekday[weekday, default: []],
+                    strengthItemIDs: itemIDs,
                     sessions: sessions,
                     completions: completions,
                     calendar: calendar
@@ -201,7 +199,7 @@ enum TrainingAdaptationEngine {
             day = calendar.date(byAdding: .day, value: 1, to: day) ?? today
         }
 
-        let weakest = trainingPlan.gymWeekdays
+        let weakest = weekdays
             .compactMap { weekday -> (weekday: Int, due: Int, completion: Double)? in
                 let due = dueByWeekday[weekday, default: 0]
                 guard due >= 3 else { return nil }
@@ -214,8 +212,8 @@ enum TrainingAdaptationEngine {
             .first
         guard let weakest else { return nil }
 
-        let remaining = trainingPlan.gymWeekdays.subtracting([weakest.weekday])
-        let candidates = Set(1...7).subtracting(trainingPlan.gymWeekdays)
+        let remaining = weekdays.subtracting([weakest.weekday])
+        let candidates = Set(1...7).subtracting(weekdays)
         guard let replacement = candidates.max(by: {
             distributionScore($0, around: remaining) < distributionScore($1, around: remaining)
         }) else { return nil }

@@ -1,0 +1,3230 @@
+{
+  "model": "gpt-5.6-sol",
+  "store": false,
+  "input": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "You select exercises, estimate initial working weights and infer bounded load-progression envelopes for Recon. The immutable blueprint owns workload, frequency, sets, reps, recovery, cardio and nutrition; the compiler applies your envelope within fixed progression limits. Choose a supplied split. For every fixed slot key, score EACH candidate key 0–100 for this user's goal, training history, equipment, target muscles, exact reps and the whole weekly programme. Higher means better fit. Use meaningful differences, not identical scores. Include a short reason describing what matters for that slot, without naming a winning exercise (the server resolves competing choices jointly). Do not assemble sessions, copy catalog IDs, choose substitutions or enforce uniqueness yourself. The server maximizes your total scores subject to workout uniqueness and movement constraints, then selects the highest-scored unused alternatives. Every candidate is prefiltered for hard compatibility. Score fitness for this particular slot, not exercise popularity. Repeating a main lift on different days is allowed and useful for practice. Write the rationale in two short complete sentences, under 350 characters, explaining this user's split and progression. Use one complete sentence under 140 characters per slot reason. Finish sentences with punctuation. Slot reasons must describe exercise fit without quoting sets, reps or weights, because those change between blocks. Do not repeat generic caveats or invent calorie numbers. Anchor slots stay stable for the whole programme. Signature and some support slots may rotate only at block boundaries, so give them useful same-pattern variants instead of near-identical novelty. Prefer simple, stable movements with strong target-muscle overlap. Respect the named program's purpose and equipment constraints. Use focus regions only as a tie-breaker; preserve balanced training. Fill each fixed loads key with that candidate's conservative first working weight. Use recentLifts when supplied, prioritizing recent same-exercise working sets and their rep count. If history is absent, infer from reported experience and liftingRecency. For a novice without demonstrated bodyweight strength, favor incline push-ups, adjustable-angle rows and band-assisted pull-ups; do not assume they can perform repeated unassisted pull-ups or elevated-feet push-ups. An intermediate who is currently lifting is not a beginner merely because the app has no logged sets. Choose a credible working target at the opening rep/RIR prescription, rather than resetting all unlogged lifters to novice loads. Caps are outer plausibility limits, not suggested weights. Use supplied calorieBalanceFraction for the nutrition context; do not invent a deficit. These are working-weight estimates, never measured 1RM. Use loadContext, exact rep targets, opening-block effort, movement complexity and equipment. If a candidate appears in multiple slots, estimate for the more demanding rep prescription. Do not use a sex multiplier or assume bodyweight predicts strength. Choose comfortable initial working weights, not the maximum cap. Use 0 external pounds for bodyweight; multiples of 2.5 pounds for dumbbells; multiples of 5 pounds for other equipment. Obey each candidate's loadBasis: usually PER HAND for dumbbells, but a goblet squat is one dumbbell TOTAL. Never exceed the candidate's maximumStartingLoadPounds. Barbell totals include the bar; for beginners score stable dumbbell/machine variants higher if an ordinary bar would be too heavy. Machine numbers are nominal stack settings, not comparable strength between machines. Do not claim these weights are proven safe or scientifically personalized. When forecasts are requested, infer a DISTINCT progression envelope for each candidate: gainPercentPerExposure (0 to 3 percent), maximumGainPercent (0 to 40 total), adaptationExposures (1 to 4 practices before growth). Count practice exposures, not calendar weeks; the compiler handles frequency, rep changes, recovery weeks and equipment rounding. Use goal/energy deficit, experience, return-to-training recency, age, body mass, height, recent same-lift history, movement complexity and opening dose together. Height/weight/age alone do not establish ability or a predictable growth rate; never apply sex or age stereotypes. Novices may have more early adaptation potential; experienced lifters and cutting programs generally warrant slower rates. Returning trainees need an opening adaptation period. For bodyweight, the same envelope advances reps, never invented external pounds. Zero growth is valid for maintenance/recovery, but do not freeze all exercises solely because there are no logged sets. Choose modest realistic envelopes, not all maximums. Explain the main progression assumptions in rationale. Allowed evidence source IDs: acsm_resistance_2026, acsm_resistance_progression, rt_weight_loss_meta_2025, energy_deficiency_rt_meta, issn_protein_exercise. Blueprint: {\"allowsExerciseReuseAcrossSessions\":true,\"blocks\":[{\"anchorSetDelta\":-1,\"focus\":\"Accumulate balanced muscle-building work with deliberate variation. Start with clean reps and room to recover.\",\"id\":\"hypertrophyBuilder-block-1\",\"isRecovery\":false,\"kind\":\"onRamp\",\"repDelta\":2,\"rirDelta\":1,\"rotatesSupportExercises\":false,\"supportSetDelta\":-1,\"title\":\"Establish\",\"weekEnd\":1,\"weekStart\":1},{\"anchorSetDelta\":0,\"focus\":\"Add recoverable work while keeping the programme anchors stable.\",\"id\":\"hypertrophyBuilder-block-2\",\"isRecovery\":false,\"kind\":\"accumulation\",\"repDelta\":0,\"rirDelta\":-1,\"rotatesSupportExercises\":true,\"supportSetDelta\":1,\"title\":\"Build\",\"weekEnd\":6,\"weekStart\":2},{\"anchorSetDelta\":-1,\"focus\":\"Reduce working sets, preserve technique, and arrive fresh for the next block.\",\"id\":\"hypertrophyBuilder-block-3\",\"isRecovery\":true,\"kind\":\"recovery\",\"repDelta\":1,\"rirDelta\":2,\"rotatesSupportExercises\":false,\"supportSetDelta\":-2,\"title\":\"Recover\",\"weekEnd\":7,\"weekStart\":7},{\"anchorSetDelta\":0,\"focus\":\"Apply the foundation with harder targets and purposeful support variation.\",\"id\":\"hypertrophyBuilder-block-4\",\"isRecovery\":false,\"kind\":\"realization\",\"repDelta\":-1,\"rirDelta\":-1,\"rotatesSupportExercises\":true,\"supportSetDelta\":1,\"title\":\"Progress\",\"weekEnd\":12,\"weekStart\":8}],\"catalogVersion\":\"2026.08.15-plan-v1\",\"conditioningActivities\":[\"walking\"],\"dailyStepTarget\":7500,\"durationWeeks\":12,\"equipment\":[\"dumbbells\"],\"excludedExerciseIDs\":[\"Adductor\",\"Adductor_Groin\",\"All_Fours_Quad_Stretch\",\"Ankle_On_The_Knee\",\"Anterior_Tibialis-SMR\",\"Behind_Head_Chest_Stretch\",\"Brachialis-SMR\",\"Calf_Stretch_Elbows_Against_Wall\",\"Calf_Stretch_Hands_Against_Wall\",\"Calves-SMR\",\"Cat_Stretch\",\"Chair_Leg_Extended_Stretch\",\"Chair_Lower_Back_Stretch\",\"Chair_Upper_Body_Stretch\",\"Chest_And_Front_Of_Shoulder_Stretch\",\"Chest_Stretch_on_Stability_Ball\",\"Childs_Pose\",\"Chin_To_Chest_Stretch\",\"Crucifix\",\"Dancers_Stretch\",\"Downward_Facing_Balance\",\"Elbows_Back\",\"Foot-SMR\",\"Groin_and_Back_Stretch\",\"Hamstring-SMR\",\"Hamstring_Stretch\",\"Hug_A_Ball\",\"Hug_Knees_To_Chest\",\"IT_Band_and_Glute_Stretch\",\"Iliotibial_Tract-SMR\",\"Intermediate_Groin_Stretch\",\"Intermediate_Hip_Flexor_and_Quad_Stretch\",\"Isometric_Chest_Squeezes\",\"Isometric_Neck_Exercise_-_Front_And_Back\",\"Isometric_Neck_Exercise_-_Sides\",\"Knee_Across_The_Body\",\"Kneeling_Forearm_Stretch\",\"Kneeling_Hip_Flexor\",\"Latissimus_Dorsi-SMR\",\"Looking_At_Ceiling\",\"Lower_Back-SMR\",\"Lower_Back_Curl\",\"Lying_Bent_Leg_Groin\",\"Lying_Crossover\",\"Lying_Glute\",\"Lying_Hamstring\",\"Middle_Back_Stretch\",\"Neck-SMR\",\"On-Your-Back_Quad_Stretch\",\"On_Your_Side_Quad_Stretch\",\"One_Arm_Against_Wall\",\"One_Half_Locust\",\"One_Handed_Hang\",\"One_Knee_To_Chest\",\"Overhead_Lat\",\"Overhead_Stretch\",\"Overhead_Triceps\",\"Pelvic_Tilt_Into_Bridge\",\"Peroneals-SMR\",\"Peroneals_Stretch\",\"Piriformis-SMR\",\"Plank\",\"Plate_Pinch\",\"Posterior_Tibialis_Stretch\",\"Prone_Manual_Hamstring\",\"Pyramid\",\"Quad_Stretch\",\"Quadriceps-SMR\",\"Rhomboids-SMR\",\"Round_The_World_Shoulder_Stretch\",\"Runners_Stretch\",\"Seated_Biceps\",\"Seated_Calf_Stretch\",\"Seated_Floor_Hamstring_Stretch\",\"Seated_Front_Deltoid\",\"Seated_Glute\",\"Seated_Hamstring\",\"Seated_Hamstring_and_Calf_Stretch\",\"Seated_Overhead_Stretch\",\"Side-Lying_Floor_Stretch\",\"Side_Bridge\",\"Side_Lying_Groin_Stretch\",\"Side_Neck_Stretch\",\"Side_Wrist_Pull\",\"Spinal_Stretch\",\"Standing_Biceps_Stretch\",\"Standing_Elevated_Quad_Stretch\",\"Standing_Gastrocnemius_Calf_Stretch\",\"Standing_Hamstring_and_Calf_Stretch\",\"Standing_Hip_Flexors\",\"Standing_Lateral_Stretch\",\"Standing_Olympic_Plate_Hand_Squeeze\",\"Standing_Pelvic_Tilt\",\"Standing_Soleus_And_Achilles_Stretch\",\"Standing_Toe_Touches\",\"Stomach_Vacuum\",\"Superman\",\"The_Straddle\",\"Tricep_Side_Stretch\",\"Triceps_Stretch\",\"Upper_Back-Leg_Grab\",\"Upper_Back_Stretch\",\"Upward_Stretch\",\"Worlds_Greatest_Stretch\"],\"experience\":\"intermediate\",\"focusRegions\":[\"back\",\"glutes\"],\"goal\":\"bulk\",\"loadContext\":{\"age\":48,\"bodyWeightPounds\":145,\"calorieBalanceFraction\":0.05390702274975272,\"experience\":\"intermediate\",\"forecastVersion\":1,\"heightInches\":66,\"liftingRecency\":\"currentlyLifting\",\"recentLifts\":[],\"returningToTraining\":false,\"startingLoadPolicyVersion\":2},\"maximumExercisesPerSession\":5,\"policyVersion\":10,\"programID\":\"hypertrophyBuilder\",\"requiredMovementPatterns\":[\"armAccessory\",\"calfRaise\",\"core\",\"hinge\",\"horizontalPull\",\"horizontalPush\",\"singleLeg\",\"squat\",\"verticalPush\"],\"sessionMinutes\":45,\"splitOptions\":[{\"designReason\":\"Build from repeatable work and logged performance. Upper / Lower fits your 4 training days and 45-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 8, back 12, quads 10, hamstrings 10, glutes 16, shoulders 10. Compound assistance counts fractionally; opening and recovery weeks use less work.\",\"id\":\"hypertrophyBuilder-upper-lower\",\"sessions\":[{\"id\":\"hypertrophyBuilder-upper-a\",\"slots\":[{\"acceptedPatterns\":[\"horizontalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-0-bench\",\"legacySlotID\":\"bench\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"chest\",\"triceps\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-1-row\",\"legacySlotID\":\"row\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"verticalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-2-ohp\",\"legacySlotID\":\"ohp\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"shoulders\",\"triceps\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-3-pulldown\",\"legacySlotID\":\"pulldown\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":4,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"armAccessory\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-a-4-arms\",\"legacySlotID\":\"arms\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"biceps\",\"triceps\"],\"targetRepsInReserve\":1}],\"title\":\"Upper Strength\"},{\"id\":\"hypertrophyBuilder-lower-a\",\"slots\":[{\"acceptedPatterns\":[\"squat\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-a-0-squat\",\"legacySlotID\":\"squat\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-a-1-rdl\",\"legacySlotID\":\"rdl\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"singleLeg\"],\"estimatedMinutes\":5,\"id\":\"hypertrophyBuilder-lower-a-2-bulgarian\",\"legacySlotID\":\"bulgarian\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"calfRaise\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-a-3-calf\",\"legacySlotID\":\"calf\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"calves\"],\"targetRepsInReserve\":1},{\"acceptedPatterns\":[\"core\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-a-4-core\",\"legacySlotID\":\"core\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"abdominals\"],\"targetRepsInReserve\":1}],\"title\":\"Lower Strength\"},{\"id\":\"hypertrophyBuilder-upper-b\",\"slots\":[{\"acceptedPatterns\":[\"horizontalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-b-0-incline-db\",\"legacySlotID\":\"incline-db\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":4,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"chest\",\"shoulders\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-1-cable-row\",\"legacySlotID\":\"cable-row\",\"loadBasis\":\"total\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"verticalPush\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-2-ohp\",\"legacySlotID\":\"ohp\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"shoulders\",\"triceps\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-3-pulldown\",\"legacySlotID\":\"pulldown\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"armAccessory\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-4-arms\",\"legacySlotID\":\"arms\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"biceps\",\"triceps\"],\"targetRepsInReserve\":1}],\"title\":\"Upper Volume\"},{\"id\":\"hypertrophyBuilder-lower-b\",\"slots\":[{\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-b-0-hinge\",\"legacySlotID\":\"hinge\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"squat\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-b-1-leg-press\",\"legacySlotID\":\"leg-press\",\"loadBasis\":\"total\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":7,\"id\":\"hypertrophyBuilder-lower-b-2-hamstring-curl\",\"legacySlotID\":\"hamstring-curl\",\"loadBasis\":\"bodyweight\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":3,\"progressionIncrementPounds\":0,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":1},{\"acceptedPatterns\":[\"singleLeg\"],\"estimatedMinutes\":5,\"id\":\"hypertrophyBuilder-lower-b-3-bulgarian\",\"legacySlotID\":\"bulgarian\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2},{\"acceptedPatterns\":[\"calfRaise\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-b-4-calf\",\"legacySlotID\":\"calf\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"calves\"],\"targetRepsInReserve\":1}],\"title\":\"Lower Volume\"}],\"title\":\"Upper / Lower\"}],\"targetWeeklySetsPerMuscle\":10,\"trainingArchetype\":\"muscleBuilder\",\"trainingWeekdays\":[2,3,5,6],\"weeklyConditioningMinutes\":0} Server-filtered candidates: {\"slots\":[{\"key\":\"s0\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-a\",\"acceptedPatterns\":[\"horizontalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-0-bench\",\"legacySlotID\":\"bench\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"chest\",\"triceps\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e0\",\"e1\",\"e2\",\"e3\",\"e4\",\"e5\",\"e6\",\"e7\",\"e8\",\"e9\",\"e10\",\"e11\"]},{\"key\":\"s1\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-a\",\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-1-row\",\"legacySlotID\":\"row\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e12\",\"e13\",\"e14\",\"e15\",\"e16\"]},{\"key\":\"s2\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-a\",\"acceptedPatterns\":[\"verticalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-2-ohp\",\"legacySlotID\":\"ohp\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"shoulders\",\"triceps\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e17\",\"e18\"]},{\"key\":\"s3\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-a\",\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-a-3-pulldown\",\"legacySlotID\":\"pulldown\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":4,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e13\",\"e12\",\"e14\",\"e15\",\"e16\"]},{\"key\":\"s4\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-a\",\"acceptedPatterns\":[\"armAccessory\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-a-4-arms\",\"legacySlotID\":\"arms\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"biceps\",\"triceps\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e19\",\"e20\",\"e21\",\"e22\",\"e23\",\"e24\",\"e25\",\"e26\",\"e27\",\"e28\",\"e29\",\"e30\"]},{\"key\":\"s5\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-a\",\"acceptedPatterns\":[\"squat\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-a-0-squat\",\"legacySlotID\":\"squat\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e31\",\"e32\",\"e33\",\"e34\"]},{\"key\":\"s6\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-a\",\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-a-1-rdl\",\"legacySlotID\":\"rdl\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e35\",\"e36\"]},{\"key\":\"s7\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-a\",\"acceptedPatterns\":[\"singleLeg\"],\"estimatedMinutes\":5,\"id\":\"hypertrophyBuilder-lower-a-2-bulgarian\",\"legacySlotID\":\"bulgarian\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e37\",\"e38\",\"e39\",\"e40\",\"e41\",\"e42\"]},{\"key\":\"s8\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-a\",\"acceptedPatterns\":[\"calfRaise\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-a-3-calf\",\"legacySlotID\":\"calf\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"calves\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e43\",\"e44\"]},{\"key\":\"s9\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-a\",\"acceptedPatterns\":[\"core\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-a-4-core\",\"legacySlotID\":\"core\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"abdominals\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e45\",\"e46\",\"e47\",\"e48\",\"e49\",\"e50\",\"e51\",\"e52\",\"e53\",\"e54\",\"e55\",\"e56\"]},{\"key\":\"s10\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-b\",\"acceptedPatterns\":[\"horizontalPush\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-upper-b-0-incline-db\",\"legacySlotID\":\"incline-db\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":4,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"chest\",\"shoulders\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e4\",\"e2\",\"e1\",\"e0\",\"e3\",\"e9\",\"e6\",\"e7\",\"e8\",\"e57\",\"e58\",\"e5\"]},{\"key\":\"s11\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-b\",\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-1-cable-row\",\"legacySlotID\":\"cable-row\",\"loadBasis\":\"total\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e14\",\"e12\",\"e13\",\"e15\",\"e16\"]},{\"key\":\"s12\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-b\",\"acceptedPatterns\":[\"verticalPush\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-2-ohp\",\"legacySlotID\":\"ohp\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"shoulders\",\"triceps\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e17\",\"e18\"]},{\"key\":\"s13\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-b\",\"acceptedPatterns\":[\"horizontalPull\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-3-pulldown\",\"legacySlotID\":\"pulldown\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"middle back\",\"lats\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e13\",\"e12\",\"e14\",\"e15\",\"e16\"]},{\"key\":\"s14\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-upper-b\",\"acceptedPatterns\":[\"armAccessory\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-upper-b-4-arms\",\"legacySlotID\":\"arms\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"biceps\",\"triceps\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e19\",\"e20\",\"e21\",\"e22\",\"e23\",\"e24\",\"e25\",\"e26\",\"e27\",\"e28\",\"e29\",\"e30\"]},{\"key\":\"s15\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-b\",\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":9,\"id\":\"hypertrophyBuilder-lower-b-0-hinge\",\"legacySlotID\":\"hinge\",\"loadBasis\":\"total\",\"maximumReps\":8,\"minimumReps\":8,\"prescribedSets\":4,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"anchor\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e35\",\"e36\"]},{\"key\":\"s16\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-b\",\"acceptedPatterns\":[\"squat\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-b-1-leg-press\",\"legacySlotID\":\"leg-press\",\"loadBasis\":\"total\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":10,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e31\",\"e32\",\"e33\",\"e34\"]},{\"key\":\"s17\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-b\",\"acceptedPatterns\":[\"hinge\"],\"estimatedMinutes\":7,\"id\":\"hypertrophyBuilder-lower-b-2-hamstring-curl\",\"legacySlotID\":\"hamstring-curl\",\"loadBasis\":\"bodyweight\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":3,\"progressionIncrementPounds\":0,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"hamstrings\",\"glutes\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e36\"]},{\"key\":\"s18\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-b\",\"acceptedPatterns\":[\"singleLeg\"],\"estimatedMinutes\":5,\"id\":\"hypertrophyBuilder-lower-b-3-bulgarian\",\"legacySlotID\":\"bulgarian\",\"loadBasis\":\"perHand\",\"maximumReps\":10,\"minimumReps\":10,\"prescribedSets\":2,\"progressionIncrementPounds\":2.5,\"restSeconds\":120,\"role\":\"support\",\"targetMuscles\":[\"quadriceps\",\"glutes\"],\"targetRepsInReserve\":2,\"candidateKeys\":[\"e37\",\"e38\",\"e39\",\"e40\",\"e41\",\"e42\"]},{\"key\":\"s19\",\"splitID\":\"hypertrophyBuilder-upper-lower\",\"sessionID\":\"hypertrophyBuilder-lower-b\",\"acceptedPatterns\":[\"calfRaise\"],\"estimatedMinutes\":4,\"id\":\"hypertrophyBuilder-lower-b-4-calf\",\"legacySlotID\":\"calf\",\"loadBasis\":\"total\",\"maximumReps\":12,\"minimumReps\":12,\"prescribedSets\":2,\"progressionIncrementPounds\":5,\"restSeconds\":90,\"role\":\"signature\",\"targetMuscles\":[\"calves\"],\"targetRepsInReserve\":1,\"candidateKeys\":[\"e43\",\"e44\"]}],\"exercises\":[{\"key\":\"e0\",\"name\":\"Dumbbell Bench Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e1\",\"name\":\"Dumbbell Bench Press with Neutral Grip\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e2\",\"name\":\"Hammer Grip Incline DB Bench Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e3\",\"name\":\"One Arm Dumbbell Bench Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e4\",\"name\":\"Incline Dumbbell Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e5\",\"name\":\"One-Arm Flat Bench Dumbbell Flye\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e6\",\"name\":\"Incline Dumbbell Flyes\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e7\",\"name\":\"Incline Dumbbell Flyes - With A Twist\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e8\",\"name\":\"Incline Push-Up Medium\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e9\",\"name\":\"Incline Push-Up Reverse Grip\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e10\",\"name\":\"Dumbbell Flyes\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e11\",\"name\":\"Clock Push-Up\",\"equipment\":\"bodyweight\",\"difficulty\":\"intermediate\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e12\",\"name\":\"Bent Over Two-Dumbbell Row With Palms In\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPull\",\"primaryMuscles\":[\"middle back\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e13\",\"name\":\"Bent Over Two-Dumbbell Row\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPull\",\"primaryMuscles\":[\"middle back\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e14\",\"name\":\"Dumbbell Incline Row\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPull\",\"primaryMuscles\":[\"middle back\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e15\",\"name\":\"One-Arm Dumbbell Row\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPull\",\"primaryMuscles\":[\"middle back\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e16\",\"name\":\"Standing Dumbbell Upright Row\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPull\",\"primaryMuscles\":[\"traps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e17\",\"name\":\"Dumbbell One-Arm Shoulder Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"verticalPush\",\"primaryMuscles\":[\"shoulders\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e18\",\"name\":\"Dumbbell Shoulder Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"verticalPush\",\"primaryMuscles\":[\"shoulders\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e19\",\"name\":\"Dumbbell Bicep Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e20\",\"name\":\"Close-Grip Dumbbell Press\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"triceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e21\",\"name\":\"Dumbbell Alternate Bicep Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e22\",\"name\":\"Seated Dumbbell Inner Biceps Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e23\",\"name\":\"Standing One-Arm Dumbbell Curl Over Incline Bench\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e24\",\"name\":\"Palms-Down Dumbbell Wrist Curl Over A Bench\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"forearms\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e25\",\"name\":\"Palms-Up Dumbbell Wrist Curl Over A Bench\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"forearms\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e26\",\"name\":\"Close-Grip Push-Up off of a Dumbbell\",\"equipment\":\"bodyweight\",\"difficulty\":\"intermediate\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"triceps\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e27\",\"name\":\"Alternate Incline Dumbbell Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e28\",\"name\":\"Dumbbell Prone Incline Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e29\",\"name\":\"Flexor Incline Dumbbell Curls\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e30\",\"name\":\"Incline Dumbbell Curl\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"armAccessory\",\"primaryMuscles\":[\"biceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e31\",\"name\":\"Bodyweight Squat\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"squat\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e32\",\"name\":\"Dumbbell Squat\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"squat\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e33\",\"name\":\"Dumbbell Squat To A Bench\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"squat\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e34\",\"name\":\"Plie Dumbbell Squat\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"squat\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e35\",\"name\":\"Stiff-Legged Dumbbell Deadlift\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"hinge\",\"primaryMuscles\":[\"hamstrings\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e36\",\"name\":\"Single Leg Glute Bridge\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"hinge\",\"primaryMuscles\":[\"glutes\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e37\",\"name\":\"Split Squat with Dumbbells\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e38\",\"name\":\"Bodyweight Walking Lunge\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e39\",\"name\":\"Dumbbell Lunges\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e40\",\"name\":\"Dumbbell Rear Lunge\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e41\",\"name\":\"Step-up with Knee Raise\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"glutes\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e42\",\"name\":\"Dumbbell Step Ups\",\"equipment\":\"dumbbells\",\"difficulty\":\"intermediate\",\"movementPattern\":\"singleLeg\",\"primaryMuscles\":[\"quadriceps\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e43\",\"name\":\"Standing Dumbbell Calf Raise\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"calfRaise\",\"primaryMuscles\":[\"calves\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e44\",\"name\":\"Dumbbell Seated One-Leg Calf Raise\",\"equipment\":\"dumbbells\",\"difficulty\":\"beginner\",\"movementPattern\":\"calfRaise\",\"primaryMuscles\":[\"calves\"],\"maximumStartingLoadPounds\":65,\"loadBasis\":\"per hand\"},{\"key\":\"e45\",\"name\":\"Cross-Body Crunch\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e46\",\"name\":\"Crunch - Hands Overhead\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e47\",\"name\":\"Crunches\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e48\",\"name\":\"Reverse Crunch\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e49\",\"name\":\"Tuck Crunch\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e50\",\"name\":\"Seated Flat Bench Leg Pull-In\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e51\",\"name\":\"Seated Leg Tucks\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e52\",\"name\":\"Push Up to Side Plank\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e53\",\"name\":\"Air Bike\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e54\",\"name\":\"Bent-Knee Hip Raise\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e55\",\"name\":\"Bottoms Up\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e56\",\"name\":\"Butt-Ups\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"core\",\"primaryMuscles\":[\"abdominals\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e57\",\"name\":\"Incline Push-Up\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"},{\"key\":\"e58\",\"name\":\"Incline Push-Up Wide\",\"equipment\":\"bodyweight\",\"difficulty\":\"beginner\",\"movementPattern\":\"horizontalPush\",\"primaryMuscles\":[\"chest\"],\"maximumStartingLoadPounds\":0,\"loadBasis\":\"bodyweight (zero external load)\"}]}"
+        }
+      ]
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "recon_plan_decisions_v3",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "selectedSplitID": {
+            "type": "string",
+            "enum": [
+              "hypertrophyBuilder-upper-lower"
+            ]
+          },
+          "slots": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "s0": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e0": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e1": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e2": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e3": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e4": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e5": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e6": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e7": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e8": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e9": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e10": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e11": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e0",
+                      "e1",
+                      "e2",
+                      "e3",
+                      "e4",
+                      "e5",
+                      "e6",
+                      "e7",
+                      "e8",
+                      "e9",
+                      "e10",
+                      "e11"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s1": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e12": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e13": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e14": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e15": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e16": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e12",
+                      "e13",
+                      "e14",
+                      "e15",
+                      "e16"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s2": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e17": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e18": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e17",
+                      "e18"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s3": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e13": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e12": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e14": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e15": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e16": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e13",
+                      "e12",
+                      "e14",
+                      "e15",
+                      "e16"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s4": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e19": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e20": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e21": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e22": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e23": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e24": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e25": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e26": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e27": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e28": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e29": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e30": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e19",
+                      "e20",
+                      "e21",
+                      "e22",
+                      "e23",
+                      "e24",
+                      "e25",
+                      "e26",
+                      "e27",
+                      "e28",
+                      "e29",
+                      "e30"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s5": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e31": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e32": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e33": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e34": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e31",
+                      "e32",
+                      "e33",
+                      "e34"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s6": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e35": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e36": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e35",
+                      "e36"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s7": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e37": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e38": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e39": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e40": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e41": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e42": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e37",
+                      "e38",
+                      "e39",
+                      "e40",
+                      "e41",
+                      "e42"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s8": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e43": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e44": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e43",
+                      "e44"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s9": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e45": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e46": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e47": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e48": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e49": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e50": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e51": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e52": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e53": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e54": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e55": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e56": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e45",
+                      "e46",
+                      "e47",
+                      "e48",
+                      "e49",
+                      "e50",
+                      "e51",
+                      "e52",
+                      "e53",
+                      "e54",
+                      "e55",
+                      "e56"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s10": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e4": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e2": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e1": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e0": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e3": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e9": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e6": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e7": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e8": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e57": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e58": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e5": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e4",
+                      "e2",
+                      "e1",
+                      "e0",
+                      "e3",
+                      "e9",
+                      "e6",
+                      "e7",
+                      "e8",
+                      "e57",
+                      "e58",
+                      "e5"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s11": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e14": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e12": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e13": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e15": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e16": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e14",
+                      "e12",
+                      "e13",
+                      "e15",
+                      "e16"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s12": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e17": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e18": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e17",
+                      "e18"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s13": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e13": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e12": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e14": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e15": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e16": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e13",
+                      "e12",
+                      "e14",
+                      "e15",
+                      "e16"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s14": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e19": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e20": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e21": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e22": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e23": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e24": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e25": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e26": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e27": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e28": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e29": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e30": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e19",
+                      "e20",
+                      "e21",
+                      "e22",
+                      "e23",
+                      "e24",
+                      "e25",
+                      "e26",
+                      "e27",
+                      "e28",
+                      "e29",
+                      "e30"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s15": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e35": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e36": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e35",
+                      "e36"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s16": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e31": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e32": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e33": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e34": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e31",
+                      "e32",
+                      "e33",
+                      "e34"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s17": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e36": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e36"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s18": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e37": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e38": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e39": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e40": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e41": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e42": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e37",
+                      "e38",
+                      "e39",
+                      "e40",
+                      "e41",
+                      "e42"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              },
+              "s19": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scores": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "e43": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "e44": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "e43",
+                      "e44"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "scores",
+                  "reason"
+                ]
+              }
+            },
+            "required": [
+              "s0",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11",
+              "s12",
+              "s13",
+              "s14",
+              "s15",
+              "s16",
+              "s17",
+              "s18",
+              "s19"
+            ]
+          },
+          "loads": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "e0": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e1": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e2": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e3": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e4": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e5": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e6": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e7": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e8": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e9": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e10": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e11": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e12": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e13": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e14": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e15": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e16": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e17": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e18": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e19": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e20": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e21": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e22": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e23": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e24": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e25": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e26": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e27": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e28": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e29": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e30": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e31": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e32": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e33": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e34": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e35": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e36": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e37": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e38": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e39": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e40": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e41": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e42": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e43": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e44": {
+                "type": "number",
+                "minimum": 2.5,
+                "maximum": 65,
+                "multipleOf": 2.5
+              },
+              "e45": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e46": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e47": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e48": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e49": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e50": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e51": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e52": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e53": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e54": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e55": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e56": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e57": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              "e58": {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              }
+            },
+            "required": [
+              "e0",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e21",
+              "e22",
+              "e23",
+              "e24",
+              "e25",
+              "e26",
+              "e27",
+              "e28",
+              "e29",
+              "e30",
+              "e31",
+              "e32",
+              "e33",
+              "e34",
+              "e35",
+              "e36",
+              "e37",
+              "e38",
+              "e39",
+              "e40",
+              "e41",
+              "e42",
+              "e43",
+              "e44",
+              "e45",
+              "e46",
+              "e47",
+              "e48",
+              "e49",
+              "e50",
+              "e51",
+              "e52",
+              "e53",
+              "e54",
+              "e55",
+              "e56",
+              "e57",
+              "e58"
+            ]
+          },
+          "forecasts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "e0": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e1": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e2": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e3": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e4": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e5": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e6": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e7": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e8": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e9": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e10": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e11": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e12": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e13": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e14": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e15": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e16": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e17": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e18": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e19": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e20": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e21": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e22": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e23": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e24": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e25": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e26": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e27": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e28": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e29": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e30": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e31": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e32": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e33": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e34": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e35": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e36": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e37": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e38": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e39": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e40": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e41": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e42": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e43": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e44": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e45": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e46": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e47": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e48": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e49": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e50": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e51": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e52": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e53": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e54": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e55": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e56": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e57": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              },
+              "e58": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "gainPercentPerExposure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "maximumGainPercent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "adaptationExposures": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "gainPercentPerExposure",
+                  "maximumGainPercent",
+                  "adaptationExposures"
+                ]
+              }
+            },
+            "required": [
+              "e0",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e21",
+              "e22",
+              "e23",
+              "e24",
+              "e25",
+              "e26",
+              "e27",
+              "e28",
+              "e29",
+              "e30",
+              "e31",
+              "e32",
+              "e33",
+              "e34",
+              "e35",
+              "e36",
+              "e37",
+              "e38",
+              "e39",
+              "e40",
+              "e41",
+              "e42",
+              "e43",
+              "e44",
+              "e45",
+              "e46",
+              "e47",
+              "e48",
+              "e49",
+              "e50",
+              "e51",
+              "e52",
+              "e53",
+              "e54",
+              "e55",
+              "e56",
+              "e57",
+              "e58"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 900
+          },
+          "sourceIDs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "enum": [
+                "acsm_resistance_2026",
+                "acsm_resistance_progression",
+                "rt_weight_loss_meta_2025",
+                "energy_deficiency_rt_meta",
+                "issn_protein_exercise"
+              ]
+            }
+          }
+        },
+        "required": [
+          "selectedSplitID",
+          "slots",
+          "loads",
+          "forecasts",
+          "rationale",
+          "sourceIDs"
+        ]
+      }
+    }
+  }
+}

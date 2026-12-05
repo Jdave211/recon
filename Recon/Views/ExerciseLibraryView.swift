@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ImageIO
 
 struct ExerciseLibraryView: View {
     var profile: UserProfile?
@@ -129,7 +130,7 @@ struct ExerciseDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 TabView {
                     ForEach(exercise.allImageNames, id: \.self) { imageName in
-                        ExerciseImageView(imageName: imageName, fallbackURLs: exercise.imageURLs)
+                        ExerciseImageView(imageName: imageName, fallbackURLs: exercise.imageURLs, contentMode: .fit)
                             .scaledToFit()
                             .padding(8)
                     }
@@ -169,40 +170,64 @@ struct ExerciseDetailView: View {
 }
 
 struct ExerciseImageView: View {
+    @State private var loaded: LoadedImage?
     var imageName: String?
     var fallbackURLs: [String]
+    var contentMode: ContentMode
 
-    init(exercise: CatalogExercise) {
+    private struct Request: Hashable {
+        var name: String?
+        var pixels: Int
+    }
+    private struct LoadedImage {
+        var request: Request
+        var image: UIImage?
+    }
+    private var request: Request { Request(name: imageName, pixels: contentMode == .fit ? 1024 : 384) }
+
+    init(exercise: CatalogExercise, contentMode: ContentMode = .fill) {
         self.imageName = exercise.localImageNames.first
         self.fallbackURLs = exercise.imageURLs
+        self.contentMode = contentMode
     }
 
-    init(imageName: String?, fallbackURLs: [String]) {
+    init(imageName: String?, fallbackURLs: [String], contentMode: ContentMode = .fill) {
         self.imageName = imageName
         self.fallbackURLs = fallbackURLs
+        self.contentMode = contentMode
     }
 
     var body: some View {
-        if let imageName, let uiImage = BundleImageLoader.load(imageName) {
-            Image(uiImage: uiImage)
-                .resizable()
-                .scaledToFill()
-                .background(.white)
-        } else if let firstURL = fallbackURLs.first, let url = URL(string: firstURL) {
-            AsyncImage(url: url) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().scaledToFill().background(.white)
-                case .failure:
-                    placeholder
-                case .empty:
-                    SwiftUI.ProgressView()
-                @unknown default:
-                    placeholder
+        Group {
+            if loaded?.request == request, let uiImage = loaded?.image {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .aspectRatio(contentMode: contentMode)
+                    .background(.white)
+            } else if (imageName == nil || loaded?.request == request),
+                      let firstURL = fallbackURLs.first, let url = URL(string: firstURL) {
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image.resizable().aspectRatio(contentMode: contentMode).background(.white)
+                    case .failure:
+                        placeholder
+                    case .empty:
+                        SwiftUI.ProgressView()
+                    @unknown default:
+                        placeholder
+                    }
                 }
+            } else {
+                placeholder
             }
-        } else {
-            placeholder
+        }
+        .task(id: request) {
+            let requested = request
+            guard let name = requested.name else { return }
+            let image = await BundleImageLoader.shared.image(named: name, maximumPixelSize: requested.pixels)
+            guard !Task.isCancelled else { return }
+            loaded = LoadedImage(request: requested, image: image)
         }
     }
 
@@ -217,12 +242,39 @@ struct ExerciseImageView: View {
     }
 }
 
-enum BundleImageLoader {
-    static func load(_ name: String) -> UIImage? {
-        guard let url = Bundle.main.url(forResource: name, withExtension: nil) else {
+/// Serial, off-main decoding prevents a scrolling list from starting a decode storm.
+/// NSCache bounds decoded memory and can evict images under memory pressure.
+actor BundleImageLoader {
+    static let shared = BundleImageLoader()
+    private let cache = NSCache<NSString, UIImage>()
+    private var missing = Set<String>()
+
+    init() {
+        cache.totalCostLimit = 32 * 1024 * 1024
+        cache.countLimit = 80
+    }
+
+    func image(named name: String, maximumPixelSize: Int) -> UIImage? {
+        guard !Task.isCancelled else { return nil }
+        let pixels = min(max(maximumPixelSize, 1), 2048)
+        let key = "\(pixels):\(name)" as NSString
+        if let image = cache.object(forKey: key) { return image }
+        guard !missing.contains(name) else { return nil }
+        guard let url = Bundle.main.url(forResource: name, withExtension: nil),
+              let source = CGImageSourceCreateWithURL(url as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: pixels,
+                kCGImageSourceShouldCacheImmediately: true
+              ] as CFDictionary) else {
+            if missing.count >= 128 { missing.removeAll(keepingCapacity: true) }
+            missing.insert(name)
             return nil
         }
-        return UIImage(contentsOfFile: url.path)
+        let image = UIImage(cgImage: thumbnail)
+        cache.setObject(image, forKey: key, cost: thumbnail.bytesPerRow * thumbnail.height)
+        return image
     }
 }
 

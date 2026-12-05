@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": 1,
+  "title": "Runna + gym: lean strength plan",
+  "sourceURL": "https://app.notion.com/p/403c10a7db0981279940db13039f03f4",
+  "startDate": "2026-10-25",
+  "endDate": "2026-12-19",
+  "timeZone": "America/Regina",
+  "sessionMinutes": 50,
+  "workouts": [
+    {
+      "date": "2026-10-25",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981589f2de16b07aa52dc",
+      "runContext": "After 5.5 km run; next long run 6 km progressive.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 2,
+          "reps": 4,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db098119a498c9de2334358d",
+      "runContext": "Before 6 km progressive run.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 15,
+          "loadBasis": "perHand",
+          "loadDescription": "15 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 30,
+          "loadBasis": "total",
+          "loadDescription": "30 lb stack"
+        },
+        {
+          "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+          "title": "Dumbbell Romanian deadlift",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-01",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981bb9f42f5164a0b0def",
+      "runContext": "After 6 km progressive run; next long run 6.5 km.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 2,
+          "reps": 11,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 2,
+          "reps": 4,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Goblet_Squat",
+          "title": "Goblet squat",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "total",
+          "loadDescription": "20 lb total"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09819fa9b0d13ef8e99814",
+      "runContext": "Before 6.5 km run.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 2,
+          "reps": 11,
+          "loadPounds": 15,
+          "loadBasis": "perHand",
+          "loadDescription": "15 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 30,
+          "loadBasis": "total",
+          "loadDescription": "30 lb stack"
+        },
+        {
+          "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+          "title": "Dumbbell Romanian deadlift",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09817da34bcf8606efaefe",
+      "runContext": "After 6.5 km run; time trial Wednesday.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 2,
+          "reps": 5,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Goblet_Squat",
+          "title": "Goblet squat",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "total",
+          "loadDescription": "20 lb total"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09815ba78cd6bbfc8ad503",
+      "runContext": "After Wednesday’s 2-mile time trial; recovery session.",
+      "effort": "4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 15,
+          "loadBasis": "perHand",
+          "loadDescription": "15 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 30,
+          "loadBasis": "total",
+          "loadDescription": "30 lb stack"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09817b860afbd1990b3030",
+      "runContext": "After 5 km run; next long run 7 km.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 3,
+          "reps": 8,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 3,
+          "reps": 5,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Goblet_Squat",
+          "title": "Goblet squat",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "total",
+          "loadDescription": "20 lb total"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db098115bc1dc9dd7e1aa4c1",
+      "runContext": "Before 7 km run.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 3,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 60,
+          "loadBasis": "total",
+          "loadDescription": "60 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Stiff-Legged_Dumbbell_Deadlift",
+          "title": "Dumbbell Romanian deadlift",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09817a9aefc2c7cf0a2129",
+      "runContext": "After 7 km run; next long run 7.5 km.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 3,
+          "reps": 9,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 3,
+          "reps": 5,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Goblet_Squat",
+          "title": "Goblet squat",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 25,
+          "loadBasis": "total",
+          "loadDescription": "25 lb total"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981e7b759fea53a242723",
+      "runContext": "Before 7.5 km run.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 3,
+          "reps": 9,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 60,
+          "loadBasis": "total",
+          "loadDescription": "60 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db098128bdafc5603d4bc78c",
+      "runContext": "After 7.5 km run; next long run 8 km.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 3,
+          "reps": 6,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981949043c775771bce5e",
+      "runContext": "Before 8 km run.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 60,
+          "loadBasis": "total",
+          "loadDescription": "60 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 15,
+          "loadBasis": "perHand",
+          "loadDescription": "15 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09810980b4e5dc47f9c297",
+      "runContext": "After 8 km run; next long run 9 km.",
+      "effort": "2–3 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 3,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 3,
+          "reps": 6,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 25,
+          "loadBasis": "perHand",
+          "loadDescription": "25 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 2,
+          "reps": 12,
+          "loadPounds": 55,
+          "loadBasis": "total",
+          "loadDescription": "55 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981528bfdf693ab44d55b",
+      "runContext": "Before 9 km run; keep legs fresh.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 30,
+          "loadBasis": "total",
+          "loadDescription": "30 lb stack"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Gym B — chest + arms",
+      "sourceURL": "https://app.notion.com/p/403c10a7db09818b93c8fe92c6105f34",
+      "runContext": "After 9 km run; next long run 10 km.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Dumbbell_Bench_Press",
+          "title": "Flat dumbbell bench press",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Pullups",
+          "title": "Strict pull-up",
+          "sets": 2,
+          "reps": 4,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        },
+        {
+          "catalogExerciseID": "Dumbbell_Incline_Row",
+          "title": "Chest-supported dumbbell row",
+          "sets": 1,
+          "reps": 10,
+          "loadPounds": 20,
+          "loadBasis": "perHand",
+          "loadDescription": "20 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 35,
+          "loadBasis": "total",
+          "loadDescription": "35 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 50,
+          "loadBasis": "total",
+          "loadDescription": "50 lb stack"
+        },
+        {
+          "catalogExerciseID": "Hanging_Leg_Raise",
+          "title": "Hanging knee raise",
+          "sets": 1,
+          "reps": 8,
+          "loadPounds": 0,
+          "loadBasis": "bodyweight",
+          "loadDescription": "bodyweight"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Gym A — chest + back",
+      "sourceURL": "https://app.notion.com/p/403c10a7db0981feb4c6fde60722772b",
+      "runContext": "Before 10 km run; lighter gym day.",
+      "effort": "3–4 reps left. If a weight is too hard, go one step lighter.",
+      "exercises": [
+        {
+          "catalogExerciseID": "Incline_Dumbbell_Press",
+          "title": "Incline dumbbell press",
+          "sets": 2,
+          "reps": 8,
+          "loadPounds": 15,
+          "loadBasis": "perHand",
+          "loadDescription": "15 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Seated_Cable_Rows",
+          "title": "Two-arm cable row (seated or standing)",
+          "sets": 2,
+          "reps": 10,
+          "loadPounds": 40,
+          "loadBasis": "total",
+          "loadDescription": "40 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crossover",
+          "title": "Cable chest fly",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 10,
+          "loadBasis": "perHand",
+          "loadDescription": "10 lb per side"
+        },
+        {
+          "catalogExerciseID": "Side_Lateral_Raise",
+          "title": "Dumbbell lateral raise",
+          "sets": 1,
+          "reps": 15,
+          "loadPounds": 5,
+          "loadBasis": "perHand",
+          "loadDescription": "5 lb per hand"
+        },
+        {
+          "catalogExerciseID": "Triceps_Pushdown",
+          "title": "Cable triceps pressdown",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 30,
+          "loadBasis": "total",
+          "loadDescription": "30 lb stack"
+        },
+        {
+          "catalogExerciseID": "Standing_Biceps_Cable_Curl",
+          "title": "Cable biceps curl",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 45,
+          "loadBasis": "total",
+          "loadDescription": "45 lb stack"
+        },
+        {
+          "catalogExerciseID": "Cable_Crunch",
+          "title": "Cable crunch",
+          "sets": 1,
+          "reps": 12,
+          "loadPounds": 25,
+          "loadBasis": "total",
+          "loadDescription": "25 lb stack"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-10-26",
+      "title": "Runna — Easy run",
+      "distanceKm": 4,
+      "readOnly": true
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Runna — Easy run",
+      "distanceKm": 5.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Runna — Progressive repeats",
+      "distanceKm": 6,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-02",
+      "title": "Runna — Easy run",
+      "distanceKm": 5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Runna — Rolling 300s",
+      "distanceKm": 5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Runna — Long run",
+      "distanceKm": 6.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Runna — Easy run",
+      "distanceKm": 4,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Runna — 2-mile time trial",
+      "distanceKm": 4.2,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Runna — Long run",
+      "distanceKm": 5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Runna — Easy run",
+      "distanceKm": 5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Runna — 200 m repeats",
+      "distanceKm": 5.6,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-21",
+      "title": "Runna — Long run",
+      "distanceKm": 7,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Runna — Easy run",
+      "distanceKm": 5.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Runna — Easy run",
+      "distanceKm": 6.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Runna — Block long run",
+      "distanceKm": 7.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Runna — Easy run",
+      "distanceKm": 6,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Runna — On/off 200s",
+      "distanceKm": 7,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Runna — Long run",
+      "distanceKm": 8,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Runna — Easy run",
+      "distanceKm": 6.5,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Runna — On/off kilometres",
+      "distanceKm": 7,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Runna — Progressive repeat long run",
+      "distanceKm": 9,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Runna — Easy run",
+      "distanceKm": 8,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Runna — 400s into 200s",
+      "distanceKm": 6,
+      "readOnly": true
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Runna — Block long run",
+      "distanceKm": 10,
+      "readOnly": true
+    }
+  ]
+}

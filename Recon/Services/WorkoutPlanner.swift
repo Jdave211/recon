@@ -2,15 +2,12 @@ import Foundation
 
 enum WorkoutPlanner {
     static func resolvedTrainingDemand(for profile: ProfileSnapshot) -> TrainingDemandProfile {
-        let base: TrainingDemandProfile
-        if let intensity = profile.paceDifficulty {
-            base = intensity.trainingDemand
-        } else {
-            base = switch profile.experience {
-            case .beginner: GoalPaceDifficulty.easy.trainingDemand
-            case .intermediate: GoalPaceDifficulty.medium.trainingDemand
-            case .advanced: GoalPaceDifficulty.hard.trainingDemand
-            }
+        // ACSM 2026; see docs/research/goal-planning/report.md.
+        // A faster diet deadline does not create more training capacity.
+        let base = switch profile.experience {
+        case .beginner: GoalPaceDifficulty.easy.trainingDemand
+        case .intermediate: GoalPaceDifficulty.medium.trainingDemand
+        case .advanced: GoalPaceDifficulty.hard.trainingDemand
         }
 
         let focusLoad = profile.anatomyPriorities.values.reduce(0) { partial, priority in
@@ -124,10 +121,10 @@ enum WorkoutPlanner {
             timeline: timeline,
             context: context
         )
-        let conditioningSessions = conditioningSessionCount(
+        let conditioningSessions = max(conditioningSessionCount(
             weeklyMinutes: weeklyConditioningMinutes,
             activity: conditioningActivity
-        )
+        ), min(conditioningActivities.count, weeklyConditioningMinutes / 15))
         let conditioningWeekdays = selectConditioningDays(
             gymWeekdays: gymWeekdays,
             count: conditioningSessions,
@@ -168,6 +165,81 @@ enum WorkoutPlanner {
         )
     }
 
+    @MainActor
+    static func resolvedWorkout(
+        on date: Date, profile: ProfileSnapshot, profileID: UUID, program: GeneratedWorkoutProgram?,
+        activity: [DailyActivitySummary], adjustments: [TrainingPlanAdjustment],
+        substitutions: [ExerciseSubstitutionPreference], swaps: [WorkoutExerciseSwap],
+        sessions: [WorkoutSessionLog], exerciseLogs: [ExercisePerformanceLog], setLogs: [WorkoutSetLog]
+    ) -> (base: WorkoutPrescription, prescription: WorkoutPrescription) {
+        let effectiveProfile = TrainingAdaptationEngine.effectiveProfile(base: profile, adjustments: adjustments, on: date)
+        let base = prescription(for: date, profile: effectiveProfile,
+            context: adaptationContext(from: activity, on: date),
+            substitutions: Dictionary(substitutions.map { ($0.originalExerciseID, $0.replacementExerciseID) },
+                                       uniquingKeysWith: { first, _ in first }), program: program)
+        var resolved = WorkoutSubstitutionEngine.applying(swaps, to: base, profileID: profileID)
+        if program?.hasFixedDates != true {
+            resolved.items = resolved.items.map {
+                TrainingProgressionEngine.prescribedItem($0, sessions: sessions, exercises: exerciseLogs, sets: setLogs, on: date)
+            }
+        }
+        return (base, resolved)
+    }
+
+    static func programDate(for date: Date, in program: GeneratedWorkoutProgram) -> Date? {
+        let day = Calendar.current.startOfDay(for: date)
+        guard day >= Calendar.current.startOfDay(for: program.effectiveDate),
+              day < program.endDateExclusive else { return nil }
+        let key = PlanCalendarDay.string(day)
+        let moves = program.blocks.first?.movedWorkoutDays ?? [:]
+        if let source = moves.first(where: { $0.value == key })?.key {
+            return PlanCalendarDay.date(source, in: .current).map { Calendar.current.startOfDay(for: $0) }
+        }
+        return moves[key] == nil ? day : nil
+    }
+
+    static func scheduledProgramSession(for date: Date, program: GeneratedWorkoutProgram,
+                                        profile: ProfileSnapshot) -> (date: Date, session: GeneratedProgramSession)? {
+        guard let source = programDate(for: date, in: program) else { return nil }
+        if program.hasFixedDates {
+            return program.fixedSession(on: PlanCalendarDay.string(source)).map { (source, $0) }
+        }
+
+        let weekdays = programWeekdays(on: source, program: program, profile: profile)
+        let sessions = program.sessions(forWeek: program.weekNumber(on: source))
+        guard let index = mondayFirst(weekdays).firstIndex(of: DateHelpers.weekday(for: source)),
+              !sessions.isEmpty else { return nil }
+        return (source, sessions[index % sessions.count])
+    }
+
+    static func hasPlannedSession(on date: Date, profile: ProfileSnapshot,
+                                  program: GeneratedWorkoutProgram?) -> Bool {
+        guard let program else {
+            let weekdays = resolvedTrainingWeekdays(profile: profile, program: nil)
+            return isScheduledTrainingDay(date, weekdays: weekdays, startingOn: profile.planStartDate)
+        }
+        if program.externalActivity(on: PlanCalendarDay.string(date)) != nil { return true }
+        guard let source = programDate(for: date, in: program) else { return false }
+        if program.hasFixedDates { return program.fixedSession(on: PlanCalendarDay.string(source)) != nil }
+        return programWeekdays(on: source, program: program, profile: profile).contains(DateHelpers.weekday(for: source))
+    }
+
+    static func programWeekdays(on source: Date, program: GeneratedWorkoutProgram, profile: ProfileSnapshot) -> Set<Int> {
+        let day = PlanCalendarDay.string(source)
+        let changes = program.blocks.first?.scheduleChanges ?? []
+        if let change = changes.last(where: { $0.effectiveDay <= day }) { return Set(change.weekdays) }
+        return changes.isEmpty ? resolvedTrainingWeekdays(profile: profile, program: program) : Set(program.trainingWeekdays)
+    }
+
+    static func exercises(_ source: [GeneratedProgramExercise], fitting budget: Int) -> [GeneratedProgramExercise] {
+        var result = source
+        while result.count > 3, result.reduce(5, { $0 + $1.estimatedMinutes }) > budget,
+              let index = result.indices.reversed().first(where: { result[$0].role != .anchor }) {
+            result.remove(at: index)
+        }
+        return WorkoutProgramValidator.fit(result, sessionMinutes: budget)
+    }
+
     static func prescription(
         for date: Date = .now,
         profile: ProfileSnapshot,
@@ -179,7 +251,44 @@ enum WorkoutPlanner {
         let timeline = NutritionCalculator.goalTimeline(for: profile, on: date)
         let phase = timeline.phases.first { timeline.currentWeek >= $0.weekStart && timeline.currentWeek <= $0.weekEnd }
 
-        let gymWeekdays = resolvedTrainingWeekdays(profile: profile, program: program, fallback: plan.gymWeekdays)
+        // Fixed-date imports own their calendar. Do not synthesize a gym session on
+        // another Thursday/Sunday or replace a Runna day with a generic workout.
+        if let program, program.hasFixedDates {
+            let day = PlanCalendarDay.string(date)
+            let activity = program.externalActivity(on: day)
+            let gym = scheduledProgramSession(for: date, program: program, profile: profile).map { scheduled in
+                generatedGymPrescription(
+                    for: date, sourceDate: scheduled.date, session: scheduled.session,
+                    profile: profile, plan: plan, timeline: timeline,
+                    phase: phase, substitutions: substitutions, program: program
+                )
+            }
+            if let activity, let gym {
+                let outside = externalActivityPrescription(activity, on: date, profile: profile, plan: plan)
+                var combined = gym
+                combined.id += "+\(outside.id)"
+                combined.title += " + \(activity.title)"
+                combined.focus += " · \(outside.focus)"
+                combined.items += outside.items
+                combined.plannedSessionMinutes += outside.plannedSessionMinutes
+                return combined
+            }
+            if let gym { return gym }
+            if let activity { return externalActivityPrescription(activity, on: date, profile: profile, plan: plan) }
+            return recoveryPrescription(for: date, profile: profile, plan: plan, timeline: timeline, phase: phase)
+        }
+
+        if let program {
+            if let scheduled = scheduledProgramSession(for: date, program: program, profile: profile) {
+                return generatedGymPrescription(
+                    for: date, sourceDate: scheduled.date, session: scheduled.session,
+                    profile: profile, plan: plan, timeline: timeline,
+                    phase: phase, substitutions: substitutions, program: program
+                )
+            }
+            return recoveryPrescription(for: date, profile: profile, plan: plan, timeline: timeline, phase: phase)
+        }
+        let gymWeekdays = resolvedTrainingWeekdays(profile: profile, program: nil, fallback: plan.gymWeekdays)
         guard isScheduledTrainingDay(date, weekdays: gymWeekdays, startingOn: profile.planStartDate) else {
             return recoveryPrescription(
                 for: date,
@@ -188,20 +297,6 @@ enum WorkoutPlanner {
                 timeline: timeline,
                 phase: phase
             )
-        }
-
-        if let program,
-           let prescription = generatedGymPrescription(
-                for: date,
-                profile: profile,
-                plan: plan,
-                timeline: timeline,
-                phase: phase,
-                substitutions: substitutions,
-                program: program,
-                trainingWeekdays: gymWeekdays
-           ) {
-            return prescription
         }
 
         return gymPrescription(
@@ -216,49 +311,74 @@ enum WorkoutPlanner {
 
     private static func generatedGymPrescription(
         for date: Date,
+        sourceDate: Date,
+        session: GeneratedProgramSession,
         profile: ProfileSnapshot,
         plan: AdaptiveTrainingPlan,
         timeline: GoalTimelinePlan,
         phase: GoalPlanPhase?,
         substitutions: [String: String],
-        program: GeneratedWorkoutProgram,
-        trainingWeekdays: Set<Int>
-    ) -> WorkoutPrescription? {
-        let weekday = DateHelpers.weekday(for: date)
-        let orderedDays = mondayFirst(trainingWeekdays)
-        guard let trainingIndex = orderedDays.firstIndex(of: weekday), !program.sessions.isEmpty else { return nil }
-        let session = program.sessions[trainingIndex % program.sessions.count]
-        var items = session.exercises.map { exercise -> WorkoutItem in
-            guard let replacementID = substitutions[exercise.catalogExerciseID],
-                  exercise.substitutionIDs.contains(replacementID),
-                  let replacement = ExerciseCatalogService.exercise(id: replacementID, compatibleWith: profile) else {
-                return exercise.workoutItem
-            }
+        program: GeneratedWorkoutProgram
+    ) -> WorkoutPrescription {
+        let weekday = DateHelpers.weekday(for: sourceDate)
+        let programWeek = program.weekNumber(on: sourceDate)
+        let block = program.block(forWeek: programWeek)
+        let budget = program.blocks.first?.sessionBudgets?.last { $0.effectiveDay <= PlanCalendarDay.string(date) }
+        let exercises = budget.flatMap { program.hasFixedDates ? nil : $0 }.map {
+            Self.exercises(session.exercises, fitting: $0.minutes)
+        } ?? session.exercises
+        let baseItems = exercises.map { exercise -> WorkoutItem in
             var item = exercise.workoutItem
-            item.id = replacement.id
-            item.title = replacement.name
+            if item.forecastWeek != nil { item.forecastDate = date }
             return item
         }
-        items = AnatomyMorphEngine.applyingWeeklyPriorities(
-            to: items,
-            profile: profile,
-            trainingIndex: trainingIndex,
-            trainingDayCount: trainingWeekdays.count
-        )
-        items.append(stepItem(target: plan.dailyStepTarget))
+        let knownLoads = session.exercises.reduce(into: [String: Double]()) { result, exercise in
+            result.merge(exercise.startingLoadsPounds ?? [:], uniquingKeysWith: min)
+        }
+        var items = WorkoutSubstitutionEngine.applyingLegacyPreferences(substitutions, to: baseItems,
+            profile: profile, knownLoads: knownLoads)
+        // Anatomy priorities are already allocated within the compiled weekly budget.
+        if !program.hasFixedDates { items.append(stepItem(target: plan.dailyStepTarget)) }
 
         let goalFocus = profile.goal == .cut
             ? "Keep strength and clean reps while body weight trends down."
             : "Add reps, then load, while body weight rises gradually."
+        let blockFocus = session.contextNote ?? block?.focus ?? phaseFocus(defaultFocus: goalFocus, phase: phase)
+        let estimatedMinutes = exercises.reduce(0) { $0 + $1.estimatedMinutes } + 5
         return WorkoutPrescription(
-            id: "program-\(program.id.uuidString.lowercased())-\(session.id)-\(weekday)",
+            id: "program-\(program.id.uuidString.lowercased())-week-\(programWeek)-\(session.id)-\(weekday)",
             date: date,
             title: session.title,
-            focus: "Week \(timeline.currentWeek)/\(timeline.effectiveWeeks) · \(phaseFocus(defaultFocus: goalFocus, phase: phase))",
+            focus: "Week \(programWeek)/\(program.durationWeeks) · \(block?.title ?? "Train") · \(blockFocus)",
             items: items,
-            plannedSessionMinutes: plan.sessionMinutes,
+            plannedSessionMinutes: program.hasFixedDates ? (block?.sessionMinutes ?? estimatedMinutes) : estimatedMinutes,
             dailyStepTarget: plan.dailyStepTarget,
             splitName: program.splitName
+        )
+    }
+
+    private static func externalActivityPrescription(
+        _ activity: ExternalPlanActivity,
+        on date: Date,
+        profile: ProfileSnapshot,
+        plan: AdaptiveTrainingPlan
+    ) -> WorkoutPrescription {
+        let distance = activity.distanceKilometers.map {
+            " · \($0.formatted(.number.precision(.fractionLength(0...1)))) km"
+        } ?? ""
+        return WorkoutPrescription(
+            id: "external-\(activity.id)",
+            date: date,
+            title: activity.title,
+            focus: "\(activity.sourceName) reference\(distance). Follow the original plan for pace and intervals.",
+            items: [WorkoutItem(
+                id: "external-\(activity.id)", title: activity.title,
+                detail: "Open \(activity.sourceName) for the prescribed run\(distance).",
+                category: "Cardio", estimatedMinutes: 45
+            )],
+            plannedSessionMinutes: 45,
+            dailyStepTarget: plan.dailyStepTarget,
+            splitName: "External run"
         )
     }
 
@@ -267,6 +387,15 @@ enum WorkoutPlanner {
         program: GeneratedWorkoutProgram?,
         fallback: Set<Int>? = nil
     ) -> Set<Int> {
+        if let program,
+           !program.trainingWeekdays.isEmpty,
+           !program.sessions.isEmpty {
+            if !profile.preferredTrainingWeekdays.isEmpty,
+               profile.preferredTrainingWeekdays.count == program.sessions.count {
+                return profile.preferredTrainingWeekdays
+            }
+            return Set(program.trainingWeekdays)
+        }
         if !profile.preferredTrainingWeekdays.isEmpty,
            profile.preferredTrainingWeekdays.count <= 5 {
             return profile.preferredTrainingWeekdays
@@ -320,9 +449,6 @@ enum WorkoutPlanner {
                 excluding: selectedCatalogIDs
             )
             let catalogExercise = defaultExercise
-                .flatMap { substitutions[$0.id] }
-                .flatMap { ExerciseCatalogService.exercise(id: $0, compatibleWith: profile) }
-                ?? defaultExercise
             if let catalogExercise { selectedCatalogIDs.insert(catalogExercise.id) }
             return exerciseItem(
                 slotID: slotID,
@@ -332,7 +458,8 @@ enum WorkoutPlanner {
                 sessionMinutes: plan.sessionMinutes
             )
         }
-        let fittedItems = fit(builtItems, into: plan.sessionMinutes)
+        let fittedItems = fit(WorkoutSubstitutionEngine.applyingLegacyPreferences(substitutions,
+            to: builtItems, profile: profile), into: plan.sessionMinutes)
         var items = AnatomyMorphEngine.applyingWeeklyPriorities(
             to: fittedItems,
             profile: profile,
@@ -450,22 +577,11 @@ enum WorkoutPlanner {
         case .veryActive: activityBaseline = 8_500
         }
 
-        let observedBaseline = context.recentAverageSteps.map { min(max($0, 4_000), 10_000) }
+        let observedBaseline = context.recentAverageSteps.map { max($0, 0) }
         let baseline = observedBaseline ?? activityBaseline
-        let adjustment: Int
-        if profile.goal == .bulk {
-            adjustment = 0
-        } else {
-            switch timeline.safetyStatus {
-            case .recommended: adjustment = 500
-            case .intensified: adjustment = 1_000
-            case .maxSafe, .unsafe: adjustment = 1_500
-            }
-        }
-        let maxIncreaseFromObserved = observedBaseline.map { $0 + PlanningPolicy.current.maximumStepIncreaseFromBaseline } ?? 12_000
-        let goalCap = profile.goal == .bulk ? 9_000 : 12_000
-        let target = min(baseline + adjustment, min(maxIncreaseFromObserved, goalCap))
-        return Int((Double(max(target, 5_000)) / 500).rounded()) * 500
+        let increase = profile.goal == .cut && !context.recoveryIsLimited ? 500 : 0
+        let ceiling = observedBaseline.map { $0 + PlanningPolicy.current.maximumStepIncreaseFromBaseline } ?? 10_000
+        return min(Int((Double(baseline + increase) / 500).rounded()) * 500, ceiling)
     }
 
     private static func conditioningDose(
@@ -475,22 +591,11 @@ enum WorkoutPlanner {
     ) -> Int {
         guard profile.wantsCardio,
               !profile.preferredConditioning.isEmpty || profile.openToConditioningSuggestions else { return 0 }
-        var target: Int
-        if profile.goal == .bulk {
-            target = 60
-        } else {
-            switch timeline.safetyStatus {
-            case .recommended: target = 75
-            case .intensified: target = 105
-            case .maxSafe, .unsafe: target = 135
-            }
-        }
-        if context.recoveryIsLimited {
-            target = max(target - 30, 30)
-        }
-        if let completed = context.weeklyConditioningMinutes, completed > target {
-            target = min(completed, 150)
-        }
+        // An opening dose, not the complete public-health activity recommendation.
+        // Progress from observed tolerance; never add cardio to satisfy a deadline.
+        let openingDose = profile.experience == .beginner ? 40 : 60
+        var target = context.weeklyConditioningMinutes.map { min(max($0, 0) + 15, 150) } ?? openingDose
+        if context.recoveryIsLimited { target = min(target, 30) }
         return target
     }
 
@@ -686,7 +791,7 @@ enum WorkoutPlanner {
         let detail: String
         if let sets, let target {
             let rest = target.minimumReps <= 6 ? "2–3 min rest" : "60–90 sec rest"
-            detail = "\(sets) sets × \(target.minimumReps)–\(target.maximumReps) reps · \(rest)"
+            detail = "\(sets) sets × \(target.maximumReps) reps · \(rest)"
         } else if slotID == "plank" {
             detail = "3 rounds × 30–60 seconds"
         } else {
@@ -700,7 +805,7 @@ enum WorkoutPlanner {
             category: definition.category,
             estimatedMinutes: minutes,
             prescribedSets: sets,
-            minimumReps: target?.minimumReps,
+            minimumReps: target?.maximumReps,
             maximumReps: target?.maximumReps,
             loadBasis: target?.loadBasis ?? .none,
             progressionIncrementPounds: target?.incrementPounds ?? 0

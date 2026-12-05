@@ -1,0 +1,797 @@
+{
+  "allowsExerciseReuseAcrossSessions" : true,
+  "blocks" : [
+    {
+      "anchorSetDelta" : -1,
+      "focus" : "Build recoverable volume before pushing harder growth work. Start with clean reps and room to recover.",
+      "id" : "controlledBuild-block-1",
+      "isRecovery" : false,
+      "kind" : "onRamp",
+      "repDelta" : 2,
+      "rirDelta" : 1,
+      "rotatesSupportExercises" : false,
+      "supportSetDelta" : -1,
+      "title" : "Establish",
+      "weekEnd" : 1,
+      "weekStart" : 1
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "controlledBuild-block-2",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "repDelta" : 0,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 1,
+      "title" : "Build",
+      "weekEnd" : 6,
+      "weekStart" : 2
+    },
+    {
+      "anchorSetDelta" : -1,
+      "focus" : "Reduce working sets, preserve technique, and arrive fresh for the next block.",
+      "id" : "controlledBuild-block-3",
+      "isRecovery" : true,
+      "kind" : "recovery",
+      "repDelta" : 1,
+      "rirDelta" : 2,
+      "rotatesSupportExercises" : false,
+      "supportSetDelta" : -2,
+      "title" : "Recover",
+      "weekEnd" : 7,
+      "weekStart" : 7
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Apply the foundation with harder targets and purposeful support variation.",
+      "id" : "controlledBuild-block-4",
+      "isRecovery" : false,
+      "kind" : "realization",
+      "repDelta" : -1,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 0,
+      "title" : "Progress",
+      "weekEnd" : 12,
+      "weekStart" : 8
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Make the current workload repeatable before the next progression.",
+      "id" : "controlledBuild-block-5",
+      "isRecovery" : false,
+      "kind" : "foundation",
+      "repDelta" : 0,
+      "rirDelta" : 0,
+      "rotatesSupportExercises" : false,
+      "supportSetDelta" : 0,
+      "title" : "Consolidate",
+      "weekEnd" : 13,
+      "weekStart" : 13
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Add recoverable work while keeping the programme anchors stable.",
+      "id" : "controlledBuild-block-6",
+      "isRecovery" : false,
+      "kind" : "accumulation",
+      "repDelta" : 0,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 1,
+      "title" : "Build",
+      "weekEnd" : 15,
+      "weekStart" : 14
+    },
+    {
+      "anchorSetDelta" : 0,
+      "focus" : "Apply the foundation with harder targets and purposeful support variation.",
+      "id" : "controlledBuild-block-7",
+      "isRecovery" : false,
+      "kind" : "realization",
+      "repDelta" : -1,
+      "rirDelta" : -1,
+      "rotatesSupportExercises" : true,
+      "supportSetDelta" : 0,
+      "title" : "Progress",
+      "weekEnd" : 18,
+      "weekStart" : 16
+    }
+  ],
+  "catalogVersion" : "2026.08.15-plan-v1",
+  "conditioningActivities" : [
+    "walking"
+  ],
+  "dailyStepTarget" : 7500,
+  "durationWeeks" : 18,
+  "equipment" : [
+    "fullGym"
+  ],
+  "excludedExerciseIDs" : [
+    "Adductor",
+    "Adductor_Groin",
+    "All_Fours_Quad_Stretch",
+    "Ankle_On_The_Knee",
+    "Anterior_Tibialis-SMR",
+    "Behind_Head_Chest_Stretch",
+    "Brachialis-SMR",
+    "Calf_Stretch_Elbows_Against_Wall",
+    "Calf_Stretch_Hands_Against_Wall",
+    "Calves-SMR",
+    "Cat_Stretch",
+    "Chair_Leg_Extended_Stretch",
+    "Chair_Lower_Back_Stretch",
+    "Chair_Upper_Body_Stretch",
+    "Chest_And_Front_Of_Shoulder_Stretch",
+    "Chest_Stretch_on_Stability_Ball",
+    "Childs_Pose",
+    "Chin_To_Chest_Stretch",
+    "Crucifix",
+    "Dancers_Stretch",
+    "Downward_Facing_Balance",
+    "Elbows_Back",
+    "Foot-SMR",
+    "Groin_and_Back_Stretch",
+    "Hamstring-SMR",
+    "Hamstring_Stretch",
+    "Hug_A_Ball",
+    "Hug_Knees_To_Chest",
+    "IT_Band_and_Glute_Stretch",
+    "Iliotibial_Tract-SMR",
+    "Intermediate_Groin_Stretch",
+    "Intermediate_Hip_Flexor_and_Quad_Stretch",
+    "Isometric_Chest_Squeezes",
+    "Isometric_Neck_Exercise_-_Front_And_Back",
+    "Isometric_Neck_Exercise_-_Sides",
+    "Knee_Across_The_Body",
+    "Kneeling_Forearm_Stretch",
+    "Kneeling_Hip_Flexor",
+    "Latissimus_Dorsi-SMR",
+    "Looking_At_Ceiling",
+    "Lower_Back-SMR",
+    "Lower_Back_Curl",
+    "Lying_Bent_Leg_Groin",
+    "Lying_Crossover",
+    "Lying_Glute",
+    "Lying_Hamstring",
+    "Middle_Back_Stretch",
+    "Neck-SMR",
+    "On-Your-Back_Quad_Stretch",
+    "On_Your_Side_Quad_Stretch",
+    "One_Arm_Against_Wall",
+    "One_Half_Locust",
+    "One_Handed_Hang",
+    "One_Knee_To_Chest",
+    "Overhead_Lat",
+    "Overhead_Stretch",
+    "Overhead_Triceps",
+    "Pelvic_Tilt_Into_Bridge",
+    "Peroneals-SMR",
+    "Peroneals_Stretch",
+    "Piriformis-SMR",
+    "Plank",
+    "Plate_Pinch",
+    "Posterior_Tibialis_Stretch",
+    "Prone_Manual_Hamstring",
+    "Pyramid",
+    "Quad_Stretch",
+    "Quadriceps-SMR",
+    "Rhomboids-SMR",
+    "Round_The_World_Shoulder_Stretch",
+    "Runners_Stretch",
+    "Seated_Biceps",
+    "Seated_Calf_Stretch",
+    "Seated_Floor_Hamstring_Stretch",
+    "Seated_Front_Deltoid",
+    "Seated_Glute",
+    "Seated_Hamstring",
+    "Seated_Hamstring_and_Calf_Stretch",
+    "Seated_Overhead_Stretch",
+    "Side-Lying_Floor_Stretch",
+    "Side_Bridge",
+    "Side_Lying_Groin_Stretch",
+    "Side_Neck_Stretch",
+    "Side_Wrist_Pull",
+    "Spinal_Stretch",
+    "Standing_Biceps_Stretch",
+    "Standing_Elevated_Quad_Stretch",
+    "Standing_Gastrocnemius_Calf_Stretch",
+    "Standing_Hamstring_and_Calf_Stretch",
+    "Standing_Hip_Flexors",
+    "Standing_Lateral_Stretch",
+    "Standing_Olympic_Plate_Hand_Squeeze",
+    "Standing_Pelvic_Tilt",
+    "Standing_Soleus_And_Achilles_Stretch",
+    "Standing_Toe_Touches",
+    "Stomach_Vacuum",
+    "Superman",
+    "The_Straddle",
+    "Tricep_Side_Stretch",
+    "Triceps_Stretch",
+    "Upper_Back-Leg_Grab",
+    "Upper_Back_Stretch",
+    "Upward_Stretch",
+    "Worlds_Greatest_Stretch"
+  ],
+  "experience" : "intermediate",
+  "focusRegions" : [
+    "arms",
+    "chest"
+  ],
+  "goal" : "bulk",
+  "loadContext" : {
+    "age" : 28,
+    "bodyWeightPounds" : 165,
+    "calorieBalanceFraction" : 0.10213078618662748,
+    "experience" : "intermediate",
+    "forecastVersion" : 1,
+    "heightInches" : 72,
+    "liftingRecency" : "currentlyLifting",
+    "recentLifts" : [
+
+    ],
+    "returningToTraining" : false,
+    "startingLoadPolicyVersion" : 2
+  },
+  "maximumExercisesPerSession" : 5,
+  "policyVersion" : 10,
+  "programID" : "controlledBuild",
+  "requiredMovementPatterns" : [
+    "armAccessory",
+    "calfRaise",
+    "core",
+    "hinge",
+    "horizontalPull",
+    "horizontalPush",
+    "kneeFlexion",
+    "singleLeg",
+    "squat",
+    "verticalPull",
+    "verticalPush"
+  ],
+  "sessionMinutes" : 45,
+  "splitOptions" : [
+    {
+      "designReason" : "Build from repeatable work and logged performance. Push \/ Pull \/ Legs + Upper \/ Lower fits your 5 training days and 45-minute sessions. Compared weekly muscle coverage, goal-focused volume and recovery spacing across every block. Base weekly set equivalents: chest 9, back 10, quads 10, hamstrings 10, glutes 11, shoulders 9, arms 20. Compound assistance counts fractionally; opening and recovery weeks use less work.",
+      "id" : "controlledBuild-ppl-upper-lower",
+      "sessions" : [
+        {
+          "id" : "controlledBuild-pull",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "horizontalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-pull-0-row",
+              "legacySlotID" : "row",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "middle back",
+                "lats"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-pull-1-pulldown",
+              "legacySlotID" : "pulldown",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "lats",
+                "biceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-pull-2-cable-row",
+              "legacySlotID" : "cable-row",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "middle back",
+                "lats"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "armAccessory"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-pull-3-biceps",
+              "legacySlotID" : "biceps",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "support",
+              "targetMuscles" : [
+                "biceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "armAccessory"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-pull-4-arms",
+              "legacySlotID" : "arms",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "targetMuscles" : [
+                "biceps",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            }
+          ],
+          "title" : "Pull"
+        },
+        {
+          "id" : "controlledBuild-legs",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "squat"
+              ],
+              "estimatedMinutes" : 9,
+              "id" : "controlledBuild-legs-0-squat",
+              "legacySlotID" : "squat",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "hinge"
+              ],
+              "estimatedMinutes" : 9,
+              "id" : "controlledBuild-legs-1-rdl",
+              "legacySlotID" : "rdl",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "hamstrings",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "squat"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-legs-2-leg-press",
+              "legacySlotID" : "leg-press",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "kneeFlexion"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-legs-3-hamstring-curl",
+              "legacySlotID" : "hamstring-curl",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "support",
+              "targetMuscles" : [
+                "hamstrings"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "calfRaise"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-legs-4-calf",
+              "legacySlotID" : "calf",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "targetMuscles" : [
+                "calves"
+              ],
+              "targetRepsInReserve" : 2
+            }
+          ],
+          "title" : "Legs"
+        },
+        {
+          "id" : "controlledBuild-upper",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "horizontalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-upper-0-row",
+              "legacySlotID" : "row",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "middle back",
+                "lats"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-upper-1-incline-db",
+              "legacySlotID" : "incline-db",
+              "loadBasis" : "perHand",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "chest",
+                "shoulders"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPush"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-upper-2-ohp",
+              "legacySlotID" : "ohp",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "shoulders",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPull"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-upper-3-pulldown",
+              "legacySlotID" : "pulldown",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "lats",
+                "biceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "armAccessory"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-upper-4-arms",
+              "legacySlotID" : "arms",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "targetMuscles" : [
+                "biceps",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            }
+          ],
+          "title" : "Upper"
+        },
+        {
+          "id" : "controlledBuild-lower",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "hinge"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-lower-0-hinge",
+              "legacySlotID" : "hinge",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "hamstrings",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "singleLeg"
+              ],
+              "estimatedMinutes" : 5,
+              "id" : "controlledBuild-lower-1-bulgarian",
+              "legacySlotID" : "bulgarian",
+              "loadBasis" : "perHand",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "squat"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-lower-2-leg-press",
+              "legacySlotID" : "leg-press",
+              "loadBasis" : "total",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 10,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "quadriceps",
+                "glutes"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "kneeFlexion"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-lower-3-hamstring-curl",
+              "legacySlotID" : "hamstring-curl",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "support",
+              "targetMuscles" : [
+                "hamstrings"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "calfRaise"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-lower-4-calf",
+              "legacySlotID" : "calf",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "targetMuscles" : [
+                "calves"
+              ],
+              "targetRepsInReserve" : 2
+            }
+          ],
+          "title" : "Lower"
+        },
+        {
+          "id" : "controlledBuild-push",
+          "slots" : [
+            {
+              "acceptedPatterns" : [
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 9,
+              "id" : "controlledBuild-push-0-bench",
+              "legacySlotID" : "bench",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 4,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "anchor",
+              "targetMuscles" : [
+                "chest",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "verticalPush"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-push-1-ohp",
+              "legacySlotID" : "ohp",
+              "loadBasis" : "total",
+              "maximumReps" : 8,
+              "minimumReps" : 8,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "shoulders",
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "horizontalPush"
+              ],
+              "estimatedMinutes" : 7,
+              "id" : "controlledBuild-push-2-incline-db",
+              "legacySlotID" : "incline-db",
+              "loadBasis" : "perHand",
+              "maximumReps" : 10,
+              "minimumReps" : 10,
+              "prescribedSets" : 3,
+              "progressionIncrementPounds" : 2.5,
+              "restSeconds" : 120,
+              "role" : "support",
+              "targetMuscles" : [
+                "chest",
+                "shoulders"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "armAccessory"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-push-3-triceps",
+              "legacySlotID" : "triceps",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "support",
+              "targetMuscles" : [
+                "triceps"
+              ],
+              "targetRepsInReserve" : 2
+            },
+            {
+              "acceptedPatterns" : [
+                "core"
+              ],
+              "estimatedMinutes" : 4,
+              "id" : "controlledBuild-push-4-core",
+              "legacySlotID" : "core",
+              "loadBasis" : "total",
+              "maximumReps" : 12,
+              "minimumReps" : 12,
+              "prescribedSets" : 2,
+              "progressionIncrementPounds" : 5,
+              "restSeconds" : 90,
+              "role" : "signature",
+              "targetMuscles" : [
+                "abdominals"
+              ],
+              "targetRepsInReserve" : 2
+            }
+          ],
+          "title" : "Push"
+        }
+      ],
+      "title" : "Push \/ Pull \/ Legs + Upper \/ Lower"
+    }
+  ],
+  "targetWeeklySetsPerMuscle" : 10,
+  "trainingArchetype" : "controlledBulk",
+  "trainingWeekdays" : [
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "weeklyConditioningMinutes" : 0
+}

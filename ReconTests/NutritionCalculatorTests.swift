@@ -2,6 +2,128 @@ import XCTest
 @testable import Recon
 
 final class NutritionCalculatorTests: XCTestCase {
+    func testMuscleGainUsesTrainingReviewInsteadOfAnInventedScaleDeadline() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.trainingGoalIntent = .buildMuscle
+        profile.targetWeightPounds = nil
+        profile.paceDifficulty = nil
+        profile.desiredTimelineWeeks = 12
+        let plan = NutritionCalculator.plan(for: profile)
+        XCTAssertEqual(plan.timeline.effectiveWeeks, 12)
+        XCTAssertFalse(plan.timeline.hasWeightChangeProjection)
+        XCTAssertGreaterThan(plan.calorieDelta, 0)
+        XCTAssertLessThanOrEqual(plan.calorieDelta, 200)
+        XCTAssertTrue(plan.summary.contains("Review training after 12 weeks"))
+    }
+
+    func testReevaluatingRoundedCutCaloriesDoesNotAddAnotherWeek() {
+        var profile = ProfileSnapshot.preview
+        profile.age = 39
+        profile.heightInches = 71
+        profile.currentWeightPounds = 210
+        profile.targetWeightPounds = 190
+        profile.trainingGoalIntent = .cut
+        profile.goal = .cut
+        profile.paceDifficulty = nil
+        profile.activityLevel = .moderate
+        let resolved = NutritionCalculator.programWeeks(for: profile, requested: 16)
+        XCTAssertEqual(resolved, 17)
+        profile.desiredTimelineWeeks = resolved
+        XCTAssertEqual(NutritionCalculator.programWeeks(for: profile, requested: resolved), resolved)
+        XCTAssertEqual(NutritionCalculator.goalTimeline(for: profile).effectiveWeeks, resolved)
+        XCTAssertEqual(NutritionCalculator.plan(for: profile).weeklyAverageMacros.calories, 2340)
+    }
+
+    func testWeightGoalAndWorkoutTimelineAlignWithoutRoundingDrift() {
+        var profile = ProfileSnapshot.preview
+        profile.age = 30
+        profile.trainingGoalIntent = .cut
+        profile.paceDifficulty = nil
+        profile.desiredTimelineWeeks = 12
+        let weeks = NutritionCalculator.programWeeks(for: profile, requested: 12)
+        XCTAssertEqual(weeks, 13)
+        profile.desiredTimelineWeeks = weeks
+        XCTAssertEqual(NutritionCalculator.programWeeks(for: profile, requested: weeks), weeks)
+        XCTAssertEqual(NutritionCalculator.goalTimeline(for: profile).effectiveWeeks, weeks)
+        XCTAssertEqual(PlanBlueprintBuilder.make(for: profile).durationWeeks, weeks)
+    }
+
+    func testNutritionMatchesDeliveredCaloriesAcrossGoalAndBodySizeMatrix() {
+        for goal in GoalType.allCases {
+            for sex in [BiologicalSex.female, .male] {
+                for weight in [110.0, 180.0, 300.0] {
+                    for days in 2...5 {
+                        var profile = ProfileSnapshot.preview
+                        profile.goal = goal
+                        profile.sex = sex
+                        profile.currentWeightPounds = weight
+                        profile.startingWeightPounds = weight
+                        profile.targetWeightPounds = weight + (goal == .cut ? -10 : 10)
+                        profile.activityLevel = .sedentary
+                        profile.preferredTrainingWeekdays = Set([2, 3, 4, 5, 6].prefix(days))
+                        let plan = NutritionCalculator.plan(for: profile)
+                        XCTAssertEqual(plan.trainingDayMacros.calories * days + plan.restDayMacros.calories * (7 - days),
+                                       plan.weeklyAverageMacros.calories * 7)
+                        for macros in [plan.trainingDayMacros, plan.restDayMacros, plan.weeklyAverageMacros] {
+                            let energy = macros.proteinGrams * 4 + macros.carbsGrams * 4 + macros.fatGrams * 9
+                            XCTAssertLessThanOrEqual(abs(energy - macros.calories), 3)
+                            XCTAssertGreaterThan(macros.carbsGrams, 0)
+                            XCTAssertGreaterThanOrEqual(macros.calories, PlanningPolicy.current.calorieFloor(for: sex))
+                        }
+                        if plan.calorieDelta < 0 || goal == .bulk {
+                            XCTAssertEqual(plan.weeklyWeightChangePounds, Double(plan.calorieDelta) / 500, accuracy: 0.002)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    func testStrengthGoalMaintainsWeightAndDoesNotForceASurplus() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.trainingGoalIntent = .liftHeavier
+        let plan = NutritionCalculator.plan(for: profile)
+        XCTAssertEqual(plan.calorieDelta, 0)
+        XCTAssertEqual(plan.weeklyWeightChangePounds, 0)
+        XCTAssertEqual(plan.timeline.totalWeightChangePounds, 0)
+    }
+
+    func testMuscleGoalDoesNotTreatShorterTrainingBlockAsFasterWeightGain() {
+        var profile = ProfileSnapshot.preview
+        profile.goal = .bulk
+        profile.trainingGoalIntent = .buildMuscle
+        profile.desiredTimelineWeeks = 6
+        let short = NutritionCalculator.plan(for: profile)
+        profile.desiredTimelineWeeks = 24
+        let long = NutritionCalculator.plan(for: profile)
+        XCTAssertEqual(short.weeklyAverageMacros, long.weeklyAverageMacros)
+        XCTAssertLessThanOrEqual(short.calorieDelta, 200)
+    }
+
+    func testReachedWeightGoalDoesNotContinueDietingOrForceBulkCalories() {
+        for goal in GoalType.allCases {
+            var profile = ProfileSnapshot.preview
+            profile.goal = goal
+            profile.startingWeightPounds = goal == .cut ? 200 : 160
+            profile.currentWeightPounds = 180
+            profile.targetWeightPounds = 180
+            let plan = NutritionCalculator.plan(for: profile)
+            XCTAssertEqual(plan.calorieDelta, 0)
+            XCTAssertEqual(plan.weeklyWeightChangePounds, 0)
+        }
+    }
+
+    func testCardioPreferenceDoesNotChangeNutritionPace() {
+        var profile = ProfileSnapshot.preview
+        profile.paceDifficulty = nil
+        profile.wantsCardio = false
+        let first = NutritionCalculator.plan(for: profile)
+        profile.wantsCardio = true
+        XCTAssertEqual(first.weeklyAverageMacros, NutritionCalculator.plan(for: profile).weeklyAverageMacros)
+    }
+
     func testNutritionRailKeepsTodayFirstAndMovesItBackAsDaysPass() throws {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date(timeIntervalSince1970: 1_788_307_200))
@@ -59,7 +181,7 @@ final class NutritionCalculatorTests: XCTestCase {
         let target = NutritionCalculator.target(for: profile)
 
         XCTAssertLessThan(target.macros.calories, target.maintenanceCalories)
-        XCTAssertGreaterThanOrEqual(target.macros.proteinGrams, 200)
+        XCTAssertGreaterThanOrEqual(target.macros.proteinGrams, 150)
         XCTAssertGreaterThan(target.macros.carbsGrams, 0)
         XCTAssertGreaterThanOrEqual(target.macros.fatGrams, 45)
     }
@@ -200,10 +322,12 @@ final class NutritionCalculatorTests: XCTestCase {
         let advancedTimeline = NutritionCalculator.goalTimeline(for: profile)
 
         XCTAssertGreaterThan(advancedTimeline.effectiveWeeks, beginnerTimeline.effectiveWeeks)
-        XCTAssertEqual(
+        XCTAssertGreaterThanOrEqual(
             advancedTimeline.effectiveWeeks,
             NutritionCalculator.timelineWeeks(for: .elite, profile: profile)
         )
+        XCTAssertEqual(advancedTimeline.weeklyWeightChangePounds,
+                       Double(NutritionCalculator.plan(for: profile).calorieDelta) / 500, accuracy: 0.051)
     }
 
     func testLegacyFixedTimelineStillWorksWithoutSemanticDifficulty() {

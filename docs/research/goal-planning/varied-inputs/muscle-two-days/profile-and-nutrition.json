@@ -1,0 +1,59 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 1903,
+      "carbsGrams" : 233,
+      "fatGrams" : 52,
+      "proteinGrams" : 125
+    },
+    "bmrCalories" : 1304,
+    "effectiveWeeks" : 12,
+    "guidance" : [
+      "Aim for 125g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 52g fat and 233g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 1903 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 1794,
+    "restDay" : {
+      "calories" : 1843,
+      "carbsGrams" : 221,
+      "fatGrams" : 51,
+      "proteinGrams" : 125
+    },
+    "safetyStatus" : "recommended",
+    "summary" : "Review training after 12 weeks. Start with a modest calorie surplus and review your weight trend and lifting progress. +109 kcal from estimated maintenance, about 0.2 lb\/week of scale gain.",
+    "trainingDay" : {
+      "calories" : 2053,
+      "carbsGrams" : 260,
+      "fatGrams" : 57,
+      "proteinGrams" : 125
+    },
+    "weeklyWeightChangePounds" : 0.218
+  },
+  "sample" : {
+    "age" : 48,
+    "equipment" : [
+      "dumbbells"
+    ],
+    "equipmentDescription" : "Dumbbells and an adjustable bench",
+    "experience" : "intermediate",
+    "focus" : {
+      "back" : "highPriority",
+      "glutes" : "highPriority"
+    },
+    "goal" : "buildMuscle",
+    "heightInches" : 66,
+    "minutesPerSession" : 45,
+    "reportedRecency" : "currentlyLifting",
+    "requestedWeeks" : 12,
+    "resolvedWeeks" : 12,
+    "sex" : "female",
+    "targetPounds" : null,
+    "title" : "Build muscle · 2 days",
+    "trainingDays" : 2,
+    "weightPounds" : 145,
+    "withLoggedHistory" : false
+  }
+}

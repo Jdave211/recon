@@ -1,0 +1,26 @@
+{
+  "title": "Cut \u00b7 2 days \u00b7 Returning",
+  "age": 42,
+  "sex": "female",
+  "heightInches": 64,
+  "weightPounds": 165,
+  "targetPounds": 150,
+  "goal": "cut",
+  "experience": "beginner",
+  "equipment": [
+    "dumbbells"
+  ],
+  "weekdays": [
+    3,
+    6
+  ],
+  "minutes": 30,
+  "weeks": 16,
+  "activity": "light",
+  "programID": "leanStrength",
+  "recency": "threeMonthsOrLonger",
+  "focus": {
+    "glutes": "highPriority"
+  },
+  "lifts": []
+}

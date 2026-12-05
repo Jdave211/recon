@@ -14,6 +14,66 @@ enum GoalType: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+enum LiftingGoalIntent: String, CaseIterable, Identifiable, Codable {
+    case cut
+    case bulk
+    case buildMuscle
+    case liftHeavier
+    case returnToGym
+    case generalStrength
+
+    var id: String { rawValue }
+
+    static let onboardingChoices: [Self] = [
+        .cut,
+        .bulk,
+        .buildMuscle,
+        .liftHeavier
+    ]
+
+    var title: String {
+        switch self {
+        case .cut: "Cut"
+        case .bulk: "Bulk"
+        case .buildMuscle: "Build muscle"
+        case .liftHeavier: "Lift heavier"
+        case .returnToGym: "Get back in the gym"
+        case .generalStrength: "General strength"
+        }
+    }
+
+    var detail: String? {
+        switch self {
+        case .cut: "Lose fat while protecting strength"
+        case .bulk: "Gain weight at a controlled pace"
+        case .buildMuscle, .liftHeavier, .returnToGym, .generalStrength: nil
+        }
+    }
+
+    var emoji: String {
+        switch self {
+        case .cut: "✂️"
+        case .bulk: "📈"
+        case .buildMuscle: "💪"
+        case .liftHeavier: "⚡️"
+        case .returnToGym: "🔁"
+        case .generalStrength: "🫀"
+        }
+    }
+
+    var nutritionGoal: GoalType {
+        switch self {
+        case .cut: .cut
+        case .bulk, .buildMuscle, .liftHeavier, .returnToGym, .generalStrength: .bulk
+        }
+    }
+
+    var usesExplicitWeightTarget: Bool {
+        self == .cut || self == .bulk
+    }
+
+}
+
 enum GoalPaceDifficulty: String, CaseIterable, Identifiable, Codable {
     case easy
     case medium
@@ -153,7 +213,7 @@ enum EquipmentAccess: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .fullGym: "Full gym"
         case .dumbbells: "Dumbbells"
-        case .bodyweight: "Bodyweight"
+        case .bodyweight: "Bodyweight setup"
         case .cardio: "Cardio access"
         }
     }
@@ -281,6 +341,20 @@ enum WorkoutLoadBasis: String, Codable {
     case perHand
     case bodyweight
     case none
+}
+
+enum WorkoutWeightUnit: String {
+    case pounds = "us"
+    case kilograms = "metric"
+
+    var symbol: String { self == .pounds ? "lb" : "kg" }
+    func displayed(_ pounds: Double) -> Double { self == .pounds ? pounds : pounds / 2.2046226218 }
+    func pounds(from value: Double) -> Double { self == .pounds ? value : value * 2.2046226218 }
+    func label(_ pounds: Double, basis: WorkoutLoadBasis) -> String {
+        if basis == .bodyweight { return "Bodyweight" }
+        let number = displayed(pounds).formatted(.number.precision(.fractionLength(0...1)))
+        return "\(number) \(symbol)\(basis == .perHand ? " / hand" : " total")"
+    }
 }
 
 enum ProgressState: String, Equatable {
@@ -595,7 +669,7 @@ struct ProgressScoringPolicy: Equatable {
 struct PlanningPolicy: Equatable, Sendable {
     static let current = PlanningPolicy()
 
-    let version = 6
+    let version = 10
     let adjustmentWindowDays = 14
     let weeklyReviewIntervalDays = 7
     let maximumRequestedTimelineWeeks = 104
@@ -610,8 +684,8 @@ struct PlanningPolicy: Equatable, Sendable {
     let bulkTrainingDayCalorieSwing = 150
     let femaleCalorieFloor = 1_300
     let maleCalorieFloor = 1_600
-    let maximumDeficitFraction = 0.30
-    let maximumBulkSurplusCalories = 650
+    let maximumDeficitFraction = 0.25
+    let maximumBulkSurplusCalories = 400
 
     func maximumStrengthDays(for experience: TrainingExperience) -> Int {
         switch experience {
@@ -736,6 +810,15 @@ struct ProfileSnapshot: Equatable {
     var preferredSports: Set<PreferredSport> = []
     var openToConditioningSuggestions: Bool = true
 
+    // Nil preserves existing cut/bulk profiles without guessing their original intent.
+    var trainingGoalIntent: LiftingGoalIntent? = nil
+
+    var maintainsWeight: Bool {
+        guard goal == .bulk else { return false }
+        return trainingGoalIntent == .liftHeavier || trainingGoalIntent == .returnToGym
+            || trainingGoalIntent == .generalStrength
+    }
+
     static let preview = ProfileSnapshot(
         goal: .cut,
         sex: .male,
@@ -850,6 +933,10 @@ struct GoalPlanPhase: Identifiable, Equatable {
 }
 
 struct GoalTimelinePlan: Equatable {
+    var hasWeightChangeProjection: Bool {
+        abs(totalWeightChangePounds) > 0.05 && abs(weeklyWeightChangePounds) > 0.05
+    }
+
     var goal: GoalType
     var currentWeightPounds: Double
     var targetWeightPounds: Double
@@ -959,6 +1046,16 @@ struct CatalogExercise: Identifiable, Equatable, Codable {
         movementPattern.flatMap(ExerciseMovementPattern.init(rawValue:))
     }
 
+    var requiredEquipment: [String]? = nil
+    var substitutionRole: String? = nil
+
+    var resolvedLoadBasis: WorkoutLoadBasis {
+        if equipment == "bodyweight" { return .bodyweight }
+        // A goblet movement uses one implement held with both hands.
+        if equipment == "dumbbells", !name.lowercased().contains("goblet") { return .perHand }
+        return .total
+    }
+
     var isReviewedForPlans: Bool {
         planEligible == true && reviewStatus == ExerciseReviewStatus.reviewed.rawValue
     }
@@ -976,10 +1073,44 @@ struct WorkoutItem: Identifiable, Equatable, Codable {
     var targetRepsInReserve: Int? = nil
     var loadBasis: WorkoutLoadBasis = .none
     var progressionIncrementPounds: Double = 0
+    var startingLoadPounds: Double? = nil
+    var workingLoadPounds: Double? = nil
+    var workingReps: Int? = nil
+    var isEstimatedLoad: Bool? = nil
+    var forecastWeek: Int? = nil
+    var forecastDate: Date? = nil
+    var forecastWeeklyGainPercent: Double? = nil
+    var forecastMaximumGainPercent: Double? = nil
+    var forecastRecovery: Bool? = nil
+    var restSeconds: Int? = nil
+    var originalExerciseID: String? = nil
+
+    var recommendedRestSeconds: Int { restSeconds ?? ((prescribedReps ?? 8) <= 6 ? 180 : 120) }
+
+    func prescriptionSummary(unit: WorkoutWeightUnit = .pounds) -> String {
+        guard supportsSetLogging else { return detail }
+        let dose = "\(prescribedSets ?? 0) × \(workingReps ?? prescribedReps ?? 0) reps"
+        if loadBasis == .bodyweight { return "\(dose) · Bodyweight" }
+        guard let load = workingLoadPounds ?? startingLoadPounds else { return dose }
+        return "\(dose) · \(unit.label(load, basis: loadBasis))\(isEstimatedLoad == false ? "" : forecastWeek != nil ? " · planned" : " · est.")"
+    }
 
     var supportsSetLogging: Bool {
         prescribedSets != nil && minimumReps != nil && maximumReps != nil
     }
+
+    func progressionRule(unit: WorkoutWeightUnit = .pounds) -> String {
+        guard supportsSetLogging else { return "" }
+        if let week = forecastWeek {
+            return "Rest \(recommendedRestSeconds) sec between sets. Week \(week) follows your progression forecast; completed workouts refine upcoming targets."
+        }
+        let increment = loadBasis == .bodyweight ? "Add 1 rep per set" :
+            "Add \(unit.label(progressionIncrementPounds, basis: loadBasis))"
+        return "\(increment) after every set meets its reps and effort target in two completed sessions."
+    }
+
+    /// Older saved ranges resolve to their upper target until the plan is rebuilt.
+    var prescribedReps: Int? { maximumReps ?? minimumReps }
 }
 
 struct WorkoutPrescription: Identifiable, Equatable {

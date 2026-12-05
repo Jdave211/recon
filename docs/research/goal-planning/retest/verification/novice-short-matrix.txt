@@ -1,0 +1,21 @@
+PASS: 390 real compiler/materializer configurations, 12 weeks each; ["--beginner", "--short", "--never-trained"]
+PASS: exact targets, overload, partial sets, missing effort, failure effort, phase changes, deload and incomplete-session gates
+PASS: server arm direction, static exclusions, empty substitutions, cross-day repeats, same-session duplicate rejection, one-candidate availability
+PASS: required AI forecasts, envelope bounds and legacy cached-plan invalidation
+PASS: complete explanation sentences, revised experience limits and no age-only novice reset
+PASS: load schema compatibility, required estimates, duplicates, finite values, bounds, unit-step fixtures and stale cached output rejection
+PASS: 600 schema-valid decision variants; 100 optimal-assignment comparisons; exact failed blueprint, preferences, narrow pools, fixed coverage, loads and legacy compatibility
+PASS: actual handler, exact failed request, cache hit/rebuild, preflight failure, rate limit and retained diagnostic
+(node:63687) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: 100 server-produced selections decoded and materialized by production Swift; every week, rotation, exact rep and starting weight verified
+PASS: server arm direction, static exclusions, empty substitutions, cross-day repeats, same-session duplicate rejection, one-candidate availability
+PASS: required AI forecasts, envelope bounds and legacy cached-plan invalidation
+PASS: complete explanation sentences, revised experience limits and no age-only novice reset
+PASS: load schema compatibility, required estimates, duplicates, finite values, bounds, unit-step fixtures and stale cached output rejection
+PASS: 600 schema-valid decision variants; 100 optimal-assignment comparisons; exact failed blueprint, preferences, narrow pools, fixed coverage, loads and legacy compatibility
+PASS: actual handler, exact failed request, cache hit/rebuild, preflight failure, rate limit and retained diagnostic
+PASS: 390 production Swift blueprints assembled by production server
+(node:63692) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: 390 server-produced selections decoded and materialized by production Swift; every week, rotation, exact rep and starting weight verified

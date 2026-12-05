@@ -1,0 +1,30 @@
+{
+  "title": "Cut \u00b7 5 days \u00b7 Experienced",
+  "age": 39,
+  "sex": "male",
+  "heightInches": 71,
+  "weightPounds": 210,
+  "targetPounds": 190,
+  "goal": "cut",
+  "experience": "advanced",
+  "equipment": [
+    "fullGym"
+  ],
+  "weekdays": [
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "minutes": 45,
+  "weeks": 16,
+  "activity": "moderate",
+  "programID": "leanStrength",
+  "recency": "currentlyLifting",
+  "focus": {
+    "shoulders": "highPriority",
+    "chest": "prioritize"
+  },
+  "lifts": []
+}

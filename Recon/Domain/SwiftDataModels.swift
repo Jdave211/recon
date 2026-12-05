@@ -71,6 +71,7 @@ final class UserProfile {
     var planStartDate: Date?
     var desiredTimelineWeeks: Int?
     var paceDifficultyRaw: String?
+    var trainingGoalIntentRaw: String? = nil
     var activityLevelRaw: String
     var experienceRaw: String
     var equipmentRaw: String
@@ -104,7 +105,8 @@ final class UserProfile {
         gymSessionMinutes: Int = 60,
         preferredConditioning: Set<ConditioningActivity> = [.walking],
         preferredSports: Set<PreferredSport> = [],
-        openToConditioningSuggestions: Bool = true
+        openToConditioningSuggestions: Bool = true,
+        trainingGoalIntent: LiftingGoalIntent? = nil
     ) {
         self.id = id
         self.createdAt = createdAt
@@ -128,6 +130,7 @@ final class UserProfile {
         self.preferredConditioningRaw = preferredConditioning.map(\.rawValue).sorted().joined(separator: ",")
         self.preferredSportRaw = preferredSports.map(\.rawValue).sorted().joined(separator: ",")
         self.openToConditioningSuggestions = openToConditioningSuggestions
+        self.trainingGoalIntentRaw = trainingGoalIntent?.rawValue
     }
 }
 
@@ -153,12 +156,14 @@ extension UserProfile {
             gymSessionMinutes: min(max(gymSessionMinutes, 30), 90),
             preferredConditioning: Set(preferredConditioningRaw.split(separator: ",").compactMap { ConditioningActivity(rawValue: String($0)) }),
             preferredSports: Set(preferredSportRaw.split(separator: ",").compactMap { PreferredSport(rawValue: String($0)) }),
-            openToConditioningSuggestions: openToConditioningSuggestions
+            openToConditioningSuggestions: openToConditioningSuggestions,
+            trainingGoalIntent: trainingGoalIntentRaw.flatMap(LiftingGoalIntent.init(rawValue:))
         )
     }
 
     func apply(snapshot: ProfileSnapshot) {
         goalRaw = snapshot.goal.rawValue
+        trainingGoalIntentRaw = snapshot.trainingGoalIntent?.rawValue
         sexRaw = snapshot.sex.rawValue
         age = snapshot.age
         heightInches = snapshot.heightInches
@@ -632,6 +637,8 @@ final class WorkoutSessionLog {
 
 @Model
 final class ExercisePerformanceLog {
+    /// Lowest estimated reserve across this exercise's working sets; nil is unknown.
+    var reportedRepsInReserve: Int? = nil
     var id: UUID
     var sessionID: UUID
     var itemID: String
@@ -675,7 +682,8 @@ final class ExercisePerformanceLog {
         maximumReps: Int,
         loadBasisRaw: String,
         progressionIncrementPounds: Double,
-        statusRaw: String
+        statusRaw: String,
+        reportedRepsInReserve: Int? = nil
     ) {
         self.id = id
         self.sessionID = sessionID
@@ -688,6 +696,7 @@ final class ExercisePerformanceLog {
         self.loadBasisRaw = loadBasisRaw
         self.progressionIncrementPounds = progressionIncrementPounds
         self.statusRaw = statusRaw
+        self.reportedRepsInReserve = reportedRepsInReserve
     }
 }
 
@@ -722,6 +731,27 @@ final class WorkoutSetLog {
         self.reps = reps
         self.loadPounds = loadPounds
     }
+}
+
+@Model
+final class WorkoutExerciseSwap {
+    @Attribute(.unique) var key: String
+    var profileID: UUID
+    var prescriptionID: String
+    var date: Date
+    var originalExerciseID: String
+    var replacementData: Data
+
+    init(profileID: UUID, prescription: WorkoutPrescription, originalExerciseID: String, replacement: WorkoutItem) throws {
+        self.key = "\(profileID.uuidString)|\(prescription.id)|\(Int(Calendar.current.startOfDay(for: prescription.date).timeIntervalSince1970))|\(originalExerciseID)"
+        self.profileID = profileID
+        self.prescriptionID = prescription.id
+        self.date = Calendar.current.startOfDay(for: prescription.date)
+        self.originalExerciseID = originalExerciseID
+        self.replacementData = try JSONEncoder().encode(replacement)
+    }
+
+    var replacement: WorkoutItem? { try? JSONDecoder().decode(WorkoutItem.self, from: replacementData) }
 }
 
 @Model
@@ -1422,6 +1452,7 @@ final class WorkoutProgramRecord {
     var requestHash: String
     var isActive: Bool
     @Attribute(.externalStorage) var payload: Data
+    @Transient private var decodedPayload = WorkoutProgramPayloadCache()
 
     init(program: GeneratedWorkoutProgram, isActive: Bool = true) throws {
         let encoder = JSONEncoder()
@@ -1440,9 +1471,95 @@ final class WorkoutProgramRecord {
     }
 
     var program: GeneratedWorkoutProgram? {
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return try? decoder.decode(GeneratedWorkoutProgram.self, from: payload)
+        decodedPayload.program(for: payload)
+    }
+
+    static func program(on date: Date, profileID: UUID, records: [WorkoutProgramRecord]) -> GeneratedWorkoutProgram? {
+        let day = Calendar.current.startOfDay(for: date)
+        let owned = records.filter { $0.profileID == profileID }
+        guard let active = owned.first(where: \.isActive) else { return nil }
+        if day >= Calendar.current.startOfDay(for: active.effectiveDate) { return active.program }
+        return owned.filter { Calendar.current.startOfDay(for: $0.effectiveDate) <= day }
+            .max { lhs, rhs in
+                if lhs.effectiveDate == rhs.effectiveDate { return lhs.createdAt < rhs.createdAt }
+                return lhs.effectiveDate < rhs.effectiveDate
+            }?.program ?? active.program
+    }
+
+    func moveWorkout(from source: Date, to target: Date, profile: ProfileSnapshot,
+                     sessions: [WorkoutSessionLog], completions: [WorkoutCompletion], now: Date = .now) throws {
+        guard let program,
+              Self.canMoveWorkout(from: source, to: target, in: program, profile: profile,
+                                  sessions: sessions, completions: completions, now: now),
+              let original = WorkoutPlanner.programDate(for: source, in: program) else {
+            throw ProgramEditError.unavailableDate
+        }
+        try editSchedule { block in
+            var moves = block.movedWorkoutDays ?? [:]
+            let originalKey = PlanCalendarDay.string(original)
+            let targetKey = PlanCalendarDay.string(target)
+            moves[originalKey] = originalKey == targetKey ? nil : targetKey
+            block.movedWorkoutDays = moves
+        }
+    }
+
+    static func canMoveWorkout(from source: Date, to target: Date, in program: GeneratedWorkoutProgram,
+                               profile: ProfileSnapshot, sessions: [WorkoutSessionLog],
+                               completions: [WorkoutCompletion], now: Date = .now) -> Bool {
+        let calendar = Calendar.current
+        let sourceDay = calendar.startOfDay(for: source)
+        let targetDay = calendar.startOfDay(for: target)
+        let today = calendar.startOfDay(for: now)
+        let hasRecordedWork = sessions.contains {
+            calendar.isDate($0.date, inSameDayAs: sourceDay) || calendar.isDate($0.date, inSameDayAs: targetDay)
+        } || completions.contains {
+            $0.status == .done && (calendar.isDate($0.date, inSameDayAs: sourceDay) || calendar.isDate($0.date, inSameDayAs: targetDay))
+        }
+        let moves = program.blocks.first?.movedWorkoutDays ?? [:]
+        let targetKey = PlanCalendarDay.string(targetDay)
+        let returnsToOriginal = moves[targetKey] == PlanCalendarDay.string(sourceDay)
+        return !program.blocks.isEmpty && targetDay >= today && sourceDay != targetDay && !hasRecordedWork
+            && targetDay >= calendar.startOfDay(for: program.effectiveDate) && targetDay < program.endDateExclusive
+            && WorkoutPlanner.scheduledProgramSession(for: sourceDay, program: program, profile: profile) != nil
+            && (moves[targetKey] == nil || returnsToOriginal)
+            && !WorkoutPlanner.hasPlannedSession(on: targetDay, profile: profile, program: program)
+    }
+
+    func updateSchedule(_ weekdays: Set<Int>, baseline: Set<Int>, effectiveDate: Date) throws {
+        guard let program, !program.hasFixedDates, !program.blocks.isEmpty else { throw ProgramEditError.unavailableDate }
+        try editSchedule { block in
+            let key = PlanCalendarDay.string(effectiveDate)
+            var changes = block.scheduleChanges ?? [
+                ProgramScheduleChange(effectiveDay: PlanCalendarDay.string(program.effectiveDate), weekdays: baseline.sorted())
+            ]
+            changes.removeAll { $0.effectiveDay == key }
+            changes.append(ProgramScheduleChange(effectiveDay: key, weekdays: weekdays.sorted()))
+            block.scheduleChanges = changes.sorted { $0.effectiveDay < $1.effectiveDay }
+        }
+    }
+
+    func updateSessionBudget(_ minutes: Int, effectiveDate: Date) throws {
+        try editSchedule { block in
+            let key = PlanCalendarDay.string(effectiveDate)
+            var budgets = block.sessionBudgets ?? []
+            budgets.removeAll { $0.effectiveDay == key }
+            budgets.append(ProgramSessionBudget(effectiveDay: key, minutes: minutes))
+            block.sessionBudgets = budgets.sorted { $0.effectiveDay < $1.effectiveDay }
+        }
+    }
+
+    private func editSchedule(_ edit: (inout GeneratedProgramBlock) -> Void) throws {
+        guard var updated = program, !updated.blocks.isEmpty else { throw ProgramEditError.unavailableDate }
+        edit(&updated.blocks[0])
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        payload = try encoder.encode(updated)
+    }
+
+    enum ProgramEditError: LocalizedError {
+        case unavailableDate
+
+        var errorDescription: String? { "That workout or date is unavailable. Refresh the plan and try another day." }
     }
 
     func updateTrainingWeekdays(_ weekdays: Set<Int>) throws {
@@ -1453,5 +1570,25 @@ final class WorkoutProgramRecord {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         payload = try encoder.encode(updatedProgram)
+    }
+}
+
+/// One version per live record, not a global cache keyed only by a program ID.
+/// A sync merge or schedule edit can replace the payload without changing that ID.
+/// The reference is transient; filling it does not publish a SwiftUI model change.
+final class WorkoutProgramPayloadCache {
+    private let lock = NSLock()
+    private var data: Data?
+    private var value: GeneratedWorkoutProgram?
+
+    func program(for payload: Data) -> GeneratedWorkoutProgram? {
+        lock.lock()
+        defer { lock.unlock() }
+        if data == payload { return value }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        value = try? decoder.decode(GeneratedWorkoutProgram.self, from: payload)
+        data = payload
+        return value
     }
 }

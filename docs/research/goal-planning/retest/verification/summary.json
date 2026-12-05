@@ -1,0 +1,23 @@
+{
+  "iosTestsPassed": 199,
+  "iosTestSuiteSucceeded": true,
+  "configurationMatrix": 390,
+  "noviceShortSessionMatrix": 390,
+  "providerSamplesPassed": 5,
+  "exercisePrescriptionsAudited": 1016,
+  "sourceSHA256": {
+    "Recon/Domain/AIPlanModels.swift": "d802ec08e3c44dcc4be7b010288dd78ca772c474acf727893abb4311ff1a9b1f",
+    "Recon/Services/PlanBlueprintBuilder.swift": "dd31fdcd9468b1d863a65aa64051dbb976d76494ad1aca6b30be910bd776d412",
+    "Recon/Services/ExerciseCatalogService.swift": "6ecf7ebe9e607016a8f58ede611c90e065d27ac23fd2d0e37d707c02c27f9b61",
+    "Recon/Services/NutritionCalculator.swift": "11df819b16c307f4d3b8ba04f0cfea4f89490d0f648c024cb0a9e5c06f8190cf",
+    "Recon/Resources/exercises.normalized.json": "ddc611c5b8603069c9b461c5dcdb7358c7b7937a2c201fef5faefb444cebabc3",
+    "supabase/functions/plan-build/index.ts": "329e8837e67a3208e0ffee4256d46f83e4e528c008608fb12f095fca438b1d58",
+    "Recon/Services/NormalizedSyncStore.swift": "881bc8dd1a7325974658f2f272ca32680957e0bf45fdb6805b84dfd2dfd27c54",
+    "Recon/Services/ReconConfiguration.swift": "77f5b3bad2be816aa749d1d0ab01f5fec44ed4f3e6c7cf3d427b9416dba4afc8",
+    "Recon/Services/SyncEngine.swift": "59ca7ef9d056557cb5a0978fe8004b463cf3b90019686c80f93ccdba28ac73bd"
+  },
+  "additionalSyncRegressionPassed": true,
+  "targetedPersistenceTestsPassed": 15,
+  "distinctIOSTestsPassed": 201,
+  "additionalTimestampRegressionPassed": true
+}

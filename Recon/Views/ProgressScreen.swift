@@ -27,6 +27,9 @@ struct ProgressScreen: View {
     @Query(sort: \WorkoutSessionLog.date, order: .reverse) private var sessions: [WorkoutSessionLog]
     @Query private var exerciseLogs: [ExercisePerformanceLog]
     @Query private var setLogs: [WorkoutSetLog]
+    @Query private var exerciseSwaps: [WorkoutExerciseSwap]
+    @Query private var substitutionPreferences: [ExerciseSubstitutionPreference]
+    @Query private var trainingAdjustments: [TrainingPlanAdjustment]
     @Query(sort: \BodyProgressCheckIn.date, order: .reverse) private var bodyCheckIns: [BodyProgressCheckIn]
     @Query(sort: \BodyProgressPhoto.date, order: .reverse) private var bodyPhotos: [BodyProgressPhoto]
     @Query(sort: \HealthWorkoutRecord.startDate, order: .reverse) private var healthWorkouts: [HealthWorkoutRecord]
@@ -47,7 +50,18 @@ struct ProgressScreen: View {
     }
 
     private var snapshot: ProgressSnapshot {
-        ProgressEngine.snapshot(
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let days = (0...6).compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+        let strengthDays = Dictionary(uniqueKeysWithValues: days.map { day in
+            let program = WorkoutProgramRecord.program(on: day, profileID: profile.id, records: workoutPrograms)
+            let workout = WorkoutPlanner.resolvedWorkout(on: day, profile: profile.snapshot, profileID: profile.id,
+                program: program, activity: activity, adjustments: trainingAdjustments,
+                substitutions: substitutionPreferences, swaps: exerciseSwaps,
+                sessions: sessions, exerciseLogs: exerciseLogs, setLogs: setLogs)
+            return (day, workout.prescription.items.filter(\.supportsSetLogging))
+        })
+        return ProgressEngine.snapshot(
             profile: profile.snapshot,
             weightLogs: weightLogs,
             foodEntries: foodEntries,
@@ -59,7 +73,8 @@ struct ProgressScreen: View {
             exerciseLogs: exerciseLogs,
             setLogs: setLogs,
             healthWorkouts: healthWorkouts,
-            workoutProgram: activeWorkoutProgram
+            workoutProgram: activeWorkoutProgram,
+            resolvedStrengthDays: strengthDays
         )
     }
 
@@ -93,6 +108,7 @@ struct ProgressScreen: View {
     }
 
     var body: some View {
+        let currentSnapshot = snapshot
         NavigationStack {
             VStack(spacing: 0) {
                 header
@@ -109,8 +125,8 @@ struct ProgressScreen: View {
                 ScrollView {
                     Group {
                         switch selectedTab {
-                        case .overview: overview
-                        case .weight: weightView
+                        case .overview: overview(currentSnapshot)
+                        case .weight: weightView(currentSnapshot)
                         case .training: trainingView
                         case .body: bodyView
                         }
@@ -137,9 +153,9 @@ struct ProgressScreen: View {
             }
             .sensoryFeedback(.impact(weight: .medium), trigger: feedbackTrigger)
             .task {
-                bootstrapProgressLoop()
+                bootstrapProgressLoop(currentSnapshot)
             }
-            .onChange(of: snapshot) { _, updated in
+            .onChange(of: currentSnapshot) { _, updated in
                 persistProgressScore(updated)
             }
         }
@@ -165,7 +181,7 @@ struct ProgressScreen: View {
         .padding(.top, 8)
     }
 
-    private var overview: some View {
+    private func overview(_ snapshot: ProgressSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 26) {
             VStack(spacing: 14) {
                 ProgressOutcomeRing(snapshot: snapshot)
@@ -259,7 +275,7 @@ struct ProgressScreen: View {
         }
     }
 
-    private var weightView: some View {
+    private func weightView(_ snapshot: ProgressSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 22) {
             sectionHeader("Weight trend", detail: "Dots are daily medians. The red line is the rolling seven-day median.")
 
@@ -627,7 +643,7 @@ struct ProgressScreen: View {
         return snapshot.trendPoints.filter { $0.date >= cutoff }
     }
 
-    private func bootstrapProgressLoop() {
+    private func bootstrapProgressLoop(_ snapshot: ProgressSnapshot) {
         if revisions.isEmpty {
             modelContext.insert(ProgressEngine.makeInitialRevision(profile: profile.snapshot))
         }

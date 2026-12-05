@@ -311,7 +311,7 @@ struct DashboardView: View {
                     .foregroundStyle(ReconTheme.warmWhite)
                     .lineLimit(2)
 
-                Text(unifiedProgress >= 1 ? "Target reached" : "\(poundsRemaining.formatted(.number.precision(.fractionLength(0...1)))) lb left · target \(plan.timeline.estimatedCompletionDate.formatted(.dateTime.month(.abbreviated).day()))")
+                Text(!plan.timeline.hasWeightChangeProjection ? "Maintain weight and progress your training" : (unifiedProgress >= 1 ? "Target reached" : "\(poundsRemaining.formatted(.number.precision(.fractionLength(0...1)))) lb left · estimated \(plan.timeline.estimatedCompletionDate.formatted(.dateTime.month(.abbreviated).day()))"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(unifiedProgress >= 1 ? ReconTheme.success : Color.secondary)
 

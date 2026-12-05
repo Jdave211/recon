@@ -1,0 +1,58 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 1447,
+      "carbsGrams" : 118,
+      "fatGrams" : 44,
+      "proteinGrams" : 144
+    },
+    "bmrCalories" : 1393,
+    "effectiveWeeks" : 16,
+    "guidance" : [
+      "Aim for 144g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 44g fat and 118g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 1447 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 1916,
+    "restDay" : {
+      "calories" : 1437,
+      "carbsGrams" : 117,
+      "fatGrams" : 44,
+      "proteinGrams" : 143
+    },
+    "safetyStatus" : "recommended",
+    "summary" : "Starting estimate: about 16 weeks at the prescribed calories. Reassess after 14 days of reliable logs. -469 kcal from estimated maintenance, about 0.9 lb\/week of scale loss.",
+    "trainingDay" : {
+      "calories" : 1472,
+      "carbsGrams" : 124,
+      "fatGrams" : 44,
+      "proteinGrams" : 145
+    },
+    "weeklyWeightChangePounds" : -0.93799999999999994
+  },
+  "sample" : {
+    "age" : 42,
+    "equipment" : [
+      "dumbbells"
+    ],
+    "equipmentDescription" : "Dumbbells and an adjustable bench",
+    "experience" : "beginner",
+    "focus" : {
+      "glutes" : "highPriority"
+    },
+    "goal" : "cut",
+    "heightInches" : 64,
+    "minutesPerSession" : 30,
+    "reportedRecency" : "threeMonthsOrLonger",
+    "requestedWeeks" : 16,
+    "resolvedWeeks" : 16,
+    "sex" : "female",
+    "targetPounds" : 150,
+    "title" : "Cut · 2 days · Returning",
+    "trainingDays" : 2,
+    "weightPounds" : 165,
+    "withLoggedHistory" : false
+  }
+}

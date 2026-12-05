@@ -1,524 +1,558 @@
 import SwiftData
 import SwiftUI
+import UIKit
 
 struct WorkoutView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
     @Bindable var profile: UserProfile
     var date: Date = .now
     var showsCloseButton = false
     @Query(sort: \WorkoutCompletion.completedAt, order: .reverse) private var completions: [WorkoutCompletion]
     @Query(sort: \DailyActivitySummary.date, order: .reverse) private var activity: [DailyActivitySummary]
-    @Query(sort: \HealthWorkoutRecord.startDate, order: .reverse) private var healthWorkouts: [HealthWorkoutRecord]
     @Query private var substitutions: [ExerciseSubstitutionPreference]
+    @Query private var exerciseSwaps: [WorkoutExerciseSwap]
     @Query(sort: \WorkoutSessionLog.date, order: .reverse) private var sessions: [WorkoutSessionLog]
+    @Query private var exerciseLogs: [ExercisePerformanceLog]
+    @Query private var setLogs: [WorkoutSetLog]
     @Query(sort: \TrainingPlanAdjustment.effectiveDate) private var trainingAdjustments: [TrainingPlanAdjustment]
     @Query(sort: \WorkoutProgramRecord.effectiveDate, order: .reverse) private var workoutPrograms: [WorkoutProgramRecord]
-    @State private var hasStartedWorkout = false
+
+    var body: some View {
+        // Observe the actual model inputs once. Scrolling, showing a sheet or ticking the
+        // rest timer in the child must not rebuild the training plan and progression.
+        let program = WorkoutProgramRecord.program(on: date, profileID: profile.id, records: workoutPrograms)
+        let workout = WorkoutPlanner.resolvedWorkout(on: date, profile: profile.snapshot, profileID: profile.id, program: program,
+            activity: activity, adjustments: trainingAdjustments, substitutions: substitutions, swaps: exerciseSwaps,
+            sessions: sessions, exerciseLogs: exerciseLogs, setLogs: setLogs)
+        return WorkoutScreen(profile: profile, date: date, showsCloseButton: showsCloseButton,
+            activeWorkoutProgram: program, basePrescription: workout.base, prescription: workout.prescription,
+            completions: completions, sessions: sessions, exerciseLogs: exerciseLogs, setLogs: setLogs)
+    }
+}
+
+private struct WorkoutScreen: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @Bindable var profile: UserProfile
+    let date: Date
+    let showsCloseButton: Bool
+    let activeWorkoutProgram: GeneratedWorkoutProgram?
+    let basePrescription: WorkoutPrescription
+    let prescription: WorkoutPrescription
+    let completions: [WorkoutCompletion]
+    let sessions: [WorkoutSessionLog]
+    let exerciseLogs: [ExercisePerformanceLog]
+    let setLogs: [WorkoutSetLog]
+    @State private var mode: WorkoutDisplayMode = .overview
     @State private var saveErrorMessage: String?
+    @State private var showsSessionNotes = false
+    @State private var showsExerciseGuide = false
+    @State private var showsSchedule = false
+    @State private var heroIsCollapsed = false
+    @State private var swapItem: WorkoutItem?
+    @State private var didOpenDebugSwap = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .caption2) private var actionLabelSize = 10
+    @ScaledMetric(relativeTo: .title2) private var heroTitleSize = 24
 
-    private var activeWorkoutProgram: GeneratedWorkoutProgram? {
-        workoutPrograms.first { $0.profileID == profile.id && $0.isActive }?.program
+    private var workoutShareText: String {
+        let unit = WorkoutWeightUnit(rawValue: UserDefaults.standard.string(forKey: "recon.weightUnit") ?? "us") ?? .pounds
+        return ([dayPlan.displayTitle] + dayPlan.primaryItems.map {
+            "\($0.title): \($0.prescriptionSummary(unit: unit))"
+        }).joined(separator: "\n")
     }
 
-    private var effectiveProfile: ProfileSnapshot {
-        TrainingAdaptationEngine.effectiveProfile(
-            base: profile.snapshot,
-            adjustments: trainingAdjustments,
-            on: date
-        )
+    private func swapSource(for item: WorkoutItem) -> WorkoutItem {
+        basePrescription.items.first { $0.id == (item.originalExerciseID ?? item.id) } ?? item
     }
 
-    private var prescription: WorkoutPrescription {
-        WorkoutPlanner.prescription(
-            for: date,
-            profile: effectiveProfile,
-            context: WorkoutPlanner.adaptationContext(from: activity, on: date),
-            substitutions: Dictionary(uniqueKeysWithValues: substitutions.map { ($0.originalExerciseID, $0.replacementExerciseID) }),
-            program: activeWorkoutProgram
-        )
-    }
-
-    private var dayPlan: WorkoutDayPlan {
-        WorkoutDayPlan(prescription: prescription)
-    }
-
-    private var primaryPrescription: WorkoutPrescription {
-        var copy = prescription
-        copy.title = dayPlan.displayTitle
-        copy.focus = dayPlan.friendlyFocus(goal: profile.snapshot.goal)
-        copy.items = dayPlan.primaryItems
-        copy.plannedSessionMinutes = dayPlan.primaryMinutes
-        return copy
-    }
-
-    private var completedItemCount: Int {
-        let doneIDs = completions
-            .filter { $0.status == .done && DateHelpers.isSameDay($0.date, date) }
-            .map(\.itemID)
-        return dayPlan.primaryItemIDs.intersection(Set(doneIDs)).count
-    }
-
-    private var hasMatchingHealthWorkout: Bool {
-        healthWorkouts.contains {
-            DateHelpers.isSameDay($0.startDate, date)
-                && dayPlan.isComparableHealthWorkout(title: $0.title, durationMinutes: $0.durationMinutes)
+    private func swapUnavailableReason(for item: WorkoutItem) -> String? {
+        if Calendar.current.startOfDay(for: date) < Calendar.current.startOfDay(for: .now) {
+            return "Past workouts can't be changed."
         }
-    }
-
-    private var sessionProgress: Double {
-        if hasMatchingHealthWorkout { return 1 }
-        return dayPlan.progress(completedItemIDs: Set(
-            completions
-                .filter { $0.status == .done && DateHelpers.isSameDay($0.date, date) }
-                .map(\.itemID)
-        ))
-    }
-
-    private var totalMinutes: Int {
-        dayPlan.primaryMinutes
-    }
-
-    private var allowsLogging: Bool {
-        dayPlan.kind != .rest && WorkoutLoggingWindow.contains(date)
-    }
-
-    private var dayActivity: DailyActivitySummary? {
-        activity.first { DateHelpers.isSameDay($0.date, date) }
-    }
-
-    private var currentSession: WorkoutSessionLog? {
-        sessions.first {
+        if !item.supportsSetLogging { return "Swaps are available for lifting exercises. This activity keeps its own target." }
+        let sessionIDs = Set(sessions.filter {
             $0.prescriptionID == prescription.id && DateHelpers.isSameDay($0.date, date)
-        } ?? sessions.first { DateHelpers.isSameDay($0.date, date) }
-    }
-
-    private var stepTarget: Int {
-        prescription.dailyStepTarget > 0
-            ? prescription.dailyStepTarget
-            : (profile.snapshot.goal == .cut ? 8_000 : 7_000)
-    }
-
-    private var stepProgress: Double {
-        guard let dayActivity, dayActivity.hasStepData else { return 0 }
-        return min(Double(dayActivity.steps) / Double(max(stepTarget, 1)), 1)
-    }
-
-    private var navigationTitle: String {
-        switch dayPlan.kind {
-        case .strength: "Workout"
-        case .conditioning: "Activity"
-        case .rest: "Rest"
+        }.map(\.id))
+        let logIDs = Set(exerciseLogs.filter { sessionIDs.contains($0.sessionID) && $0.itemID == item.id }.map(\.id))
+        if completedIDs.contains(item.id) || setLogs.contains(where: { logIDs.contains($0.exerciseLogID) }) {
+            return "This exercise already has recorded work. Its history is kept unchanged."
         }
+        return nil
     }
 
-    private var showsActiveWorkout: Bool {
-        hasStartedWorkout || currentSession != nil || sessionProgress > 0
+    private func preparedSwap(_ exercise: CatalogExercise, source: WorkoutItem, knownLoads: [String: Double]) -> WorkoutItem {
+        let replacement = WorkoutSubstitutionEngine.replacement(exercise, for: source, profile: profile.snapshot, knownLoad: knownLoads[exercise.id])
+        return TrainingProgressionEngine.prescribedItem(replacement, sessions: sessions, exercises: exerciseLogs, sets: setLogs, on: date)
+    }
+
+    private var dayPlan: WorkoutDayPlan { WorkoutDayPlan(prescription: prescription) }
+    private var primaryPrescription: WorkoutPrescription {
+        var result = prescription
+        result.items = dayPlan.primaryItems
+        return result
+    }
+    private var completedIDs: Set<String> {
+        Set(completions.filter { $0.status == .done && DateHelpers.isSameDay($0.date, date) }.map(\.itemID))
+    }
+    private var allComplete: Bool {
+        !dayPlan.primaryItems.isEmpty && dayPlan.primaryItems.allSatisfy { completedIDs.contains($0.id) }
+    }
+    private var allowsLogging: Bool { dayPlan.kind != .rest && WorkoutLoggingWindow.contains(date) }
+    private var hasRecordedWork: Bool {
+        sessions.contains { $0.prescriptionID == prescription.id && DateHelpers.isSameDay($0.date, date) }
+    }
+    private var usesHero: Bool { mode == .overview && dayPlan.kind != .rest }
+    private var programWeek: Int {
+        activeWorkoutProgram?.weekNumber(on: date)
+            ?? NutritionCalculator.goalTimeline(for: profile.snapshot, on: date).currentWeek
     }
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    workoutNavigationHeader
-                    sessionHeader
-                    if dayPlan.kind == .rest {
-                        restDayContent
-                    } else if showsActiveWorkout {
-                        WorkoutChecklist(
-                            prescription: primaryPrescription,
-                            completions: completions,
-                            profile: profile.snapshot,
-                            isReadOnly: !allowsLogging
-                        )
-                    } else {
-                        workoutBriefing
+            VStack(spacing: 0) {
+                navigationHeader
+                if !usesHero || heroIsCollapsed { sectionDivider }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if usesHero { workoutHero }
+                        workoutContents
+                            .background(ReconMainChrome.canvas)
                     }
-                    dailyMovementContent
-                    if showsActiveWorkout || dayPlan.kind == .rest {
-                        optionalRecoveryContent
+                    .padding(.bottom, 16)
+                }
+                .coordinateSpace(name: "workout.scroll")
+                .onPreferenceChange(WorkoutHeroOffsetKey.self) { offset in
+                    heroIsCollapsed = offset < -100
+                }
+                .id(mode)
+                .scrollIndicators(.hidden)
+            }
+            .foregroundStyle(ReconMainChrome.primary)
+            .background {
+                ZStack(alignment: .top) {
+                    ReconMainChrome.canvas
+                    if usesHero {
+                        WorkoutHeroBackdrop().frame(height: 300)
                     }
                 }
-                .padding(16)
+                .ignoresSafeArea()
             }
-            .background(ReconWorkoutBackdrop())
-            .safeAreaPadding(.bottom, showsStartButton ? 76 : 20)
             .toolbar(.hidden, for: .navigationBar)
-            .safeAreaInset(edge: .bottom) {
-                if showsStartButton {
-                    Button(action: beginWorkout) {
-                        Label(startButtonTitle, systemImage: "play.fill")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(ReconMainChrome.canvas)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if mode == .overview && dayPlan.kind != .rest && !allComplete {
+                    Button {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { mode = .guided }
+                    } label: {
+                        Label(!allowsLogging ? "Preview Workout" : hasRecordedWork ? "Continue Workout" : "Start Workout", systemImage: "play.fill")
+                            .font(.title3.bold())
                             .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(ReconMainChrome.primary, in: Capsule())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(WorkoutPrimaryButtonStyle())
                     .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(ReconMainChrome.canvas.opacity(0.98))
+                    .padding(.vertical, 12)
+                    .background(ReconMainChrome.canvas)
+                    .accessibilityIdentifier("workout.start")
                 }
             }
-            .alert("Could not start workout", isPresented: Binding(
-                get: { saveErrorMessage != nil },
-                set: { if !$0 { saveErrorMessage = nil } }
+            .alert("Couldn't save your change", isPresented: Binding(
+                get: { saveErrorMessage != nil }, set: { if !$0 { saveErrorMessage = nil } }
             )) {
-                Button("OK", role: .cancel) { saveErrorMessage = nil }
-            } message: {
-                Text(saveErrorMessage ?? "Try again.")
+                Button("Try again", role: .cancel) { saveErrorMessage = nil }
+            } message: { Text(saveErrorMessage ?? "") }
+            .sheet(isPresented: $showsExerciseGuide) {
+                WorkoutExerciseGuide(items: dayPlan.primaryItems, profile: profile.snapshot)
             }
-        }
-    }
-
-    private var workoutNavigationHeader: some View {
-        ZStack {
-            HStack {
-                if showsCloseButton {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 17, weight: .semibold))
-                            .frame(width: 44, height: 44)
+            .sheet(item: $swapItem) { current in
+                let source = swapSource(for: current)
+                let knownLoads = (activeWorkoutProgram?.sessions(forWeek: programWeek) ?? [])
+                    .flatMap(\.exercises).reduce(into: [String: Double]()) {
+                        $0.merge($1.startingLoadsPounds ?? [:], uniquingKeysWith: min)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Close workout")
-                }
-                Spacer()
-                HStack(spacing: 2) {
-                    Button(action: {}) {
-                        Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 17, weight: .medium))
-                            .frame(width: 44, height: 44)
-                    }
-                    Button(action: {}) {
-                        RoundedRectangle(cornerRadius: 6)
-                            .stroke(ReconTheme.stroke, lineWidth: 2)
-                            .frame(width: 22, height: 22)
-                            .frame(width: 44, height: 44)
-                    }
-                }
-                .buttonStyle(.plain)
+                WorkoutSwapSheet(source: source, current: current, prescription: primaryPrescription,
+                    profile: profile.snapshot, unavailableReason: swapUnavailableReason(for: current),
+                    prepare: { preparedSwap($0, source: source, knownLoads: knownLoads) },
+                    save: { replacement in
+                        try WorkoutSessionRecorder(context: modelContext).saveSwap(source: source, current: current,
+                            replacement: replacement, profileID: profile.id, profile: profile.snapshot, in: primaryPrescription)
+                    })
             }
-
-            Text(dayPlan.displayTitle)
-                .font(.system(size: 16, weight: .bold))
-                .lineLimit(1)
-                .padding(.horizontal, 92)
-        }
-        .foregroundStyle(ReconMainChrome.primary)
-    }
-
-    private var showsStartButton: Bool {
-        dayPlan.kind != .rest && !showsActiveWorkout && allowsLogging
-    }
-
-    private var startButtonTitle: String {
-        Calendar.current.isDateInToday(date) ? "Start workout" : "Log workout"
-    }
-
-    private func beginWorkout() {
-        guard allowsLogging else { return }
-        if currentSession == nil {
-            modelContext.insert(
-                WorkoutSessionLog(
-                    date: Calendar.current.startOfDay(for: date),
-                    prescriptionID: prescription.id,
-                    title: prescription.title
-                )
-            )
-        }
-        do {
-            try modelContext.save()
-            withAnimation(.snappy(duration: 0.32)) {
-                hasStartedWorkout = true
+            .fullScreenCover(isPresented: $showsSchedule) {
+                ReconTrainingCalendarView(profile: profile)
             }
-        } catch {
-            saveErrorMessage = "Your session could not be created. Check your connection and try again."
+            .task(id: primaryPrescription.id) {
+#if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-reconSwapExercise"), !didOpenDebugSwap,
+                   let first = primaryPrescription.items.first(where: \.supportsSetLogging) {
+                    // Wait for the parent full-screen presentation before presenting a test sheet.
+                    try? await Task.sleep(for: .milliseconds(700))
+                    guard !Task.isCancelled else { return }
+                    didOpenDebugSwap = true
+                    swapItem = first
+                }
+                if ProcessInfo.processInfo.arguments.contains("-reconGuidedWorkout") { mode = .guided }
+#endif
+            }
         }
     }
 
-    private var sessionHeader: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(date, format: .dateTime.weekday(.wide).month(.abbreviated).day())
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.secondary)
-                    .textCase(.uppercase)
-                Text(dayPlan.displayTitle)
-                    .font(.system(size: 24, weight: .bold))
-                Text(dayPlan.friendlyFocus(goal: profile.snapshot.goal))
-                    .font(.system(size: 13))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if dayPlan.kind == .strength, !prescription.splitName.isEmpty {
-                    Text(prescription.splitName.uppercased())
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(ReconTheme.accentBright)
+    private var workoutContents: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if dayPlan.kind == .rest {
+                restDayContent.padding(20)
+            } else {
+                if mode == .overview {
+                    sessionNotes
+                        .padding(.horizontal, 16)
+                        .padding(.top, 12)
+                        .padding(.bottom, 20)
+                    sectionDivider
+                    workoutActions
+                    sectionDivider
                 }
-            }
-
-            if dayPlan.kind != .rest {
-                if let currentSession {
-                    HStack(spacing: 8) {
-                        Image(systemName: currentSession.completedAt == nil ? "timer" : "checkmark.circle.fill")
-                            .foregroundStyle(currentSession.completedAt == nil ? ReconTheme.accentBright : Color.green)
-                        Text(currentSession.completedAt == nil ? "Elapsed" : "Completed in")
-                            .foregroundStyle(.secondary)
-                        if let completedAt = currentSession.completedAt {
-                            Text(sessionDuration(from: currentSession.startedAt, to: completedAt))
-                                .monospacedDigit()
-                        } else {
-                            Text(currentSession.startedAt, style: .timer)
-                                .monospacedDigit()
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(spacing: 10) {
+                        Image(systemName: mode == .overview ? "rectangle.on.rectangle" : "play.circle")
+                            .foregroundStyle(ReconMainChrome.secondary)
+                        Text(mode == .overview ? "Description" : "In workout")
+                            .font(.system(.headline))
+                        Spacer()
+                        if mode == .guided {
+                            Button("Overview") { mode = .overview }
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minHeight: 44)
+                                .accessibilityIdentifier("workout.overview")
                         }
                     }
-                    .font(.system(size: 13, weight: .bold))
-                }
-
-                GeometryReader { proxy in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(ReconMainChrome.border)
-                        Capsule()
-                            .fill(sessionProgress >= 1 ? ReconMainChrome.primary : ReconTheme.accentBright)
-                            .frame(width: proxy.size.width * sessionProgress)
+                    if mode == .overview {
+                        WorkoutChecklist(prescription: primaryPrescription, completions: completions,
+                            profile: profile.snapshot, isReadOnly: !allowsLogging, showSwap: { swapItem = $0 })
+                        if allComplete { completionMessage }
+                    } else {
+                        WorkoutGuidedSessionView(prescription: primaryPrescription, profile: profile.snapshot,
+                            storageScope: profile.id.uuidString, isReadOnly: !allowsLogging, showSwap: { swapItem = $0 })
                     }
                 }
-                .frame(height: 6)
-
-                HStack {
-                    Label(
-                        "\(hasMatchingHealthWorkout ? dayPlan.primaryItems.count : completedItemCount) of \(dayPlan.primaryItems.count) complete",
-                        systemImage: "checkmark.circle.fill"
-                    )
-                    Spacer()
-                    if totalMinutes > 0 {
-                        Label("\(totalMinutes) min", systemImage: "clock")
-                    }
-                }
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(.secondary)
-            }
-
-            if !allowsLogging, sessionProgress < 1 {
-                Label(
-                    date > Date.now
-                        ? "Logging opens on the scheduled day."
-                        : "The \(WorkoutLoggingWindow.calendarDayCount)-day logging window has closed.",
-                    systemImage: "lock.fill"
-                )
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 24)
             }
         }
     }
 
-    private var workoutBriefing: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 0) {
-                BriefingStat(value: "\(dayPlan.primaryItems.count)", label: "Exercises")
-                Divider().frame(height: 34)
-                BriefingStat(value: "\(max(totalMinutes, 1))", label: "Minutes")
-                Divider().frame(height: 34)
-                BriefingStat(value: "\(totalWorkingSets)", label: "Working sets")
+    private var workoutHero: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { heroDate; scheduleButton }
+                    .padding(.vertical, -10)
+                VStack(alignment: .leading, spacing: 4) { heroDate; scheduleButton }
             }
+            Text(dayPlan.displayTitle)
+                .font(.system(size: heroTitleSize, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(dayPlan.kind == .strength ? "Strength training" : "Conditioning")
+                .font(.subheadline)
+                .foregroundStyle(ReconMainChrome.primary.opacity(0.9))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.top, 36)
+        .padding(.bottom, 28)
+        .background {
+            GeometryReader { geometry in
+                Color.clear.preference(key: WorkoutHeroOffsetKey.self,
+                    value: geometry.frame(in: .named("workout.scroll")).minY)
+            }
+        }
+    }
+
+    private var heroDate: some View {
+        Text(date, format: .dateTime.month(.abbreviated).day().year())
+            .textCase(.uppercase)
+            .font(.caption.weight(.bold))
+    }
+
+    private var scheduleButton: some View {
+        Button { showsSchedule = true } label: {
+            Label("SCHEDULE", systemImage: "calendar.badge.clock")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(ReconTheme.accentBright)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Open training schedule")
+        .accessibilityIdentifier("workout.schedule")
+    }
+
+    private var navigationHeader: some View {
+        HStack(spacing: 0) {
+            if showsCloseButton {
+                Button {
+                    if mode == .guided { mode = .overview } else { dismiss() }
+                } label: {
+                    Image(systemName: "chevron.left").font(.title2).frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(mode == .guided ? "Back to overview" : "Back to Today")
+                .accessibilityIdentifier("workout.back")
+            }
+            Text(usesHero && !heroIsCollapsed ? "Week \(programWeek)" : dayPlan.displayTitle)
+                .font(.headline)
+                .lineLimit(1)
+                .padding(.leading, 4)
+            Spacer()
+            if dayPlan.kind != .rest {
+                ShareLink(item: workoutShareText) {
+                    Image(systemName: "square.and.arrow.up").font(.title2).frame(width: 44, height: 44)
+                }
+                .accessibilityLabel("Share workout")
+                Button(action: toggleCompletion) {
+                    Image(systemName: allComplete ? "checkmark.square.fill" : "square")
+                        .font(.system(size: 25, weight: .regular))
+                        .foregroundStyle(allComplete ? ReconTheme.accentBright : ReconMainChrome.secondary)
+                        .frame(width: 44, height: 44)
+                }
+                .disabled(!allowsLogging)
+                .accessibilityLabel(allComplete ? "Undo workout completion" : "Complete workout")
+                .accessibilityValue(allComplete ? "Checked" : "Unchecked")
+                .accessibilityIdentifier("workout.complete")
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .buttonStyle(.plain)
+        .background {
+            if !usesHero || heroIsCollapsed {
+                ReconMainChrome.canvas.ignoresSafeArea(edges: .top)
+            }
+        }
+    }
+
+    private var sectionDivider: some View {
+        Rectangle().fill(ReconMainChrome.border.opacity(0.65)).frame(height: 1)
+    }
+
+    private var sessionNotes: some View {
+        Button(action: toggleSessionNotes) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "dumbbell.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(ReconMainChrome.primary)
+                    .frame(width: 34, height: 34)
+                    .background {
+                        Circle().fill(LinearGradient(
+                            colors: [ReconTheme.accent, ReconMainChrome.canvas],
+                            startPoint: .topLeading, endPoint: .bottomTrailing))
+                    }
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(dayPlan.primaryItems.first.map { "Start with \($0.title)." } ?? "Your session is ready.")
+                        .font(.subheadline)
+                        .lineLimit(showsSessionNotes ? nil : 2)
+                    if showsSessionNotes {
+                        Text("Follow the exercises in order. Each block shows your reps, weight and rest. Tap an exercise for its demonstration and instructions.")
+                            .font(.subheadline)
+                            .foregroundStyle(ReconMainChrome.primary.opacity(0.8))
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: showsSessionNotes ? "chevron.up" : "chevron.down")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(width: 24, height: 34)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityLabel("Session notes")
+        .accessibilityValue(showsSessionNotes ? "Expanded" : "Collapsed")
+        .accessibilityHint("Double tap to \(showsSessionNotes ? "hide" : "show") session instructions")
+        .accessibilityIdentifier("workout.sessionNotes")
+    }
+
+    private var workoutActions: some View {
+        HStack(alignment: .top, spacing: 0) {
+            Button(action: toggleSessionNotes) {
+                workoutActionLabel("SESSION\nNOTES", symbol: "text.bubble")
+            }
+            .accessibilityLabel("Toggle session notes")
+            Button { showsExerciseGuide = true } label: {
+                workoutActionLabel("EXERCISE\nGUIDE", symbol: "figure.strengthtraining.traditional")
+            }
+            .accessibilityLabel("Open exercise guide")
+            .accessibilityIdentifier("workout.exerciseGuide")
+            Button {
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { mode = .guided }
+            } label: {
+                workoutActionLabel("IN\nWORKOUT", symbol: "play.fill")
+            }
+            .accessibilityLabel(allowsLogging ? "Enter in-workout view" : "Preview in-workout view")
+            .accessibilityIdentifier("workout.guided")
+            ShareLink(item: workoutShareText) {
+                workoutActionLabel("SHARE\nWORKOUT", symbol: "square.and.arrow.up")
+            }
+            .accessibilityLabel("Share workout")
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 12)
+    }
+
+    private func workoutActionLabel(_ title: String, symbol: String) -> some View {
+        VStack(spacing: 7) {
+            Image(systemName: symbol)
+                .font(.system(size: 20, weight: .regular))
+                .foregroundStyle(ReconMainChrome.primary)
+                .frame(width: 40, height: 40)
+                .overlay { Circle().stroke(ReconMainChrome.secondary, lineWidth: 1) }
+                .frame(width: 44, height: 44)
+            Text(title)
+                .font(.system(size: actionLabelSize, weight: .bold))
+                .lineSpacing(3)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(ReconMainChrome.primary.opacity(0.7))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+    }
+
+    private func toggleSessionNotes() {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+            showsSessionNotes.toggle()
+        }
+    }
+
+    private var completionMessage: some View {
+        Label("Workout complete. Nicely done.", systemImage: "checkmark.seal.fill")
+            .font(.headline)
+            .foregroundStyle(ReconTheme.accentBright)
+            .frame(maxWidth: .infinity, alignment: .center)
             .padding(.vertical, 14)
-            .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 10) {
-                Text("SESSION BRIEFING")
-                    .font(.caption.weight(.black))
-                    .foregroundStyle(ReconTheme.accentBright)
-
-                ForEach(Array(dayPlan.primaryItems.enumerated()), id: \.element.id) { index, item in
-                    WorkoutBriefingRow(
-                        number: index + 1,
-                        item: item,
-                        exercise: item.supportsSetLogging
-                            ? ExerciseCatalogService.displayExercise(for: item, profile: profile.snapshot)
-                            : nil
-                    )
-                    if item.id != dayPlan.primaryItems.last?.id {
-                        Divider().overlay(ReconTheme.stroke)
-                    }
-                }
-            }
-        }
-    }
-
-    private var totalWorkingSets: Int {
-        dayPlan.primaryItems.reduce(0) { $0 + ($1.prescribedSets ?? 0) }
-    }
-
-    private func sessionDuration(from start: Date, to end: Date) -> String {
-        let seconds = max(Int(end.timeIntervalSince(start)), 0)
-        let hours = seconds / 3_600
-        let minutes = (seconds % 3_600) / 60
-        let remainder = seconds % 60
-        if hours > 0 {
-            return String(format: "%d:%02d:%02d", hours, minutes, remainder)
-        }
-        return String(format: "%d:%02d", minutes, remainder)
     }
 
     private var restDayContent: some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: "moon.fill")
-                .font(.title2)
-                .foregroundStyle(ReconTheme.accentBright)
-                .frame(width: 40, height: 40)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Rest is part of the plan")
-                    .font(.headline)
-                Text("There is nothing to complete or log today. Your next gym session remains scheduled.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    private var dailyMovementContent: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Label("Daily movement", systemImage: "figure.walk")
-                    .font(.headline)
-                Spacer()
-                Text(dayActivity?.hasStepData == true
-                    ? "\((dayActivity?.steps ?? 0).formatted()) / \(stepTarget.formatted())"
-                    : "\(stepTarget.formatted()) target")
-                    .font(.caption.monospacedDigit().weight(.bold))
-                    .foregroundStyle(.secondary)
-            }
-            GeometryReader { proxy in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(ReconTheme.stroke)
-                    Capsule()
-                        .fill(stepProgress >= 1 ? Color.green : ReconTheme.accentBright)
-                        .frame(width: proxy.size.width * stepProgress)
-                }
-            }
-            .frame(height: 6)
-            Text("Steps are tracked separately and never reduce workout completion.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    @ViewBuilder
-    private var optionalRecoveryContent: some View {
-        if !dayPlan.optionalRecoveryItems.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Optional recovery")
-                    .font(.headline)
-                ForEach(dayPlan.optionalRecoveryItems) { item in
-                    Label {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(item.title)
-                                .font(.subheadline.weight(.semibold))
-                            Text(item.detail)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "figure.cooldown")
-                            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 18) {
+            Text("No workout to tick off today.")
+                .font(.title3.weight(.semibold))
+            Text("Rest, recover, and come back for your next session.")
+                .font(.subheadline).foregroundStyle(.secondary)
+            if !dayPlan.optionalRecoveryItems.isEmpty {
+                DisclosureGroup("Optional recovery") {
+                    ForEach(dayPlan.optionalRecoveryItems) { item in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.title).font(.headline)
+                            Text(item.detail).font(.subheadline).foregroundStyle(.secondary)
+                        }.padding(.vertical, 8)
                     }
                 }
+                .tint(ReconTheme.accentBright)
             }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func toggleCompletion() {
+        do {
+            try WorkoutSessionRecorder(context: modelContext).setCompletion(
+                dayPlan.primaryItems, complete: !allComplete, in: primaryPrescription)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        } catch {
+            saveErrorMessage = "Your workout couldn't be saved. Tap the checkbox again to retry."
         }
     }
 }
 
-private struct BriefingStat: View {
-    var value: String
-    var label: String
+private struct WorkoutHeroOffsetKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
 
+private struct WorkoutHeroBackdrop: View {
     var body: some View {
-        VStack(spacing: 3) {
-            Text(value)
-                .font(.title3.monospacedDigit().weight(.bold))
-                .foregroundStyle(ReconMainChrome.primary)
-            Text(label)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+        ZStack {
+            LinearGradient(stops: [
+                .init(color: ReconTheme.accent.opacity(0.65), location: 0),
+                .init(color: ReconTheme.accent.opacity(0.28), location: 0.42),
+                .init(color: ReconMainChrome.canvas, location: 0.80)
+            ], startPoint: .top, endPoint: .bottom)
+            GeometryReader { geometry in
+                Path { path in
+                    let width = geometry.size.width
+                    let height = geometry.size.height
+                    for lane in 0..<4 {
+                        let shift = CGFloat(lane) * width * 0.11
+                        path.move(to: CGPoint(x: width * 0.34 + shift, y: -height * 0.2))
+                        path.addCurve(to: CGPoint(x: -width * 0.1 + shift, y: height * 0.73),
+                            control1: CGPoint(x: width * 0.55 + shift, y: height * 0.5),
+                            control2: CGPoint(x: width * 0.32 + shift, y: height * 0.85))
+                    }
+                }
+                .stroke(.white.opacity(0.055), lineWidth: 6)
+            }
         }
-        .frame(maxWidth: .infinity)
+        .clipped()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
-private struct WorkoutBriefingRow: View {
-    var number: Int
-    var item: WorkoutItem
-    var exercise: CatalogExercise?
+private struct WorkoutExerciseGuide: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedItem: WorkoutItem?
+    let items: [WorkoutItem]
+    let profile: ProfileSnapshot
 
     var body: some View {
-        HStack(spacing: 12) {
-            Text("\(number)")
-                .font(.caption.monospacedDigit().weight(.black))
-                .foregroundStyle(.secondary)
-                .frame(width: 20)
-
-            if let exercise {
-                ExerciseImageView(exercise: exercise)
-                    .frame(width: 68, height: 58)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            } else {
-                Image(systemName: "figure.run")
-                    .font(.title3)
-                    .foregroundStyle(ReconTheme.accentBright)
-                    .frame(width: 68, height: 58)
-                    .background(ReconMainChrome.card, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        NavigationStack {
+            List {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    Button { selectedItem = item } label: {
+                        HStack(spacing: 12) {
+                            Text("\(index + 1)").foregroundStyle(ReconTheme.accentBright)
+                                .frame(minWidth: 24)
+                            Text(item.title).frame(maxWidth: .infinity, alignment: .leading)
+                            Image(systemName: "chevron.right").font(.caption)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ReconMainChrome.primary)
+                        .padding(.vertical, 8)
+                    }
+                    .listRowBackground(ReconMainChrome.card)
+                }
             }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(item.title)
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ReconMainChrome.primary)
-                    .lineLimit(2)
-                Text(briefDetail)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+            .scrollContentBackground(.hidden)
+            .background(ReconMainChrome.canvas)
+            .navigationTitle("Exercise guide")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .sheet(item: $selectedItem) {
+                WorkoutExerciseDetailSheet(item: $0, profile: profile)
+            }
         }
-        .padding(.vertical, 3)
-    }
-
-    private var briefDetail: String {
-        if let sets = item.prescribedSets,
-           let minimum = item.minimumReps,
-           let maximum = item.maximumReps {
-            return "\(sets) sets · \(minimum)–\(maximum) reps"
-        }
-        return item.detail
+        .presentationDragIndicator(.visible)
     }
 }
 
-private struct ReconWorkoutBackdrop: View {
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            ReconMainChrome.canvas
+private enum WorkoutDisplayMode: String, CaseIterable, Identifiable {
+    case overview = "Overview"
+    case guided = "In workout"
+    var id: String { rawValue }
+}
 
-            LinearGradient(
-                stops: [
-                    .init(color: Color(red: 55.0 / 255.0, green: 27.0 / 255.0, blue: 35.0 / 255.0), location: 0),
-                    .init(color: Color(red: 42.0 / 255.0, green: 27.0 / 255.0, blue: 33.0 / 255.0), location: 0.22),
-                    .init(color: ReconMainChrome.canvas, location: 0.38),
-                    .init(color: ReconMainChrome.canvas, location: 1)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-
-            ForEach(0..<4, id: \.self) { index in
-                Ellipse()
-                    .stroke(ReconTheme.accent.opacity(0.055), lineWidth: 10)
-                    .frame(
-                        width: 430 + CGFloat(index * 72),
-                        height: 190 + CGFloat(index * 58)
-                    )
-                    .offset(x: -185 - CGFloat(index * 18), y: -115 - CGFloat(index * 10))
-            }
-        }
-        .ignoresSafeArea()
+struct WorkoutPrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(ReconMainChrome.canvas)
+            .background(ReconMainChrome.primary, in: Capsule())
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

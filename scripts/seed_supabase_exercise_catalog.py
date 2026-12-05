@@ -14,7 +14,7 @@ CATALOG = ROOT / "Recon" / "Resources" / "exercises.normalized.json"
 CATALOG_VERSION = "2026.08.15-plan-v1"
 
 
-def rows() -> list[dict]:
+def rows(include_ineligible: bool = False) -> list[dict]:
     records = json.loads(CATALOG.read_text())
     return [
         {
@@ -22,6 +22,7 @@ def rows() -> list[dict]:
             "name": record["name"],
             "category": record["category"],
             "equipment": record["equipment"],
+            "required_equipment": record.get("requiredEquipment", []),
             "difficulty": record.get("difficulty"),
             "movement_pattern": record.get("movementPattern"),
             "exercise_family": record.get("exerciseFamily"),
@@ -38,7 +39,7 @@ def rows() -> list[dict]:
             "catalog_version": CATALOG_VERSION,
         }
         for record in records
-        if record.get("planEligible") and record.get("reviewStatus") == "reviewed"
+        if include_ineligible or (record.get("planEligible") and record.get("reviewStatus") == "reviewed")
     ]
 
 

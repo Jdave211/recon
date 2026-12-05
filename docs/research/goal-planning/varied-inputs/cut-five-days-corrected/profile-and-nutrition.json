@@ -1,0 +1,60 @@
+{
+  "nutrition" : {
+    "average" : {
+      "calories" : 2340,
+      "carbsGrams" : 259,
+      "fatGrams" : 65,
+      "proteinGrams" : 179
+    },
+    "bmrCalories" : 1890,
+    "effectiveWeeks" : 17,
+    "guidance" : [
+      "Aim for 179g protein daily; spread it across 3–5 meals using foods you enjoy.",
+      "Start with 65g fat and 259g carbohydrate. Include vegetables, fruit, fibre-rich staples and varied protein sources.",
+      "Treat 2340 kcal as the weekly average. Training days can run higher and rest days lower.",
+      "This is an intensified timeline. Keep sleep, steps, and weigh-ins consistent before cutting calories further.",
+      "Maintenance is estimated from body size and reported activity. Check a 14-day weight trend and complete food logs before adjusting by 100 kcal.",
+      "Do not add workout calories back automatically."
+    ],
+    "maintenanceCalories" : 2929,
+    "restDay" : {
+      "calories" : 2200,
+      "carbsGrams" : 233,
+      "fatGrams" : 61,
+      "proteinGrams" : 179
+    },
+    "safetyStatus" : "intensified",
+    "summary" : "Starting estimate: about 17 weeks at the prescribed calories. Reassess after 14 days of reliable logs. -589 kcal from estimated maintenance, about 1.2 lb\/week of scale loss.",
+    "trainingDay" : {
+      "calories" : 2396,
+      "carbsGrams" : 271,
+      "fatGrams" : 66,
+      "proteinGrams" : 179
+    },
+    "weeklyWeightChangePounds" : -1.1779999999999999
+  },
+  "sample" : {
+    "age" : 39,
+    "equipment" : [
+      "fullGym"
+    ],
+    "equipmentDescription" : "Full gym",
+    "experience" : "advanced",
+    "focus" : {
+      "chest" : "prioritize",
+      "shoulders" : "highPriority"
+    },
+    "goal" : "cut",
+    "heightInches" : 71,
+    "minutesPerSession" : 45,
+    "reportedRecency" : "currentlyLifting",
+    "requestedWeeks" : 16,
+    "resolvedWeeks" : 17,
+    "sex" : "male",
+    "targetPounds" : 190,
+    "title" : "Cut · 5 days · Experienced",
+    "trainingDays" : 5,
+    "weightPounds" : 210,
+    "withLoggedHistory" : false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Bulk \u00b7 5 days \u00b7 Intermediate",
+  "age": 28,
+  "sex": "male",
+  "heightInches": 72,
+  "weightPounds": 165,
+  "targetPounds": 175,
+  "goal": "bulk",
+  "experience": "intermediate",
+  "equipment": [
+    "fullGym"
+  ],
+  "weekdays": [
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "minutes": 45,
+  "weeks": 18,
+  "activity": "moderate",
+  "programID": "controlledBuild",
+  "recency": "currentlyLifting",
+  "focus": {
+    "chest": "highPriority",
+    "arms": "prioritize"
+  },
+  "lifts": []
+}

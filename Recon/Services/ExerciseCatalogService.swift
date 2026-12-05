@@ -1,15 +1,21 @@
 import Foundation
 
 enum ExerciseCatalogService {
+    // Version of the reviewed exercise data, not of the program compiler.
+    static let catalogVersion = "2026.08.15-plan-v1"
     static func loadCatalog() -> [CatalogExercise] {
         bundledCatalog
     }
+
+    private static let catalogByID = Dictionary(bundledCatalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+
+    static func exercise(id: String) -> CatalogExercise? { catalogByID[id] }
 
     static func displayExercise(for item: WorkoutItem, profile: ProfileSnapshot? = nil) -> CatalogExercise? {
         let catalog = loadCatalog()
         guard !catalog.isEmpty else { return nil }
 
-        if let exactID = catalog.first(where: { $0.id == item.id && !$0.localImageNames.isEmpty }) {
+        if let exactID = exercise(id: item.id), !exactID.localImageNames.isEmpty {
             return exactID
         }
 
@@ -43,7 +49,7 @@ enum ExerciseCatalogService {
         let catalog = loadCatalog().filter { exercise in
             !excludedIDs.contains(exercise.id)
                 && !exercise.localImageNames.isEmpty
-                && equipmentIsCompatible(exercise.equipment, profile: profile)
+                && equipmentIsCompatible(exercise, equipment: profile.equipment)
                 && experienceIsCompatible(exercise.difficulty, profile: profile)
         }
         let candidates = preferredExerciseNames(
@@ -67,32 +73,11 @@ enum ExerciseCatalogService {
             .first?.0
     }
 
-    static func substitutions(for item: WorkoutItem, profile: ProfileSnapshot, limit: Int = 8) -> [CatalogExercise] {
-        let current = displayExercise(for: item, profile: profile)
-        let muscles = Set(current?.primaryMuscles ?? [])
-        return loadCatalog()
-            .filter {
-                $0.id != item.id
-                    && !$0.localImageNames.isEmpty
-                    && equipmentIsCompatible($0.equipment, profile: profile)
-                    && experienceIsCompatible($0.difficulty, profile: profile)
-                    && (!muscles.isEmpty && !muscles.isDisjoint(with: $0.primaryMuscles))
-            }
-            .sorted { lhs, rhs in
-                let lhsOverlap = muscles.intersection(lhs.primaryMuscles).count
-                let rhsOverlap = muscles.intersection(rhs.primaryMuscles).count
-                if lhsOverlap != rhsOverlap { return lhsOverlap > rhsOverlap }
-                return lhs.name < rhs.name
-            }
-            .prefix(limit)
-            .map { $0 }
-    }
-
     static func exercise(id: String, compatibleWith profile: ProfileSnapshot) -> CatalogExercise? {
         loadCatalog().first {
             $0.id == id
                 && !$0.localImageNames.isEmpty
-                && equipmentIsCompatible($0.equipment, profile: profile)
+                && equipmentIsCompatible($0, equipment: profile.equipment)
                 && experienceIsCompatible($0.difficulty, profile: profile)
         }
     }
@@ -106,12 +91,14 @@ enum ExerciseCatalogService {
         loadCatalog()
             .filter { exercise in
                 guard !excludedIDs.contains(exercise.id),
+                      !(blueprint.excludedExerciseIDs ?? []).contains(exercise.id),
                       exercise.isReviewedForPlans,
                       !exercise.localImageNames.isEmpty,
                       let movement = exercise.resolvedMovementPattern,
-                      slot.acceptedPatterns.contains(movement) else { return false }
-                return equipmentIsCompatible(exercise.equipment, equipment: Set(blueprint.equipment))
-                    && experienceIsCompatible(exercise.difficulty, experience: blueprint.experience)
+                      slot.acceptedPatterns.contains(movement),
+                      muscleIntentMatches(exercise, slot: slot) else { return false }
+                return equipmentIsCompatible(exercise, equipment: Set(blueprint.equipment))
+                    && experienceIsCompatible(exercise, blueprint: blueprint)
             }
             .sorted { lhs, rhs in
                 let lhsPlanFit = planFitScore(lhs, for: slot)
@@ -130,6 +117,15 @@ enum ExerciseCatalogService {
             }
             .prefix(limit)
             .map { $0 }
+    }
+
+    static func muscleIntentMatches(_ exercise: CatalogExercise, slot: PlanMovementSlot) -> Bool {
+        if slot.legacySlotID == "hamstring-curl" && slot.acceptedPatterns == [.hinge] { return exercise.id == "Single_Leg_Glute_Bridge" }
+        if slot.legacySlotID == "biceps" && slot.acceptedPatterns == [.verticalPull] { return true }
+        // Arm accessories share a catalog pattern, but a curl must never fill
+        // the triceps slot on a push day (including later substitutions).
+        guard ["biceps", "triceps"].contains(slot.legacySlotID) else { return true }
+        return exercise.primaryMuscles.contains(slot.legacySlotID)
     }
 
     private static func planFitScore(_ exercise: CatalogExercise, for slot: PlanMovementSlot) -> Int {
@@ -224,11 +220,31 @@ enum ExerciseCatalogService {
         equipmentIsCompatible(equipment, equipment: profile.equipment)
     }
 
+    static func equipmentIsCompatible(_ exercise: CatalogExercise, equipment: Set<EquipmentAccess>) -> Bool {
+        guard equipmentIsCompatible(exercise.equipment, equipment: equipment) else { return false }
+        if equipment.contains(.fullGym) { return true }
+        var available: Set<String> = []
+        if equipment.contains(.dumbbells) { available.formUnion(["dumbbells", "bench"]) }
+        if equipment.contains(.bodyweight) { available.formUnion(["bar", "bands", "bench"]) }
+        return Set(exercise.requiredEquipment ?? []).isSubset(of: available)
+    }
+
     static func equipmentIsCompatible(_ exerciseEquipment: String, equipment: Set<EquipmentAccess>) -> Bool {
         if equipment.contains(.fullGym) { return true }
         if exerciseEquipment == "bodyweight" { return true }
         if exerciseEquipment == "dumbbells" { return equipment.contains(.dumbbells) }
         return false
+    }
+
+    static func experienceIsCompatible(_ exercise: CatalogExercise, blueprint: PlanBlueprint) -> Bool {
+        guard experienceIsCompatible(exercise.difficulty, experience: blueprint.experience) else { return false }
+        let context = blueprint.loadContext
+        let unprovenNovice = blueprint.experience == .beginner && context?.liftingRecency != "currentlyLifting"
+        let demandingBodyweight: Set<String> = ["Chin-Up", "Pullups", "Push-Ups_With_Feet_Elevated", "Decline_Push-Up", "Single-Arm_Push-Up"]
+        if unprovenNovice, demandingBodyweight.contains(exercise.id) {
+            return context?.recentLifts?.contains { $0.catalogExerciseID == exercise.id } == true
+        }
+        return true
     }
 
     static func experienceIsCompatible(_ difficulty: String?, profile: ProfileSnapshot) -> Bool {
