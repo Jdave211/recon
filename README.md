@@ -32,7 +32,7 @@ Captured from the Debug app in the iPhone 16e simulator using fictional demo dat
 - Full **Xcode 26.3** is the verified setup, with its command-line tools selected. The app's deployment target is iOS 17.0; older Xcode versions are not verified with the current Swift 6 code and pinned packages.
 - An installed iOS Simulator runtime and an iPhone simulator. In Xcode, install a runtime in **Settings → Components**, then use **Window → Devices and Simulators → Simulators** to add a device if needed. Older Xcode versions may call Components “Platforms.”
 - Git and Python 3 for the convenience launcher. Node.js is only needed for planning verification; Supabase CLI and provider credentials are only needed for backend work.
-- This GitHub repository is **private**. The owner must invite your GitHub account as a collaborator before you can clone it. No paid Apple Developer membership is needed for the simulator commands below.
+- This GitHub repository is **public** and can be cloned without an invitation. Pushing changes requires collaborator access, or you can fork it and open a pull request. No paid Apple Developer membership is needed for the simulator commands below.
 
 ```bash
 git clone https://github.com/Jdave211/recon.git
